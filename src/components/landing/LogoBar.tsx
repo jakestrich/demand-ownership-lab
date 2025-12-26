@@ -1,41 +1,46 @@
 import { motion } from "framer-motion";
+import benchlingLogo from "@/assets/logos/benchling.png";
+import beehiivLogo from "@/assets/logos/beehiiv.svg";
+import albertLogo from "@/assets/logos/albert.png";
+import ganymedeLogo from "@/assets/logos/ganymede.png";
+import flatironLogo from "@/assets/logos/flatiron.png";
 
-// Placeholder company names - these would be replaced with actual client logos
-const companies = [
-  "TechCorp",
-  "DataFlow",
-  "CloudBase",
-  "Innovate",
-  "ScaleUp",
-  "GrowthLab",
-  "PipelineHQ",
-  "RevenueOS",
+const logos = [
+  { name: "Benchling", src: benchlingLogo },
+  { name: "Beehiiv", src: beehiivLogo },
+  { name: "Albert", src: albertLogo },
+  { name: "Ganymede", src: ganymedeLogo },
+  { name: "Flatiron", src: flatironLogo },
 ];
 
 const LogoBar = () => {
   return (
     <div className="w-full overflow-hidden py-8 bg-secondary/50">
       <motion.div
-        className="flex gap-16 items-center"
+        className="flex gap-20 items-center"
         animate={{
-          x: [0, -1920],
+          x: [0, -1200],
         }}
         transition={{
           x: {
             repeat: Infinity,
             repeatType: "loop",
-            duration: 30,
+            duration: 25,
             ease: "linear",
           },
         }}
       >
         {/* Duplicate the logos for seamless scrolling */}
-        {[...companies, ...companies, ...companies].map((company, index) => (
+        {[...logos, ...logos, ...logos, ...logos].map((logo, index) => (
           <div
-            key={`${company}-${index}`}
-            className="flex-shrink-0 text-muted-foreground/50 font-semibold text-lg tracking-wide grayscale opacity-60 hover:opacity-100 transition-opacity"
+            key={`${logo.name}-${index}`}
+            className="flex-shrink-0 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"
           >
-            {company}
+            <img 
+              src={logo.src} 
+              alt={logo.name} 
+              className="h-8 md:h-10 w-auto object-contain"
+            />
           </div>
         ))}
       </motion.div>
