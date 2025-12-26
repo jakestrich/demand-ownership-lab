@@ -39,7 +39,7 @@ const LogoBar = () => {
             <img 
               src={logo.src} 
               alt={logo.name} 
-              className="h-8 md:h-10 w-auto object-contain"
+              className={`h-6 md:h-8 w-auto object-contain ${logo.name === "Benchling" ? "max-w-[100px] md:max-w-[120px]" : ""}`}
             />
           </div>
         ))}
