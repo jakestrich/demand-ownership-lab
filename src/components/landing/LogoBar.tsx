@@ -15,17 +15,17 @@ const logos = [
 
 const LogoBar = () => {
   return (
-    <div className="w-full overflow-hidden py-8 bg-secondary/50">
+    <div className="w-full overflow-hidden py-4 bg-secondary/30 group">
       <motion.div
-        className="flex gap-20 items-center"
+        className="flex gap-16 md:gap-20 items-center group-hover:[animation-play-state:paused]"
         animate={{
-          x: [0, -1200],
+          x: [0, -1000],
         }}
         transition={{
           x: {
             repeat: Infinity,
             repeatType: "loop",
-            duration: 25,
+            duration: 35,
             ease: "linear",
           },
         }}
@@ -34,12 +34,12 @@ const LogoBar = () => {
         {[...logos, ...logos, ...logos, ...logos].map((logo, index) => (
           <div
             key={`${logo.name}-${index}`}
-            className="flex-shrink-0 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"
+            className="flex-shrink-0 grayscale opacity-[0.55] transition-opacity duration-300"
           >
             <img 
               src={logo.src} 
               alt={logo.name} 
-              className={`h-6 md:h-8 w-auto object-contain ${logo.name === "Benchling" ? "max-w-[100px] md:max-w-[120px]" : ""}`}
+              className={`h-5 md:h-7 w-auto object-contain ${logo.name === "Benchling" ? "max-w-[90px] md:max-w-[110px]" : ""}`}
             />
           </div>
         ))}

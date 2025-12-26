@@ -17,24 +17,35 @@ const Hero = () => {
 
   return (
     <>
-      <section className="min-h-[85vh] flex flex-col justify-center section-padding pt-32 pb-8 relative overflow-hidden">
-        {/* Subtle background texture */}
+      <section className="min-h-[85vh] flex flex-col justify-center section-padding pt-32 pb-12 relative overflow-hidden">
+        {/* Subtle molecular/particle background texture */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,hsl(var(--gold)/0.03)_0%,transparent_50%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_70%,hsl(var(--gold)/0.02)_0%,transparent_50%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--muted)/0.3)_0%,transparent_70%)]" />
-          {/* Subtle particle dots */}
-          <svg className="absolute inset-0 w-full h-full opacity-[0.15]" xmlns="http://www.w3.org/2000/svg">
+          {/* Soft radial glows */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_20%,hsl(var(--gold)/0.04)_0%,transparent_50%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_60%,hsl(var(--gold)/0.03)_0%,transparent_45%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_80%,hsl(var(--muted)/0.15)_0%,transparent_60%)]" />
+          
+          {/* Molecular/particle network pattern */}
+          <svg className="absolute inset-0 w-full h-full opacity-[0.08]" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <pattern id="particles" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
-                <circle cx="10" cy="10" r="1" fill="hsl(var(--gold))" />
-                <circle cx="50" cy="30" r="0.5" fill="hsl(var(--muted-foreground))" />
-                <circle cx="80" cy="60" r="0.75" fill="hsl(var(--gold))" />
-                <circle cx="30" cy="80" r="0.5" fill="hsl(var(--muted-foreground))" />
-                <circle cx="70" cy="90" r="1" fill="hsl(var(--gold))" />
+              <pattern id="molecular-grid" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+                {/* Nodes (atoms) */}
+                <circle cx="20" cy="20" r="2" fill="hsl(var(--gold))" />
+                <circle cx="80" cy="30" r="1.5" fill="hsl(var(--muted-foreground))" />
+                <circle cx="50" cy="60" r="2.5" fill="hsl(var(--gold))" />
+                <circle cx="100" cy="80" r="1.5" fill="hsl(var(--muted-foreground))" />
+                <circle cx="30" cy="100" r="2" fill="hsl(var(--gold))" />
+                <circle cx="110" cy="15" r="1" fill="hsl(var(--muted-foreground))" />
+                
+                {/* Connecting lines (bonds) */}
+                <line x1="20" y1="20" x2="50" y2="60" stroke="hsl(var(--muted-foreground))" strokeWidth="0.5" opacity="0.4" />
+                <line x1="50" y1="60" x2="80" y2="30" stroke="hsl(var(--muted-foreground))" strokeWidth="0.5" opacity="0.4" />
+                <line x1="50" y1="60" x2="30" y2="100" stroke="hsl(var(--muted-foreground))" strokeWidth="0.5" opacity="0.4" />
+                <line x1="80" y1="30" x2="100" y2="80" stroke="hsl(var(--muted-foreground))" strokeWidth="0.5" opacity="0.4" />
+                <line x1="80" y1="30" x2="110" y2="15" stroke="hsl(var(--muted-foreground))" strokeWidth="0.5" opacity="0.3" />
               </pattern>
             </defs>
-            <rect width="100%" height="100%" fill="url(#particles)" />
+            <rect width="100%" height="100%" fill="url(#molecular-grid)" />
           </svg>
         </div>
 
@@ -44,7 +55,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6"
+            className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.15] md:leading-[1.2] mb-8"
           >
             Demand Ownership for{" "}
             <span className="text-gold">B2B Teams</span>
@@ -55,7 +66,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed"
+            className="text-lg md:text-xl text-muted-foreground mb-12 max-w-xl mx-auto leading-relaxed"
           >
             We embed with lean teams to build and own demand systems tied directly to pipeline and revenue.
           </motion.p>
