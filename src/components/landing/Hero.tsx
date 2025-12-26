@@ -17,38 +17,49 @@ const Hero = () => {
 
   return (
     <>
-      <section className="min-h-[85vh] flex flex-col justify-center section-padding pt-32 pb-12 relative overflow-hidden">
-        {/* Subtle molecular/particle background texture */}
+      <section className="min-h-[85vh] flex flex-col justify-center section-padding pt-32 pb-12 relative overflow-hidden bg-[#FAFAF8]">
+        {/* Layered textured background */}
         <div className="absolute inset-0 pointer-events-none">
-          {/* Soft radial glows */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_20%,hsl(var(--gold)/0.04)_0%,transparent_50%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_60%,hsl(var(--gold)/0.03)_0%,transparent_45%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_80%,hsl(var(--muted)/0.15)_0%,transparent_60%)]" />
+          {/* Base noise/grain texture */}
+          <div 
+            className="absolute inset-0 opacity-[0.4]"
+            style={{
+              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+            }}
+          />
+          
+          {/* Soft warm gradient overlays */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_15%,rgba(255,191,0,0.08)_0%,transparent_50%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_25%,rgba(255,191,0,0.05)_0%,transparent_40%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_80%,rgba(255,191,0,0.06)_0%,transparent_45%)]" />
           
           {/* Molecular/particle network pattern */}
-          <svg className="absolute inset-0 w-full h-full opacity-[0.09]" xmlns="http://www.w3.org/2000/svg">
+          <svg className="absolute inset-0 w-full h-full opacity-[0.18]" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <pattern id="molecular-grid" x="0" y="0" width="180" height="180" patternUnits="userSpaceOnUse">
-                {/* Nodes (atoms) - gold (#FFBF00) and gray */}
-                <circle cx="25" cy="25" r="2.5" fill="#FFBF00" />
-                <circle cx="110" cy="45" r="1.5" fill="#D1D5DB" />
-                <circle cx="65" cy="90" r="3" fill="#FFBF00" />
-                <circle cx="150" cy="115" r="1.5" fill="#D1D5DB" />
-                <circle cx="40" cy="150" r="2.5" fill="#FFBF00" />
-                <circle cx="160" cy="25" r="1.5" fill="#D1D5DB" />
-                <circle cx="130" cy="160" r="2" fill="#FFBF00" />
+              <pattern id="molecular-grid" x="0" y="0" width="160" height="160" patternUnits="userSpaceOnUse">
+                {/* Nodes (atoms) - gold and gray */}
+                <circle cx="20" cy="20" r="3" fill="#FFBF00" />
+                <circle cx="100" cy="40" r="2" fill="#C9CDD3" />
+                <circle cx="55" cy="80" r="4" fill="#FFBF00" />
+                <circle cx="140" cy="100" r="2" fill="#C9CDD3" />
+                <circle cx="35" cy="135" r="3" fill="#FFBF00" />
+                <circle cx="145" cy="20" r="1.5" fill="#C9CDD3" />
+                <circle cx="115" cy="145" r="2.5" fill="#FFBF00" />
                 
                 {/* Connecting lines (bonds) */}
-                <line x1="25" y1="25" x2="65" y2="90" stroke="#D1D5DB" strokeWidth="0.75" opacity="0.4" />
-                <line x1="65" y1="90" x2="110" y2="45" stroke="#D1D5DB" strokeWidth="0.75" opacity="0.4" />
-                <line x1="65" y1="90" x2="40" y2="150" stroke="#D1D5DB" strokeWidth="0.75" opacity="0.4" />
-                <line x1="110" y1="45" x2="150" y2="115" stroke="#D1D5DB" strokeWidth="0.75" opacity="0.4" />
-                <line x1="110" y1="45" x2="160" y2="25" stroke="#D1D5DB" strokeWidth="0.6" opacity="0.3" />
-                <line x1="150" y1="115" x2="130" y2="160" stroke="#D1D5DB" strokeWidth="0.6" opacity="0.3" />
+                <line x1="20" y1="20" x2="55" y2="80" stroke="#C9CDD3" strokeWidth="1" opacity="0.5" />
+                <line x1="55" y1="80" x2="100" y2="40" stroke="#C9CDD3" strokeWidth="1" opacity="0.5" />
+                <line x1="55" y1="80" x2="35" y2="135" stroke="#C9CDD3" strokeWidth="1" opacity="0.5" />
+                <line x1="100" y1="40" x2="140" y2="100" stroke="#C9CDD3" strokeWidth="1" opacity="0.5" />
+                <line x1="100" y1="40" x2="145" y2="20" stroke="#C9CDD3" strokeWidth="0.8" opacity="0.4" />
+                <line x1="140" y1="100" x2="115" y2="145" stroke="#C9CDD3" strokeWidth="0.8" opacity="0.4" />
               </pattern>
             </defs>
             <rect width="100%" height="100%" fill="url(#molecular-grid)" />
           </svg>
+          
+          {/* Subtle vignette for depth */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(250,250,248,0.7)_100%)]" />
         </div>
 
         <div className="container-narrow w-full text-center relative z-10">
