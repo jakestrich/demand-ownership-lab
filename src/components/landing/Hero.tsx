@@ -26,23 +26,23 @@ const Hero = () => {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_80%,hsl(var(--muted)/0.15)_0%,transparent_60%)]" />
           
           {/* Molecular/particle network pattern */}
-          <svg className="absolute inset-0 w-full h-full opacity-[0.08]" xmlns="http://www.w3.org/2000/svg">
+          <svg className="absolute inset-0 w-full h-full opacity-[0.12]" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <pattern id="molecular-grid" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
-                {/* Nodes (atoms) */}
-                <circle cx="20" cy="20" r="2" fill="hsl(var(--gold))" />
-                <circle cx="80" cy="30" r="1.5" fill="hsl(var(--muted-foreground))" />
-                <circle cx="50" cy="60" r="2.5" fill="hsl(var(--gold))" />
-                <circle cx="100" cy="80" r="1.5" fill="hsl(var(--muted-foreground))" />
-                <circle cx="30" cy="100" r="2" fill="hsl(var(--gold))" />
-                <circle cx="110" cy="15" r="1" fill="hsl(var(--muted-foreground))" />
+              <pattern id="molecular-grid" x="0" y="0" width="140" height="140" patternUnits="userSpaceOnUse">
+                {/* Nodes (atoms) - using gold (#FFBF00) and gray (#6B7280) */}
+                <circle cx="20" cy="20" r="3" fill="#FFBF00" />
+                <circle cx="90" cy="35" r="2" fill="#9CA3AF" />
+                <circle cx="55" cy="70" r="3.5" fill="#FFBF00" />
+                <circle cx="120" cy="90" r="2" fill="#9CA3AF" />
+                <circle cx="35" cy="115" r="3" fill="#FFBF00" />
+                <circle cx="125" cy="20" r="1.5" fill="#9CA3AF" />
                 
                 {/* Connecting lines (bonds) */}
-                <line x1="20" y1="20" x2="50" y2="60" stroke="hsl(var(--muted-foreground))" strokeWidth="0.5" opacity="0.4" />
-                <line x1="50" y1="60" x2="80" y2="30" stroke="hsl(var(--muted-foreground))" strokeWidth="0.5" opacity="0.4" />
-                <line x1="50" y1="60" x2="30" y2="100" stroke="hsl(var(--muted-foreground))" strokeWidth="0.5" opacity="0.4" />
-                <line x1="80" y1="30" x2="100" y2="80" stroke="hsl(var(--muted-foreground))" strokeWidth="0.5" opacity="0.4" />
-                <line x1="80" y1="30" x2="110" y2="15" stroke="hsl(var(--muted-foreground))" strokeWidth="0.5" opacity="0.3" />
+                <line x1="20" y1="20" x2="55" y2="70" stroke="#9CA3AF" strokeWidth="1" opacity="0.5" />
+                <line x1="55" y1="70" x2="90" y2="35" stroke="#9CA3AF" strokeWidth="1" opacity="0.5" />
+                <line x1="55" y1="70" x2="35" y2="115" stroke="#9CA3AF" strokeWidth="1" opacity="0.5" />
+                <line x1="90" y1="35" x2="120" y2="90" stroke="#9CA3AF" strokeWidth="1" opacity="0.5" />
+                <line x1="90" y1="35" x2="125" y2="20" stroke="#9CA3AF" strokeWidth="0.8" opacity="0.4" />
               </pattern>
             </defs>
             <rect width="100%" height="100%" fill="url(#molecular-grid)" />
