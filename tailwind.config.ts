@@ -52,10 +52,13 @@ export default {
         },
         gold: "hsl(var(--gold))",
         "gold-hover": "hsl(var(--gold-hover))",
+        "gold-glow": "hsl(var(--gold-glow))",
         brown: "hsl(var(--brown))",
         "brown-light": "hsl(var(--brown-light))",
         neutral: "hsl(var(--neutral))",
         "neutral-dark": "hsl(var(--neutral-dark))",
+        surface: "hsl(var(--surface))",
+        "surface-elevated": "hsl(var(--surface-elevated))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

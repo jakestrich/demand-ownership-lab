@@ -4,42 +4,40 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
-/* Growth Bio Design System
-   Colors: White, Padres Brown, Padres Gold, Neutral Gray
-   Tone: Calm, confident, senior
-*/
+/* Growth Bio Design System - Dark Theme */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 24 25% 15%;
+    /* Dark theme as default */
+    --background: 220 20% 8%;
+    --foreground: 0 0% 98%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 24 25% 15%;
+    --card: 220 18% 12%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 24 25% 15%;
+    --popover: 220 18% 12%;
+    --popover-foreground: 0 0% 98%;
 
-    /* Padres Brown - Primary dark */
-    --primary: 24 25% 15%;
-    --primary-foreground: 0 0% 100%;
+    /* Padres Brown - Primary */
+    --primary: 0 0% 98%;
+    --primary-foreground: 220 20% 8%;
 
-    /* Neutral Gray - Secondary */
-    --secondary: 0 0% 95%;
-    --secondary-foreground: 24 25% 15%;
+    /* Dark surface */
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 95%;
-    --muted-foreground: 24 15% 40%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 60%;
 
     /* Padres Gold - Accent */
     --accent: 43 100% 57%;
-    --accent-foreground: 24 25% 15%;
+    --accent-foreground: 220 20% 8%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 24 10% 90%;
-    --input: 24 10% 90%;
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
     --ring: 43 100% 57%;
 
     --radius: 0.5rem;
@@ -47,57 +45,21 @@
     /* Custom tokens for Growth Bio */
     --gold: 43 100% 57%;
     --gold-hover: 43 100% 50%;
+    --gold-glow: 43 100% 57%;
     --brown: 24 25% 15%;
     --brown-light: 24 15% 30%;
-    --neutral: 0 0% 95%;
-    --neutral-dark: 0 0% 92%;
+    --neutral: 220 15% 95%;
+    --neutral-dark: 220 18% 12%;
+    --surface: 220 18% 10%;
+    --surface-elevated: 220 18% 14%;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 24 25% 15%;
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 0 0% 98%;
     --sidebar-primary: 43 100% 57%;
-    --sidebar-primary-foreground: 24 25% 15%;
-    --sidebar-accent: 0 0% 95%;
-    --sidebar-accent-foreground: 24 25% 15%;
-    --sidebar-border: 24 10% 90%;
-    --sidebar-ring: 43 100% 57%;
-  }
-
-  .dark {
-    --background: 24 25% 8%;
-    --foreground: 0 0% 95%;
-
-    --card: 24 25% 12%;
-    --card-foreground: 0 0% 95%;
-
-    --popover: 24 25% 12%;
-    --popover-foreground: 0 0% 95%;
-
-    --primary: 43 100% 57%;
-    --primary-foreground: 24 25% 15%;
-
-    --secondary: 24 20% 18%;
-    --secondary-foreground: 0 0% 95%;
-
-    --muted: 24 20% 18%;
-    --muted-foreground: 24 10% 60%;
-
-    --accent: 43 100% 57%;
-    --accent-foreground: 24 25% 15%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 95%;
-
-    --border: 24 20% 20%;
-    --input: 24 20% 20%;
-    --ring: 43 100% 57%;
-
-    --sidebar-background: 24 25% 10%;
-    --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 43 100% 57%;
-    --sidebar-primary-foreground: 24 25% 15%;
-    --sidebar-accent: 24 20% 18%;
-    --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 24 20% 20%;
+    --sidebar-primary-foreground: 220 20% 8%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 220 15% 20%;
     --sidebar-ring: 43 100% 57%;
   }
 }
@@ -127,5 +89,13 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  .gold-glow {
+    text-shadow: 0 0 40px hsl(var(--gold) / 0.4);
+  }
+
+  .card-glow {
+    box-shadow: 0 0 0 1px hsl(var(--gold) / 0.1), 0 8px 40px -12px hsl(var(--gold) / 0.15);
   }
 }

@@ -1,14 +1,11 @@
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/landing/Header";
 import Hero from "@/components/landing/Hero";
-import IsGrowthBioForYou from "@/components/landing/IsGrowthBioForYou";
-import TheProblem from "@/components/landing/TheProblem";
-import WhatWeOwn from "@/components/landing/WhatWeOwn";
-import HowItWorks from "@/components/landing/HowItWorks";
-import OurApproach from "@/components/landing/OurApproach";
-import Testimonials from "@/components/landing/Testimonials";
-import FAQ from "@/components/landing/FAQ";
-import FinalCTA from "@/components/landing/FinalCTA";
+import About from "@/components/landing/About";
+import ThreePillars from "@/components/landing/ThreePillars";
+import WhatYouGet from "@/components/landing/WhatYouGet";
+import HowWeWork from "@/components/landing/HowWeWork";
+import ContactCTA from "@/components/landing/ContactCTA";
 import Footer from "@/components/landing/Footer";
 
 const Index = () => {
@@ -28,14 +25,11 @@ const Index = () => {
         <Header />
         <main>
           <Hero />
-          <IsGrowthBioForYou />
-          <TheProblem />
-          <WhatWeOwn />
-          <HowItWorks />
-          <OurApproach />
-          <Testimonials />
-          <FAQ />
-          <FinalCTA />
+          <About />
+          <ThreePillars />
+          <WhatYouGet />
+          <HowWeWork />
+          <ContactCTA />
         </main>
         <Footer />
       </div>
