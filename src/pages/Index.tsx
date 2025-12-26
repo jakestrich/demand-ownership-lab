@@ -7,6 +7,7 @@ import ThreePillars from "@/components/landing/ThreePillars";
 import HowWeWork from "@/components/landing/HowWeWork";
 import WhatYouGet from "@/components/landing/WhatYouGet";
 import Testimonials from "@/components/landing/Testimonials";
+import FAQ from "@/components/landing/FAQ";
 import ContactCTA from "@/components/landing/ContactCTA";
 import Footer from "@/components/landing/Footer";
 
@@ -33,6 +34,7 @@ const Index = () => {
           <HowWeWork />
           <WhatYouGet />
           <Testimonials />
+          <FAQ />
           <ContactCTA />
         </main>
         <Footer />
