@@ -10,12 +10,6 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <img src={logo} alt="Growth Bio" className="h-8" />
 
-          <nav className="flex items-center gap-8 text-sm text-muted-foreground">
-            <a href="#services" className="hover:text-foreground transition-colors">Services</a>
-            <a href="#process" className="hover:text-foreground transition-colors">Process</a>
-            <a href="#contact" className="hover:text-foreground transition-colors">Contact</a>
-          </nav>
-
           <div className="flex items-center gap-6">
             <a
               href="https://linkedin.com/company/growthbio"

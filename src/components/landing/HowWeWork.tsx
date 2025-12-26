@@ -1,25 +1,25 @@
 import { motion } from "framer-motion";
 
-const steps = [
+const phases = [
   {
-    number: "01",
-    title: "Discovery",
-    description: "Deep dive into your business, ICP, and current growth metrics.",
+    name: "Architect",
+    description: "Define the demand system architecture and success metrics.",
   },
   {
-    number: "02",
-    title: "Strategy",
-    description: "Build a custom growth roadmap aligned to your goals and resources.",
+    name: "Instrument",
+    description: "Connect data, build attribution, and enable visibility.",
   },
   {
-    number: "03",
-    title: "Execute",
-    description: "Implement campaigns, workflows, and infrastructure together.",
+    name: "Activate",
+    description: "Launch campaigns, workflows, and outbound motions.",
   },
   {
-    number: "04",
-    title: "Scale",
-    description: "Optimize, iterate, and build systems that compound over time.",
+    name: "Calibrate",
+    description: "Analyze results weekly and adjust in real time.",
+  },
+  {
+    name: "Compound",
+    description: "Scale what works and build systems that grow with you.",
   },
 ];
 
@@ -33,34 +33,57 @@ const HowWeWork = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            How We <span className="text-gold">Work Together</span>
+          <h2 className="text-3xl md:text-4xl font-bold">
+            How We <span className="text-gold">Work</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            A structured approach to driving predictable, scalable growth.
-          </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {steps.map((step, index) => (
+        {/* Timeline - Horizontal on desktop, vertical on mobile */}
+        <div className="hidden lg:flex items-start justify-between relative">
+          {/* Connecting line */}
+          <div className="absolute top-5 left-0 right-0 h-px bg-border" />
+          
+          {phases.map((phase, index) => (
             <motion.div
-              key={step.number}
+              key={phase.name}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-gold text-brown rounded-xl p-6 relative overflow-hidden"
+              className="relative flex-1 text-center px-4"
             >
-              <div className="text-5xl font-bold opacity-20 absolute top-4 right-4">
-                {step.number}
+              <div className="w-10 h-10 bg-gold rounded-full flex items-center justify-center mx-auto mb-4 relative z-10">
+                <span className="text-sm font-semibold text-foreground">{index + 1}</span>
               </div>
-              <div className="relative z-10">
-                <div className="text-lg font-bold mb-1">{step.number}</div>
-                <h3 className="text-xl font-semibold mb-3">{step.title}</h3>
-                <p className="text-brown-light text-sm leading-relaxed">
-                  {step.description}
-                </p>
+              <h3 className="text-lg font-semibold mb-2">{phase.name}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {phase.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Mobile vertical timeline */}
+        <div className="lg:hidden space-y-8 relative pl-8">
+          {/* Vertical connecting line */}
+          <div className="absolute top-0 bottom-0 left-4 w-px bg-border" />
+          
+          {phases.map((phase, index) => (
+            <motion.div
+              key={phase.name}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="relative"
+            >
+              <div className="absolute -left-8 top-0 w-8 h-8 bg-gold rounded-full flex items-center justify-center z-10">
+                <span className="text-sm font-semibold text-foreground">{index + 1}</span>
               </div>
+              <h3 className="text-lg font-semibold mb-1">{phase.name}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {phase.description}
+              </p>
             </motion.div>
           ))}
         </div>
