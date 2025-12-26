@@ -2,41 +2,45 @@ import { motion } from "framer-motion";
 
 const phases = [
   {
-    name: "Architect",
-    description: "Define the demand system architecture and success metrics.",
+    name: "Align",
+    description: "Get clear on the demand motion. Align on ICP, sales process, and success metrics so demand is tied directly to pipeline and revenue.",
   },
   {
-    name: "Instrument",
-    description: "Connect data, build attribution, and enable visibility.",
+    name: "Build",
+    description: "Put the system in place. Connect data, configure attribution, and set up the GTM infrastructure needed for visibility and scale.",
   },
   {
     name: "Activate",
-    description: "Launch campaigns, workflows, and outbound motions.",
+    description: "Launch and drive momentum. Execute paid campaigns, workflows, and outbound motions to generate real, qualified pipeline.",
   },
   {
-    name: "Calibrate",
-    description: "Analyze results weekly and adjust in real time.",
-  },
-  {
-    name: "Compound",
-    description: "Scale what works and build systems that grow with you.",
+    name: "Scale",
+    description: "Double down on what works. Optimize weekly, refine in real time, and scale the channels and systems driving trusted growth.",
   },
 ];
 
 const HowWeWork = () => {
   return (
-    <section id="process" className="section-padding">
+    <section id="process" className="section-padding bg-secondary">
       <div className="container-narrow">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-4"
         >
           <h2 className="text-3xl md:text-4xl font-bold">
-            How We <span className="text-gold">Work</span>
+            How It <span className="text-gold">Works</span>
           </h2>
         </motion.div>
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center text-muted-foreground mb-16 max-w-xl mx-auto"
+        >
+          A simple, repeatable way to turn demand into trusted pipeline.
+        </motion.p>
 
         {/* Timeline - Horizontal on desktop, vertical on mobile */}
         <div className="hidden lg:flex items-start justify-between relative">
@@ -53,7 +57,7 @@ const HowWeWork = () => {
               className="relative flex-1 text-center px-4"
             >
               <div className="w-10 h-10 bg-gold rounded-full flex items-center justify-center mx-auto mb-4 relative z-10">
-                <span className="text-sm font-semibold text-foreground">{index + 1}</span>
+                <span className="text-sm font-semibold text-foreground">0{index + 1}</span>
               </div>
               <h3 className="text-lg font-semibold mb-2">{phase.name}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -78,7 +82,7 @@ const HowWeWork = () => {
               className="relative"
             >
               <div className="absolute -left-8 top-0 w-8 h-8 bg-gold rounded-full flex items-center justify-center z-10">
-                <span className="text-sm font-semibold text-foreground">{index + 1}</span>
+                <span className="text-sm font-semibold text-foreground">0{index + 1}</span>
               </div>
               <h3 className="text-lg font-semibold mb-1">{phase.name}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
