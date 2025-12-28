@@ -53,6 +53,12 @@
     --surface-elevated: 220 10% 98%;
     --surface-contrast: 220 10% 96%;
 
+    /* Hero dark theme tokens */
+    --hero-bg: 24 20% 8%;
+    --hero-bg-light: 24 15% 12%;
+    --hero-text: 0 0% 98%;
+    --hero-text-muted: 24 10% 70%;
+
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 220 20% 12%;
     --sidebar-primary: 43 100% 50%;
