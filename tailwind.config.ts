@@ -59,6 +59,12 @@ export default {
         surface: "hsl(var(--surface))",
         "surface-elevated": "hsl(var(--surface-elevated))",
         "surface-contrast": "hsl(var(--surface-contrast))",
+        hero: {
+          bg: "hsl(var(--hero-bg))",
+          "bg-light": "hsl(var(--hero-bg-light))",
+          text: "hsl(var(--hero-text))",
+          "text-muted": "hsl(var(--hero-text-muted))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
