@@ -21,7 +21,7 @@ const phases = [
 
 const HowWeWork = () => {
   return (
-    <section id="process" className="section-padding bg-secondary">
+    <section id="process" className="section-padding bg-gold/5">
       <div className="container-narrow">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

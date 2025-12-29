@@ -9,15 +9,18 @@ const problems = [
 
 const TheProblem = () => {
   return (
-    <section className="section-padding">
-      <div className="container-narrow">
+    <section className="section-padding bg-hero-bg relative overflow-hidden">
+      {/* Gradient overlay matching Hero */}
+      <div className="absolute inset-0 bg-gradient-to-br from-hero-gradient-start via-hero-gradient-mid to-hero-gradient-end opacity-90" />
+      
+      <div className="container-narrow relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold">
+          <h2 className="text-3xl md:text-4xl font-bold text-hero-text">
             The problem isn't effort. It's <span className="text-gold">ownership</span>.
           </h2>
         </motion.div>
@@ -30,9 +33,9 @@ const TheProblem = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="text-center p-6 bg-secondary rounded-lg"
+              className="text-center p-6 bg-white/5 backdrop-blur-sm rounded-lg border border-white/10"
             >
-              <p className="text-foreground font-medium">{problem}</p>
+              <p className="text-hero-text font-medium">{problem}</p>
             </motion.div>
           ))}
         </div>
