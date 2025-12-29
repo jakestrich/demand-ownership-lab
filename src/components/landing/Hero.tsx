@@ -10,8 +10,8 @@ const Hero = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
-    <>
-      <section className="min-h-[70vh] flex flex-col justify-center section-padding pt-32 pb-12 relative overflow-hidden bg-hero-bg">
+    <div className="min-h-screen flex flex-col">
+      <section className="flex-1 flex flex-col justify-center section-padding pt-32 pb-8 relative overflow-hidden bg-hero-bg">
         {/* Gradient overlays for depth */}
         <div className="absolute inset-0 pointer-events-none">
           {/* Base warm gradient */}
@@ -74,7 +74,7 @@ const Hero = () => {
 
       {/* Scheduling Modal */}
       <SchedulingModal open={isModalOpen} onOpenChange={setIsModalOpen} />
-    </>
+    </div>
   );
 };
 

@@ -7,6 +7,10 @@
 /* Growth Bio Design System - Light Theme */
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
   :root {
     /* White background, dark text */
     --background: 0 0% 100%;
