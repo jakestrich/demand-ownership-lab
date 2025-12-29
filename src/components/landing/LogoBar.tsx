@@ -19,8 +19,12 @@ const logos = [
 
 const LogoBar = () => {
   return (
-    <div className="w-full overflow-hidden py-4 bg-secondary/30 group">
-      <motion.div
+    <div className="w-full py-6 bg-secondary/30">
+      <p className="text-xs text-muted-foreground uppercase tracking-widest text-center mb-4">
+        Trusted by teams at:
+      </p>
+      <div className="overflow-hidden group">
+        <motion.div
         className="flex gap-16 md:gap-20 items-center group-hover:[animation-play-state:paused]"
         animate={{
           x: [0, -1000],
@@ -47,7 +51,8 @@ const LogoBar = () => {
             />
           </div>
         ))}
-      </motion.div>
+        </motion.div>
+      </div>
     </div>
   );
 };
