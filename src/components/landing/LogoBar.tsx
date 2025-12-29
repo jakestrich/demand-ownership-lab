@@ -1,9 +1,11 @@
 import { motion } from "framer-motion";
-import benchlingLogo from "@/assets/logos/benchling.png";
+import benchlingLogo from "@/assets/logos/benchling-new.png";
 import beehiivLogo from "@/assets/logos/beehiiv.svg";
 import albertLogo from "@/assets/logos/albert.png";
 import ganymedeLogo from "@/assets/logos/ganymede.png";
 import flatironLogo from "@/assets/logos/flatiron.png";
+import tukiHealthLogo from "@/assets/logos/tuki-health.png";
+import cytenaLogo from "@/assets/logos/cytena.jpg";
 
 const logos = [
   { name: "Benchling", src: benchlingLogo },
@@ -11,6 +13,8 @@ const logos = [
   { name: "Albert", src: albertLogo },
   { name: "Ganymede", src: ganymedeLogo },
   { name: "Flatiron", src: flatironLogo },
+  { name: "Tuki Health", src: tukiHealthLogo },
+  { name: "Cytena", src: cytenaLogo },
 ];
 
 const LogoBar = () => {
