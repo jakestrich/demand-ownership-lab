@@ -11,7 +11,7 @@ const Hero = () => {
 
   return (
     <>
-      <section className="min-h-[90vh] flex flex-col justify-center section-padding pt-32 pb-16 relative overflow-hidden bg-hero-bg">
+      <section className="min-h-[70vh] flex flex-col justify-center section-padding pt-32 pb-12 relative overflow-hidden bg-hero-bg">
         {/* Gradient overlays for depth */}
         <div className="absolute inset-0 pointer-events-none">
           {/* Base warm gradient */}
