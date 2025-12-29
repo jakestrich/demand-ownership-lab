@@ -20,13 +20,12 @@ const pillars = [
     title: "Outbound Lead Generation",
     shortDescription: "Targeted outbound built on real signals, not generic lists.",
     description:
-      "We design outbound motions that work in complex B2B environments where timing, relevance, and credibility matter. Outbound is powered by intent signals, enrichment, and tight alignment with sales — not volume-based outreach.",
+      "We design outbound motions for complex B2B environments where timing, relevance, and credibility matter. Outreach is powered by intent, enrichment, and tight alignment with sales.",
     capabilities: [
       "ICP definition & account targeting",
       "Signal-based outbound (intent, activity, fit)",
-      "SDR workflows & sequencing strategy",
+      "SDR workflows & sequencing",
       "Lead scoring, routing, and sales handoff",
-      "Feedback loops between sales and demand",
     ],
   },
   {
