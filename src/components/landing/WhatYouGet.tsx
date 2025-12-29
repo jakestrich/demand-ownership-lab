@@ -1,26 +1,31 @@
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { Target, Wrench, TrendingUp, Users, Scale } from "lucide-react";
 
 const benefits = [
   {
+    icon: Target,
     title: "Strategic Ownership",
     description: "One owner accountable for demand and pipeline momentum.",
   },
   {
+    icon: Wrench,
     title: "Hands-On Execution",
-    description: "Channels run, systems built, changes shipped. No junior handoffs.",
+    description: "Channels run, systems built, changes shipped.",
   },
   {
+    icon: TrendingUp,
     title: "Sales Confidence",
     description: "Clean signals and clear attribution sales can trust.",
   },
   {
+    icon: Users,
     title: "Founder-Level Partnership",
     description: "We operate as an extension of your leadership team.",
   },
   {
-    title: "A Real Alternative to Hiring",
-    description: "Senior execution without the cost or risk of hiring and stacking agencies.",
+    icon: Scale,
+    title: "Alternative to Hiring",
+    description: "Senior execution without the cost or risk of stacking agencies.",
   },
 ];
 
@@ -39,27 +44,42 @@ const WhatYouGet = () => {
           </h2>
         </motion.div>
 
-        <div className="max-w-2xl mx-auto">
-          <div className="space-y-6">
-            {benefits.map((benefit, index) => (
-              <motion.div
-                key={benefit.title}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="flex gap-4"
-              >
-                <div className="flex-shrink-0 w-6 h-6 bg-gold/10 rounded-full flex items-center justify-center mt-0.5">
-                  <Check className="w-4 h-4 text-gold" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground">{benefit.title}</h3>
-                  <p className="text-muted-foreground text-sm">{benefit.description}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {benefits.slice(0, 3).map((benefit, index) => (
+            <motion.div
+              key={benefit.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className="group p-5 rounded-lg border border-border/50 bg-surface-light hover:border-gold/30 transition-colors"
+            >
+              <div className="w-10 h-10 bg-gold/10 rounded-lg flex items-center justify-center mb-3 group-hover:bg-gold/20 transition-colors">
+                <benefit.icon className="w-5 h-5 text-gold" />
+              </div>
+              <h3 className="font-semibold text-foreground mb-1">{benefit.title}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">{benefit.description}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 max-w-2xl mx-auto">
+          {benefits.slice(3).map((benefit, index) => (
+            <motion.div
+              key={benefit.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: (index + 3) * 0.1 }}
+              className="group p-5 rounded-lg border border-border/50 bg-surface-light hover:border-gold/30 transition-colors"
+            >
+              <div className="w-10 h-10 bg-gold/10 rounded-lg flex items-center justify-center mb-3 group-hover:bg-gold/20 transition-colors">
+                <benefit.icon className="w-5 h-5 text-gold" />
+              </div>
+              <h3 className="font-semibold text-foreground mb-1">{benefit.title}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">{benefit.description}</p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
