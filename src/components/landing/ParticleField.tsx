@@ -31,16 +31,16 @@ const ParticleField = () => {
     window.addEventListener("resize", resizeCanvas);
 
     // Initialize particles
-    const particleCount = 40;
+    const particleCount = 80;
     particlesRef.current = [];
 
     for (let i = 0; i < particleCount; i++) {
       particlesRef.current.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        size: Math.random() * 3 + 1,
-        speedY: -(Math.random() * 0.15 + 0.05),
-        speedX: (Math.random() - 0.5) * 0.1,
+        size: Math.random() * 6 + 2,
+        speedY: -(Math.random() * 0.75 + 0.25),
+        speedX: (Math.random() - 0.5) * 0.5,
         opacity: Math.random() * 0.3 + 0.1,
         blur: Math.random() * 2,
       });
