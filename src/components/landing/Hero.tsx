@@ -47,7 +47,7 @@ const Hero = () => {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="text-lg md:text-xl text-hero-text-muted mb-14 max-w-2xl mx-auto leading-relaxed"
           >
-            We own enterprise demand for teams selling into long, high-stakes sales cycles.
+            We own enterprise demand for long, high-stakes sales cycles.
           </motion.p>
 
           {/* CTA */}
