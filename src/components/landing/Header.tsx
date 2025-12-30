@@ -16,7 +16,7 @@ const Header = () => {
           <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
             <a href="#services" className="hover:text-foreground transition-colors">Services</a>
             <a href="#process" className="hover:text-foreground transition-colors">Process</a>
-            <a href="#contact" className="hover:text-foreground transition-colors">Contact</a>
+            <a href="#faq" className="hover:text-foreground transition-colors">FAQ</a>
           </nav>
           <Button variant="gold" size="lg" onClick={() => setIsModalOpen(true)}>
             Book an Intro
