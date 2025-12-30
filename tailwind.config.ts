@@ -105,6 +105,31 @@ export default {
           "60%": { transform: "translateX(-2px)" },
           "80%": { transform: "translateX(2px)" },
         },
+        "sway": {
+          "0%, 100%": { transform: "rotate(0deg)" },
+          "25%": { transform: "rotate(-8deg)" },
+          "75%": { transform: "rotate(8deg)" },
+        },
+        "tighten": {
+          "0%, 100%": { transform: "rotate(0deg)" },
+          "25%": { transform: "rotate(-20deg)" },
+          "50%": { transform: "rotate(15deg)" },
+          "75%": { transform: "rotate(-10deg)" },
+        },
+        "arrow-hit": {
+          "0%": { transform: "translateX(-20px) translateY(-20px)", opacity: "0" },
+          "60%": { transform: "translateX(2px) translateY(2px)", opacity: "1" },
+          "100%": { transform: "translateX(0) translateY(0)", opacity: "1" },
+        },
+        "draw-up": {
+          "0%": { transform: "translateY(4px)", opacity: "0.5" },
+          "50%": { transform: "translateY(-2px)", opacity: "1" },
+          "100%": { transform: "translateY(0)", opacity: "1" },
+        },
+        "flicker": {
+          "0%, 100%": { opacity: "1", transform: "scaleY(1)" },
+          "50%": { opacity: "0.8", transform: "scaleY(0.9)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -112,6 +137,11 @@ export default {
         "fade-up": "fade-up 0.6s ease-out forwards",
         "fade-in": "fade-in 0.6s ease-out forwards",
         "shake": "shake 0.4s ease-in-out",
+        "sway": "sway 0.6s ease-in-out infinite",
+        "tighten": "tighten 0.5s ease-in-out infinite",
+        "arrow-hit": "arrow-hit 0.4s ease-out forwards",
+        "draw-up": "draw-up 0.5s ease-out forwards",
+        "flicker": "flicker 0.3s ease-in-out infinite",
       },
     },
   },
