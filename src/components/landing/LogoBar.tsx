@@ -6,6 +6,7 @@ import ganymedeLogo from "@/assets/logos/ganymede.png";
 import flatironLogo from "@/assets/logos/flatiron.png";
 import tukiHealthLogo from "@/assets/logos/tuki-health.png";
 import cytenaLogo from "@/assets/logos/cytena.jpg";
+import twistBioscienceLogo from "@/assets/logos/twist-bioscience.png";
 
 const logos = [
   { name: "Benchling", src: benchlingLogo },
@@ -15,6 +16,7 @@ const logos = [
   { name: "Flatiron", src: flatironLogo },
   { name: "Tuki Health", src: tukiHealthLogo },
   { name: "Cytena", src: cytenaLogo },
+  { name: "Twist Bioscience", src: twistBioscienceLogo },
 ];
 
 const LogoBar = () => {
