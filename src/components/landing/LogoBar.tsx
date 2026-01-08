@@ -4,7 +4,6 @@ import beehiivLogo from "@/assets/logos/beehiiv.png";
 import albertLogo from "@/assets/logos/albert.png";
 import ganymedeLogo from "@/assets/logos/ganymede.png";
 import flatironLogo from "@/assets/logos/flatiron.png";
-import tukiHealthLogo from "@/assets/logos/tuki-health.png";
 import cytenaLogo from "@/assets/logos/cytena.png";
 import twistBioscienceLogo from "@/assets/logos/twist-bioscience.png";
 import teamsenseLogo from "@/assets/logos/teamsense.png";
@@ -15,7 +14,6 @@ const logos = [
   { name: "Albert", src: albertLogo },
   { name: "Ganymede", src: ganymedeLogo },
   { name: "Flatiron", src: flatironLogo },
-  { name: "Tuki Health", src: tukiHealthLogo },
   { name: "Cytena", src: cytenaLogo },
   { name: "Twist Bioscience", src: twistBioscienceLogo },
   { name: "TeamSense", src: teamsenseLogo },
