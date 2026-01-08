@@ -30,8 +30,12 @@ const ParticleField = () => {
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
 
-    // Initialize particles
-    const particleCount = 80;
+    // Check for reduced motion preference
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    // Initialize particles (reduced count for better performance)
+    const particleCount = 50;
     particlesRef.current = [];
 
     for (let i = 0; i < particleCount; i++) {
@@ -62,19 +66,16 @@ const ParticleField = () => {
         if (particle.x < -10) particle.x = canvas.width + 10;
         if (particle.x > canvas.width + 10) particle.x = -10;
 
-        // Draw particle with blur effect
-        ctx.save();
-        ctx.filter = `blur(${particle.blur}px)`;
+        // Draw particle (blur handled by CSS for GPU acceleration)
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 191, 0, ${particle.opacity * 0.4})`;
+        ctx.fillStyle = `rgba(255, 191, 0, ${particle.opacity * 0.5})`;
         ctx.fill();
-        ctx.restore();
 
-        // Draw sharper core
+        // Draw brighter core
         ctx.beginPath();
-        ctx.arc(particle.x, particle.y, particle.size * 0.5, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${particle.opacity * 0.3})`;
+        ctx.arc(particle.x, particle.y, particle.size * 0.4, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${particle.opacity * 0.4})`;
         ctx.fill();
       });
 
@@ -95,7 +96,11 @@ const ParticleField = () => {
     <canvas
       ref={canvasRef}
       className="absolute inset-0 w-full h-full pointer-events-none"
-      style={{ opacity: 0.6 }}
+      style={{ 
+        opacity: 0.6,
+        filter: 'blur(1px)',
+        willChange: 'transform'
+      }}
     />
   );
 };
