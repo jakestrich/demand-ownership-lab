@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
-import benchlingLogo from "@/assets/logos/benchling-new.png";
-import beehiivLogo from "@/assets/logos/beehiiv.svg";
+import benchlingLogo from "@/assets/logos/benchling.png";
+import beehiivLogo from "@/assets/logos/beehiiv.png";
 import albertLogo from "@/assets/logos/albert.png";
 import ganymedeLogo from "@/assets/logos/ganymede.png";
 import flatironLogo from "@/assets/logos/flatiron.png";
 import tukiHealthLogo from "@/assets/logos/tuki-health.png";
-import cytenaLogo from "@/assets/logos/cytena.jpg";
+import cytenaLogo from "@/assets/logos/cytena.png";
 import twistBioscienceLogo from "@/assets/logos/twist-bioscience.png";
-import teamsenseLogo from "@/assets/logos/teamsense.jpg";
+import teamsenseLogo from "@/assets/logos/teamsense.png";
 
 const logos = [
   { name: "Benchling", src: benchlingLogo },
@@ -51,7 +51,7 @@ const LogoBar = () => {
             <img 
               src={logo.src} 
               alt={logo.name} 
-              className={`h-5 md:h-7 w-auto object-contain ${logo.name === "Benchling" ? "max-w-[90px] md:max-w-[110px]" : ""}`}
+              className="h-5 md:h-7 w-auto object-contain"
             />
           </div>
         ))}
