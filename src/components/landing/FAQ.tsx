@@ -36,7 +36,7 @@ const faqs = [
 
 const FAQ = () => {
   return (
-    <section className="section-padding">
+    <section id="faq" className="section-padding">
       <div className="container-narrow">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
