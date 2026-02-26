@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 
 const problems = [
-  "Activity without accountability",
-  "Tools without systems",
-  "Reporting without decisions",
-  "Marketing sales doesn't trust",
+  "Activity without pipeline accountability",
+  "Generic messaging for scientific buyers",
+  "Tools disconnected from the sales process",
+  "Marketing that commercial teams don't trust",
 ];
 
 const TheProblem = () => {
@@ -21,7 +21,7 @@ const TheProblem = () => {
           className="text-center mb-12"
         >
           <h2 className="text-3xl md:text-4xl font-bold text-hero-text">
-            The problem isn't effort. It's <span className="text-gold">ownership</span>.
+            Biotech marketing is broken. The problem is <span className="text-gold">ownership</span>.
           </h2>
         </motion.div>
 

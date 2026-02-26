@@ -3,19 +3,19 @@ import { motion } from "framer-motion";
 const phases = [
   {
     name: "Align",
-    description: "Get clear on the demand motion. Align on ICP, sales process, and success metrics so demand is tied directly to pipeline and revenue.",
+    description: "Define ICP, buying committee, and sales motion within scientific markets.",
   },
   {
-    name: "Build",
-    description: "Put the system in place. Connect data, configure attribution, and set up the GTM infrastructure needed for visibility and scale.",
+    name: "Engineer",
+    description: "Build systems that create attribution clarity and signal integrity.",
   },
   {
     name: "Activate",
-    description: "Launch and drive momentum. Execute paid campaigns, workflows, and outbound motions to generate real, qualified pipeline.",
+    description: "Launch inbound and outbound programs tailored to technical buyers.",
   },
   {
     name: "Scale",
-    description: "Double down on what works. Optimize weekly, refine in real time, and scale the channels and systems driving trusted growth.",
+    description: "Optimize around pipeline velocity, deal quality, and revenue momentum.",
   },
 ];
 
@@ -39,7 +39,7 @@ const HowWeWork = () => {
           viewport={{ once: true }}
           className="text-center text-muted-foreground mb-16 max-w-xl mx-auto"
         >
-          A simple, repeatable way to turn demand into trusted pipeline.
+          A repeatable process to turn biotech demand into trusted pipeline.
         </motion.p>
 
         {/* Timeline - Horizontal on desktop, vertical on mobile */}

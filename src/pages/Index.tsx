@@ -15,10 +15,10 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Growth Bio | Demand Ownership for B2B Teams</title>
+        <title>Growth Bio | Growth Marketing for Life Sciences</title>
         <meta
           name="description"
-          content="We embed with lean teams to build and own demand systems tied directly to pipeline and revenue. Demand ownership for B2B teams."
+          content="Growth marketing and go-to-market execution for biotech and life sciences companies navigating complex B2B sales cycles."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="canonical" href="https://growth.bio" />

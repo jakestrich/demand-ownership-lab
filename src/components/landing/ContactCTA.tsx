@@ -20,10 +20,10 @@ const ContactCTA = () => {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-hero-text">
-              Let's Build Demand Sales Can <span className="text-gold">Trust</span>
+              Let's Build Pipeline Your Commercial Team Can <span className="text-gold">Trust</span>
             </h2>
             <p className="text-lg text-hero-text-muted mb-10 max-w-xl mx-auto">
-              No long contracts. No vendor sprawl. Just owned outcomes.
+              No long contracts. No generic agencies. Just biotech growth, owned.
             </p>
             <Button 
               variant="gold" 

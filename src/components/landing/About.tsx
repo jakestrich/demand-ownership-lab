@@ -5,31 +5,31 @@ import { useState } from "react";
 const icps = [
   {
     icon: Rocket,
-    title: "Founder Scaling Without Adding Headcount",
+    title: "Biotech Founder Scaling Commercial Operations",
     bullets: [
-      "Post-PMF and growing fast",
-      "Need demand without a marketing hire",
-      "Want accountability, not advice",
+      "Post-Series A and ready to grow commercially",
+      "Need demand without a full marketing hire",
+      "Want pipeline accountability, not activity reports",
     ],
     iconType: "rocket" as const,
   },
   {
     icon: Users,
-    title: "Head of Marketing Who Needs Sales Trust",
+    title: "Marketing Lead Bridging Science and Sales",
     bullets: [
-      "Inherited scattered demand efforts",
-      "Sales team is skeptical",
-      "Need pipeline, not activity metrics",
+      "Inherited scattered demand in a regulated market",
+      "Commercial team is skeptical of marketing",
+      "Need pipeline that withstands executive scrutiny",
     ],
     iconType: "users" as const,
   },
   {
     icon: Settings,
-    title: "GTM Leader Fixing a Fragmented Stack",
+    title: "Commercial Leader Unifying a Fragmented Stack",
     bullets: [
       "Tools everywhere, systems nowhere",
-      "Data silos blocking decisions",
-      "Ready to consolidate and own",
+      "Data silos blocking go-to-market decisions",
+      "Ready to consolidate and own the growth engine",
     ],
     iconType: "gear" as const,
   },
