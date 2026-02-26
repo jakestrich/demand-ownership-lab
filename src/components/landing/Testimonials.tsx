@@ -4,17 +4,17 @@ const testimonials = [
   {
     quote: "They came in, built the system, and now we have pipeline we can actually trust.",
     author: "VP of Marketing",
-    company: "Series B SaaS",
+    company: "Series B Biotech",
   },
   {
     quote: "For the first time, sales and marketing are working from the same playbook.",
     author: "Founder & CEO",
-    company: "B2B Platform",
+    company: "Life Science Tools Company",
   },
   {
     quote: "No fluff. No decks. Just execution that moved the needle.",
     author: "Head of Growth",
-    company: "Enterprise SaaS",
+    company: "Biotech Platform",
   },
 ];
 

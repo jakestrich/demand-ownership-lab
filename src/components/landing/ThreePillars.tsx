@@ -3,43 +3,42 @@ import { Settings, Target, TrendingUp } from "lucide-react";
 
 const pillars = [
   {
-    icon: Settings,
-    title: "GTM Engineering",
-    shortDescription: "The infrastructure that makes demand measurable, trustworthy, and scalable.",
+    icon: Target,
+    title: "Demand Generation",
+    shortDescription: "Full-funnel growth programs built for scientific buyers and long enterprise cycles.",
     description:
-      "We build and own the technical foundation that connects marketing activity to sales outcomes. Clean data, reliable attribution, and systems sales teams actually trust.",
+      "We own demand execution end-to-end for life sciences companies. From paid acquisition to lifecycle and ABM, every program is optimized for pipeline quality, deal velocity, and revenue momentum.",
     capabilities: [
-      "Clay & AI-powered GTM workflows",
-      "CRM automation & integrations",
-      "Marketing & sales operations alignment",
-      "Data enrichment & routing logic",
+      "Paid media targeting niche scientific audiences",
+      "ABM for lab and enterprise accounts",
+      "Lifecycle programs for technical buyers",
+      "Content amplification for thought leadership",
     ],
   },
   {
-    icon: Target,
-    title: "Outbound Lead Generation",
-    shortDescription: "Targeted outbound built on real signals, not generic lists.",
+    icon: Settings,
+    title: "GTM Systems & Attribution",
+    shortDescription: "Clean systems that create sales trust in regulated environments.",
     description:
-      "We design outbound motions for complex B2B environments where timing, relevance, and credibility matter. Powered by intent signals, enrichment, and tight alignment with sales.",
+      "We build and own the technical foundation that connects marketing activity to sales outcomes in biotech. Clean data, reliable attribution, and systems commercial teams actually trust.",
     capabilities: [
-      "ICP definition & account targeting",
-      "Signal-based outbound (intent, activity, fit)",
-      "SDR workflows & sequencing",
-      "Lead scoring, routing, and sales handoff",
+      "CRM architecture for biotech sales cycles",
+      "Attribution models tied to pipeline",
+      "Lifecycle logic and lead routing",
+      "Data enrichment and signal tracking",
     ],
   },
   {
     icon: TrendingUp,
-    title: "Growth Marketing",
-    shortDescription: "Full-funnel performance marketing tied directly to pipeline.",
+    title: "Signal-Driven Outbound",
+    shortDescription: "Outbound engineered for high-trust scientific markets.",
     description:
-      "We own demand execution end-to-end — from paid acquisition to lifecycle and ABM — optimizing for pipeline quality, velocity, and revenue momentum.",
+      "We design outbound motions for complex life sciences environments where timing, relevance, and scientific credibility matter. Powered by intent signals, enrichment, and tight alignment with sales.",
     capabilities: [
-      "Performance & paid media management",
-      "ABM strategy & execution",
-      "Email & lifecycle workflows",
-      "Forecasting, reporting, & analytics",
-      "Landing pages and website design/development",
+      "ICP development for life sciences verticals",
+      "Intent-driven prospecting",
+      "Scientific persona targeting",
+      "Sales enablement alignment",
     ],
   },
 ];
@@ -55,10 +54,10 @@ const ThreePillars = () => {
           className="text-center mb-12"
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Three Pillars of <span className="text-gold">Demand Ownership</span>
+            The Life Sciences <span className="text-gold">Growth Engine</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            A comprehensive approach that engineers the system, creates trusted signals, and generates demand sales actually trusts.
+            A focused system designed for complex scientific sales environments.
           </p>
         </motion.div>
 
@@ -98,11 +97,11 @@ const ThreePillars = () => {
           viewport={{ once: true }}
           className="text-center text-sm text-muted-foreground mt-10"
         >
-          <span className="text-foreground font-medium">Engineer the system</span>
+           <span className="text-foreground font-medium">Engineer the system</span>
           <span className="mx-2 text-gold">→</span>
-          <span className="text-foreground font-medium">Create trusted signals</span>
+          <span className="text-foreground font-medium">Reach the right scientists</span>
           <span className="mx-2 text-gold">→</span>
-          <span className="text-foreground font-medium">Generate demand</span>
+          <span className="text-foreground font-medium">Generate trusted pipeline</span>
         </motion.p>
       </div>
     </section>

@@ -10,27 +10,27 @@ const faqs = [
   {
     question: "How are you incorporating AI?",
     answer:
-      "We use AI where it meaningfully improves speed, signal quality, and decision-making. That includes enrichment, analysis, pattern detection, and workflow automation. AI supports the system, but human judgment owns the decisions.",
+      "We use AI where it meaningfully improves speed, signal quality, and decision-making across life sciences GTM. That includes enrichment, analysis, pattern detection, and workflow automation. AI supports the system, but human judgment owns the decisions.",
   },
   {
     question: "Do you require long-term contracts?",
     answer:
-      "No. Engagements are month-to-month. Trust is earned through results, not locked in through contracts.",
+      "No. Engagements are month-to-month. Trust is earned through pipeline results, not locked in through contracts.",
   },
   {
     question: "What's your pricing structure?",
     answer:
-      "Pricing is retainer-based and reflects ownership, not hours. Most engagements fall between mid to high four figures depending on scope and complexity.",
+      "Pricing is retainer-based and reflects ownership of your biotech growth engine, not hours. Most engagements fall between mid to high four figures depending on scope and complexity.",
   },
   {
     question: "Can you deliver on our creative or brand needs?",
     answer:
-      "Yes, within the context of demand. We design and iterate on landing pages, ad creative, and messaging needed to drive pipeline. Full brand overhauls are typically out of scope.",
+      "Yes, within the context of demand. We design and iterate on landing pages, ad creative, and scientific messaging needed to drive pipeline. Full brand overhauls are typically out of scope.",
   },
   {
     question: "I'm a head of growth. Will your team replace my job?",
     answer:
-      "No. We partner with heads of growth, not replace them. Our role is to extend your capacity and own execution without adding headcount.",
+      "No. We partner with heads of growth, not replace them. Our role is to extend your capacity and own execution across your life sciences GTM without adding headcount.",
   },
 ];
 

@@ -35,9 +35,9 @@ const Hero = () => {
             transition={{ duration: 0.7 }}
             className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.1] md:leading-[1.15] mb-8 text-hero-text tracking-tight"
           >
-            Fractional Demand Leadership{" "}
+            Growth Marketing{" "}
             <br className="hidden sm:block" />
-            <span className="text-gold">for Enterprise B2B</span>
+            <span className="text-gold">Built for Life Sciences</span>
           </motion.h1>
 
           {/* Subheadline */}
@@ -47,7 +47,7 @@ const Hero = () => {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="text-lg md:text-xl text-hero-text-muted mb-14 max-w-2xl mx-auto leading-relaxed"
           >
-            We own enterprise demand for long, high-stakes sales cycles.
+            We build measurable, enterprise-grade pipeline for biotech and life sciences companies navigating complex B2B sales cycles.
           </motion.p>
 
           {/* CTA */}
