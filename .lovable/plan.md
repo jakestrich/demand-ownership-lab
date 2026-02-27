@@ -1,16 +1,35 @@
 
 
-# Update Social Sharing Preview Image
+# Add Privacy Policy Page at /privacy
+
+## Overview
+Create a standard privacy policy page for Growth Bio at `/privacy`, excluded from search engine indexing via a `noindex` meta tag and `robots.txt` update.
 
 ## Changes
-Regenerate `public/og-image.png` (1200x630) with:
-- **White background** instead of dark navy
-- **Full growthbio logo** centered (using the uploaded logo file)
-- **"Growth Marketing for Life Sciences"** in brown (#1C1814) text underneath the logo
 
-## Technical Details
-- Use the uploaded logo (`user-uploads://growthbio_Logo_Full_Color-3.png`) as the source
-- Edit/generate a new 1200x630 social card via image generation
-- Save to `public/og-image.png` (replacing the current version)
-- No changes needed to `index.html` -- meta tags already point to this file
+### 1. Create `src/pages/Privacy.tsx`
+A clean, readable privacy policy page with:
+- `noindex, nofollow` meta tag via React Helmet (prevents search indexing)
+- Header with Growth Bio logo linking back to home
+- Standard privacy policy template filled in for "Growth Bio" covering:
+  - Information collected
+  - How information is used
+  - Cookies
+  - Third-party services
+  - Data security
+  - Children's privacy
+  - Changes to the policy
+  - Contact information
+- Minimal footer with copyright
+- Consistent styling using existing design system (container-narrow, section-padding, typography classes)
 
+### 2. Update `src/App.tsx`
+Add route: `<Route path="/privacy" element={<Privacy />} />`
+
+### 3. Update `public/robots.txt`
+Add `Disallow: /privacy` to keep it out of search crawlers as an extra layer beyond the meta tag.
+
+## Technical Notes
+- Uses the same `Helmet` pattern from `react-helmet-async` already in use on the Index page
+- No new dependencies required
+- Page is visually standalone (no full site header/footer nav) -- just logo + back link, keeping it simple and separate from the marketing site
