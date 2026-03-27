@@ -47,7 +47,7 @@ const Hero = () => {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="text-lg md:text-xl text-hero-text-muted mb-14 max-w-2xl mx-auto leading-relaxed"
           >
-            We build measurable, enterprise-grade pipeline for biotech and life sciences companies navigating complex B2B sales cycles.
+            We build measurable pipeline for biotech and life sciences companies navigating complex B2B sales cycles.
           </motion.p>
 
           {/* CTA */}
