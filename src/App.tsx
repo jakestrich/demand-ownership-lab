@@ -32,6 +32,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/app/login" element={<LoginPlaceholder />} />
+            <Route path="/app/onboarding" element={<Onboarding />} />
             <Route path="/app" element={<DashboardLayout />}>
               <Route index element={<Navigate to="overview" replace />} />
               <Route path="overview" element={<Overview />} />
