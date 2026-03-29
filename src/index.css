@@ -72,6 +72,49 @@
     --sidebar-border: 220 10% 90%;
     --sidebar-ring: 43 100% 50%;
   }
+
+  /* Dashboard dark theme */
+  .dashboard {
+    --background: 24 25% 11%;
+    --foreground: 0 0% 93%;
+
+    --card: 24 20% 14%;
+    --card-foreground: 0 0% 93%;
+
+    --popover: 24 20% 14%;
+    --popover-foreground: 0 0% 93%;
+
+    --primary: 43 100% 57%;
+    --primary-foreground: 24 25% 11%;
+
+    --secondary: 24 15% 18%;
+    --secondary-foreground: 0 0% 85%;
+
+    --muted: 24 12% 20%;
+    --muted-foreground: 24 10% 55%;
+
+    --accent: 43 100% 57%;
+    --accent-foreground: 24 25% 11%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 24 15% 22%;
+    --input: 24 15% 22%;
+    --ring: 43 100% 57%;
+
+    --gold: 43 100% 57%;
+    --gold-hover: 43 100% 50%;
+
+    --sidebar-background: 24 25% 9%;
+    --sidebar-foreground: 0 0% 80%;
+    --sidebar-primary: 43 100% 57%;
+    --sidebar-primary-foreground: 24 25% 11%;
+    --sidebar-accent: 24 20% 16%;
+    --sidebar-accent-foreground: 0 0% 93%;
+    --sidebar-border: 24 15% 18%;
+    --sidebar-ring: 43 100% 57%;
+  }
 }
 
 @layer base {
