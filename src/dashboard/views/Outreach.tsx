@@ -150,8 +150,8 @@ function PartnerMetricsTab() {
       </div>
 
       {/* Metrics table */}
-      <Card className="bg-card border-border">
-        <CardContent className="p-0">
+      <Card className="bg-card border-border overflow-hidden">
+        <CardContent className="p-0 overflow-x-auto">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((hg) => (
@@ -233,8 +233,8 @@ function AdChangesTab() {
           <SelectItem value="failed">Failed</SelectItem>
         </SelectContent>
       </Select>
-      <Card className="bg-card border-border">
-        <CardContent className="p-0">
+      <Card className="bg-card border-border overflow-hidden">
+        <CardContent className="p-0 overflow-x-auto">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((hg) => (

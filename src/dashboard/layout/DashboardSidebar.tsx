@@ -42,7 +42,7 @@ export function DashboardSidebar() {
   const collapsed = state === "collapsed";
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-sidebar-border">
+    <Sidebar collapsible="icon" className="border-r border-sidebar-border lg:block">
       <SidebarHeader className="p-4">
         <Link to="/app/overview" className="flex items-center mb-4">
           <img

@@ -212,7 +212,8 @@ export default function Pipeline() {
         </TabsList>
 
         <TabsContent value="deals" className="mt-6">
-          <ScrollArea className="w-full">
+          {/* Desktop: horizontal kanban, Mobile: vertical stack */}
+          <ScrollArea className="w-full lg:block hidden">
             <div className="flex gap-3 min-w-max pb-4">
               {dealsByStage.map(({ stage, deals: stageDeals }) => (
                 <div key={stage} className="w-[240px] flex-shrink-0">
@@ -239,6 +240,32 @@ export default function Pipeline() {
               ))}
             </div>
           </ScrollArea>
+          {/* Mobile: vertical list grouped by stage */}
+          <div className="lg:hidden space-y-6">
+            {dealsByStage.map(({ stage, deals: stageDeals }) => (
+              <div key={stage}>
+                <div className="flex items-center justify-between mb-3 px-1">
+                  <h3 className="text-sm font-semibold">{stage}</h3>
+                  <Badge variant="secondary" className="text-xs">{stageDeals.length}</Badge>
+                </div>
+                <div className="space-y-2">
+                  {stageDeals.map((deal) => (
+                    <DealCard
+                      key={deal.id}
+                      deal={deal}
+                      onClick={() => {
+                        const detail = mockDealDetails[deal.id];
+                        setSelectedDeal(detail || { ...deal, risk_flags: [], recommended_next_steps: "No AI recommendations available.", activities: [] });
+                      }}
+                    />
+                  ))}
+                  {stageDeals.length === 0 && (
+                    <div className="text-center py-4 text-xs text-muted-foreground">No deals</div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
           <DealDetailPanel deal={selectedDeal} onClose={() => setSelectedDeal(null)} />
         </TabsContent>
 
@@ -259,8 +286,8 @@ export default function Pipeline() {
               <Input placeholder="Search name or company..." value={contactSearch} onChange={(e) => setContactSearch(e.target.value)} className="pl-9 bg-card border-border" />
             </div>
           </div>
-          <Card className="bg-card border-border">
-            <CardContent className="p-0">
+          <Card className="bg-card border-border overflow-hidden">
+            <CardContent className="p-0 overflow-x-auto">
               <Table>
                 <TableHeader>
                   {contactTable.getHeaderGroups().map((hg) => (

@@ -237,8 +237,8 @@ export default function Campaigns() {
       </div>
 
       {/* Table */}
-      <Card className="bg-card border-border">
-        <CardContent className="p-0">
+      <Card className="bg-card border-border overflow-hidden">
+        <CardContent className="p-0 overflow-x-auto">
           <Table>
             <TableHeader>
               {table.getHeaderGroups().map((hg) => (

@@ -76,7 +76,7 @@ export function DashboardTopBar() {
               )}
             </Button>
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-[360px] p-0 bg-card border-border">
+          <PopoverContent align="end" className="w-[min(360px,calc(100vw-2rem))] p-0 bg-card border-border">
             <div className="flex items-center justify-between px-4 py-3 border-b border-border">
               <h3 className="text-sm font-semibold text-foreground">Notifications</h3>
               {unreadCount > 0 && (

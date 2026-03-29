@@ -115,11 +115,9 @@
     --sidebar-border: 24 15% 18%;
     --sidebar-ring: 43 100% 57%;
 
-
     --radius: 0.75rem;
   }
 
-@layer base {
   * {
     @apply border-border;
   }
@@ -169,6 +167,32 @@
   /* Dashboard polish: consistent badge sizing */
   .dashboard .badge-sm {
     @apply text-[10px] px-1.5 py-0.5 rounded-md font-semibold;
+  }
+
+  /* Scrollable table wrapper with right-edge shadow indicator */
+  .table-scroll-wrapper {
+    @apply overflow-x-auto;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, black calc(100% - 40px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 40px), transparent 100%);
+  }
+
+  .table-scroll-wrapper:not(.scrolled-end) {
+    mask-image: linear-gradient(to right, black calc(100% - 40px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 40px), transparent 100%);
+  }
+
+  /* Remove mask when scrolled to end */
+  .table-scroll-wrapper.scrolled-end {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  /* Mobile full-width modals */
+  @media (max-width: 639px) {
+    .dashboard [role="dialog"] > div {
+      @apply max-w-full mx-2;
+    }
   }
 }
 
