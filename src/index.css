@@ -114,8 +114,10 @@
     --sidebar-accent-foreground: 0 0% 93%;
     --sidebar-border: 24 15% 18%;
     --sidebar-ring: 43 100% 57%;
+
+
+    --radius: 0.75rem;
   }
-}
 
 @layer base {
   * {
@@ -147,6 +149,26 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Dashboard polish: consistent table header style */
+  .dashboard th {
+    @apply text-sm font-semibold;
+  }
+
+  /* Dashboard polish: consistent table row hover */
+  .dashboard tbody tr:hover {
+    background-color: hsl(24 15% 20%) !important;
+  }
+
+  /* Dashboard polish: consistent skeleton bg */
+  .dashboard .skeleton-card {
+    @apply bg-card rounded-xl;
+  }
+
+  /* Dashboard polish: consistent badge sizing */
+  .dashboard .badge-sm {
+    @apply text-[10px] px-1.5 py-0.5 rounded-md font-semibold;
   }
 }
 
