@@ -1,10 +1,14 @@
-import { Outlet } from "react-router-dom";
+import { useLocation, useOutlet } from "react-router-dom";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { ClientProvider } from "@/contexts/ClientContext";
 import { DashboardSidebar } from "./DashboardSidebar";
 import { DashboardTopBar } from "./DashboardTopBar";
+import { AnimatePresence, motion } from "framer-motion";
 
 export function DashboardLayout() {
+  const location = useLocation();
+  const outlet = useOutlet();
+
   return (
     <ClientProvider>
       <div className="dashboard min-h-screen bg-background text-foreground">
@@ -14,7 +18,17 @@ export function DashboardLayout() {
             <div className="flex-1 flex flex-col min-w-0">
               <DashboardTopBar />
               <main className="flex-1 overflow-auto p-4 lg:p-6">
-                <Outlet />
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={location.pathname}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
+                  >
+                    {outlet}
+                  </motion.div>
+                </AnimatePresence>
               </main>
             </div>
           </div>
