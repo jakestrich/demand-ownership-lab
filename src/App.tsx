@@ -17,6 +17,7 @@ import Signals from "./dashboard/views/Signals";
 import Competitive from "./dashboard/views/Competitive";
 import Outreach from "./dashboard/views/Outreach";
 import DashboardSettings from "./dashboard/views/DashboardSettings";
+import Onboarding from "./pages/Onboarding";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +32,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/app/login" element={<LoginPlaceholder />} />
+            <Route path="/app/onboarding" element={<Onboarding />} />
             <Route path="/app" element={<DashboardLayout />}>
               <Route index element={<Navigate to="overview" replace />} />
               <Route path="overview" element={<Overview />} />

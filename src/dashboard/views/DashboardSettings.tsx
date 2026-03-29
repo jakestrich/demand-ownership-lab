@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Trash2, Plus, UserPlus } from "lucide-react";
+import { Trash2, Plus, UserPlus, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
 import { useClient } from "@/contexts/ClientContext";
 import { mockCollectors, mockUsers, mockCompetitors } from "../mocks/viewMocks";
@@ -18,6 +19,7 @@ import type { CollectorConfig, UserRecord } from "../types/dashboard";
 // ── General Tab ──
 function GeneralTab() {
   const { selectedClient } = useClient();
+  const navigate = useNavigate();
   const integrations = [
     { name: "Google Ads", connected: true },
     { name: "LinkedIn Ads", connected: true },
@@ -52,6 +54,12 @@ function GeneralTab() {
             </Card>
           ))}
         </div>
+      </div>
+      <div>
+        <h3 className="text-sm font-semibold mb-3">Onboarding</h3>
+        <Button variant="outline" className="border-border" onClick={() => { localStorage.removeItem("onboarding_complete"); navigate("/app/onboarding"); }}>
+          <RotateCcw className="h-4 w-4 mr-1" /> Re-run Onboarding
+        </Button>
       </div>
     </div>
   );
