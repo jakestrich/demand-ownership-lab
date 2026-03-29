@@ -100,7 +100,7 @@ export default function Competitive() {
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
               <XAxis dataKey="date" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} tickFormatter={(v) => v.slice(5)} />
               <YAxis tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} tickFormatter={(v) => `${v.toFixed(0)}%`} />
-              <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, color: "hsl(var(--foreground))" }} formatter={(v: number) => `${v.toFixed(1)}%`} />
+              <Tooltip contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 12, color: "hsl(var(--foreground))" }} formatter={(v: number) => `${v.toFixed(1)}%`} />
               <Legend wrapperStyle={{ fontSize: 12 }} />
               <Area type="monotone" dataKey="client" name="Your Client" stroke={LINE_COLORS.client} fill={LINE_COLORS.client} fillOpacity={0.15} strokeWidth={2} />
               <Area type="monotone" dataKey="labvantage" name="LabVantage" stroke={LINE_COLORS.labvantage} fill="transparent" strokeWidth={1.5} />
