@@ -73,6 +73,16 @@ export default function Competitive() {
     signals: data.signals.filter((s) => s.company_name === c.name),
   }));
 
+  if (data.competitors.length === 0) {
+    return (
+      <EmptyState
+        icon={Swords}
+        title="No competitors tracked"
+        description="Add competitor domains in Settings to start monitoring their market activity, hiring, and product launches."
+      />
+    );
+  }
+
   return (
     <div className="space-y-6">
       {/* Competitor overview cards */}

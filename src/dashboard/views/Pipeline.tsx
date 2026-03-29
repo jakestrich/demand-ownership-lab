@@ -204,6 +204,16 @@ export default function Pipeline() {
     deals: (deals || []).filter((d) => d.stage === stage),
   }));
 
+  if (!deals || deals.length === 0) {
+    return (
+      <EmptyState
+        icon={GitPullRequest}
+        title="No deals synced"
+        description="Connect your HubSpot account in Settings to sync your pipeline."
+      />
+    );
+  }
+
   return (
     <div className="space-y-6">
       <Tabs defaultValue="deals">

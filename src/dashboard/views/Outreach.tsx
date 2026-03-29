@@ -97,6 +97,16 @@ function PartnerMetricsTab() {
 
   if (isLoading) return <div className="space-y-4">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-32" />)}</div>;
 
+  if (!metrics || metrics.length === 0) {
+    return (
+      <EmptyState
+        icon={Megaphone}
+        title="No outreach data"
+        description="Connect your outreach partners in Settings to start tracking sequences, replies, and meetings booked."
+      />
+    );
+  }
+
   return (
     <div className="space-y-6">
       {/* Summary cards */}
