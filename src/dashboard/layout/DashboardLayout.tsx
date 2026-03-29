@@ -4,20 +4,22 @@ import { ClientProvider } from "@/contexts/ClientContext";
 import { DashboardSidebar } from "./DashboardSidebar";
 import { DashboardTopBar } from "./DashboardTopBar";
 import { AnimatePresence, motion } from "framer-motion";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export function DashboardLayout() {
   const location = useLocation();
   const outlet = useOutlet();
+  const isMobile = useIsMobile();
 
   return (
     <ClientProvider>
       <div className="dashboard min-h-screen bg-background text-foreground">
-        <SidebarProvider>
+        <SidebarProvider defaultOpen={!isMobile}>
           <div className="min-h-screen flex w-full">
             <DashboardSidebar />
             <div className="flex-1 flex flex-col min-w-0">
               <DashboardTopBar />
-              <main className="flex-1 overflow-auto p-4 lg:p-6">
+              <main className="flex-1 overflow-auto p-3 sm:p-4 lg:p-6">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={location.pathname}
