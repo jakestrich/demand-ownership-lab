@@ -32,7 +32,7 @@ export function SignalsFeed({ signals }: SignalsFeedProps) {
       <CardContent className="p-0">
         <div className="max-h-[360px] overflow-y-auto">
           {signals.map((signal) => (
-            <div key={signal.id} className="px-5 py-3 border-b border-border last:border-0 hover:bg-secondary/30 transition-colors">
+            <div key={signal.id} className="px-5 py-3 border-b border-border last:border-0 hover:bg-muted/50 transition-colors">
               <div className="flex items-center justify-between mb-1.5">
                 <div className="flex items-center gap-2">
                   <span className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${sourceColors[signal.source] || "bg-zinc-500/15 text-zinc-400"}`}>
