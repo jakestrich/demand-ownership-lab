@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import type { Campaign, DateRange } from "../types/dashboard";
-import { mockOverviewData } from "../mocks/mockData";
+import { mockCampaignsExpanded } from "../mocks/campaignDetailMocks";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -14,7 +14,7 @@ async function fetchCampaigns(slug: string, dateRange: DateRange): Promise<Campa
     if (res.ok) return res.json();
   }
   await new Promise((r) => setTimeout(r, 600));
-  return mockOverviewData.top_campaigns;
+  return mockCampaignsExpanded;
 }
 
 export function useCampaigns(slug: string, dateRange: DateRange) {

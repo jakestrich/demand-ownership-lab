@@ -11,6 +11,7 @@ import LoginPlaceholder from "./pages/LoginPlaceholder";
 import { DashboardLayout } from "./dashboard/layout/DashboardLayout";
 import Overview from "./dashboard/views/Overview";
 import Campaigns from "./dashboard/views/Campaigns";
+import CampaignDetail from "./dashboard/views/CampaignDetail";
 import Pipeline from "./dashboard/views/Pipeline";
 import Signals from "./dashboard/views/Signals";
 import Competitive from "./dashboard/views/Competitive";
@@ -34,6 +35,7 @@ const App = () => (
               <Route index element={<Navigate to="overview" replace />} />
               <Route path="overview" element={<Overview />} />
               <Route path="campaigns" element={<Campaigns />} />
+              <Route path="campaigns/:id" element={<CampaignDetail />} />
               <Route path="pipeline" element={<Pipeline />} />
               <Route path="signals" element={<Signals />} />
               <Route path="competitive" element={<Competitive />} />
