@@ -19,6 +19,7 @@ import type { CollectorConfig, UserRecord } from "../types/dashboard";
 // ── General Tab ──
 function GeneralTab() {
   const { selectedClient } = useClient();
+  const navigate = useNavigate();
   const integrations = [
     { name: "Google Ads", connected: true },
     { name: "LinkedIn Ads", connected: true },
