@@ -11,7 +11,8 @@ import {
   flexRender, getCoreRowModel, getSortedRowModel,
   useReactTable, type ColumnDef, type SortingState,
 } from "@tanstack/react-table";
-import { ArrowUpDown, Send, MessageSquare, BarChart3, CalendarCheck } from "lucide-react";
+import { ArrowUpDown, Send, MessageSquare, BarChart3, CalendarCheck, Megaphone } from "lucide-react";
+import { EmptyState } from "../components/EmptyState";
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { toast } from "sonner";
 import type { PartnerMetric, AdChange } from "../types/dashboard";

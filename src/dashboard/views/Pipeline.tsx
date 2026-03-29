@@ -13,7 +13,8 @@ import {
   flexRender, getCoreRowModel, getSortedRowModel, getFilteredRowModel,
   useReactTable, type ColumnDef, type SortingState,
 } from "@tanstack/react-table";
-import { ArrowUpDown, Search, Phone, Mail, Calendar, StickyNote } from "lucide-react";
+import { ArrowUpDown, Search, Phone, Mail, Calendar, StickyNote, GitPullRequest } from "lucide-react";
+import { EmptyState } from "../components/EmptyState";
 import type { Deal, DealDetail, Contact } from "../types/dashboard";
 import { mockDeals, mockDealDetails, mockContacts } from "../mocks/viewMocks";
 
