@@ -206,10 +206,10 @@ export default function CampaignDetail() {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-              <XAxis dataKey="date" stroke="hsl(0 0% 60%)" tick={{ fontSize: 11 }} tickFormatter={(d: string) => d.slice(5)} />
-              <YAxis stroke="hsl(0 0% 60%)" tick={{ fontSize: 11 }} tickFormatter={(v: number) => formatMetric(v, metric)} />
+              <XAxis dataKey="date" stroke="hsl(var(--muted-foreground))" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} tickFormatter={(d: string) => d.slice(5)} />
+              <YAxis stroke="hsl(var(--muted-foreground))" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} tickFormatter={(v: number) => formatMetric(v, metric)} />
               <Tooltip
-                contentStyle={{ backgroundColor: "hsl(24 20% 14%)", border: "1px solid hsl(24 15% 22%)", borderRadius: 8, color: "#fff" }}
+                contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 12, color: "hsl(var(--foreground))", fontSize: "12px" }}
                 formatter={(value: number) => [formatMetric(value, metric), metricLabels[metric]]}
                 labelFormatter={(l: string) => `Date: ${l}`}
               />

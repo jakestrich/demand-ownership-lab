@@ -188,7 +188,7 @@ export default function Campaigns() {
 
   if (isLoading) {
     return (
-      <div className="space-y-4">
+      <div className="space-y-6">
         <div className="flex gap-3">
           <Skeleton className="h-10 w-40" />
           <Skeleton className="h-10 w-40" />
@@ -200,7 +200,7 @@ export default function Campaigns() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {/* Filter Bar */}
       <div className="flex flex-wrap items-center gap-3">
         <Select value={platformFilter} onValueChange={setPlatformFilter}>

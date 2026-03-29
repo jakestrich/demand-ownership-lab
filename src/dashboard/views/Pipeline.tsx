@@ -204,7 +204,7 @@ export default function Pipeline() {
   }));
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <Tabs defaultValue="deals">
         <TabsList className="bg-muted">
           <TabsTrigger value="deals">Deal Board</TabsTrigger>
