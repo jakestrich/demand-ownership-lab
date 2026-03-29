@@ -2,7 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Swords } from "lucide-react";
+import { EmptyState } from "../components/EmptyState";
 import { Area, AreaChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { formatDistanceToNow } from "date-fns";
 import type { Competitor as CompetitorType, SignalEvent, AuctionInsightPoint } from "../types/dashboard";
@@ -71,6 +72,16 @@ export default function Competitive() {
     competitor: c,
     signals: data.signals.filter((s) => s.company_name === c.name),
   }));
+
+  if (data.competitors.length === 0) {
+    return (
+      <EmptyState
+        icon={Swords}
+        title="No competitors tracked"
+        description="Add competitor domains in Settings to start monitoring their market activity, hiring, and product launches."
+      />
+    );
+  }
 
   return (
     <div className="space-y-6">

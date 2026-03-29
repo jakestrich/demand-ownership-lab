@@ -30,7 +30,8 @@ import {
   type ColumnDef,
   type SortingState,
 } from "@tanstack/react-table";
-import { ArrowUpDown, Search } from "lucide-react";
+import { ArrowUpDown, Search, BarChart3 } from "lucide-react";
+import { EmptyState } from "../components/EmptyState";
 import type { Campaign } from "../types/dashboard";
 
 // Google Ads SVG icon inline
@@ -268,8 +269,12 @@ export default function Campaigns() {
                 ))
               ) : (
                 <TableRow>
-                  <TableCell colSpan={columns.length} className="h-24 text-center text-muted-foreground">
-                    No campaigns found.
+                  <TableCell colSpan={columns.length} className="p-0">
+                    <EmptyState
+                      icon={BarChart3}
+                      title="No campaigns yet"
+                      description="Connect your Google Ads or LinkedIn Ads account in Settings to start tracking campaigns."
+                    />
                   </TableCell>
                 </TableRow>
               )}

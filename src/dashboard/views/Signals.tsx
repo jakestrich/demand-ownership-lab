@@ -7,7 +7,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { ExternalLink, ChevronDown } from "lucide-react";
+import { ExternalLink, ChevronDown, Radio } from "lucide-react";
+import { EmptyState } from "../components/EmptyState";
 import { toast } from "sonner";
 import type { SignalEvent, DiscoveredAccount } from "../types/dashboard";
 import { mockSignalsExtended, mockDiscoveredAccounts } from "../mocks/viewMocks";
@@ -166,7 +167,13 @@ export default function Signals() {
         {/* Signal Feed */}
         <div className="lg:col-span-7 space-y-3">
           {filtered.slice(0, visibleCount).map((s) => <SignalCard key={s.id} signal={s} />)}
-          {filtered.length === 0 && <p className="text-center text-muted-foreground py-12">No signals match your filters.</p>}
+          {filtered.length === 0 && (
+            <EmptyState
+              icon={Radio}
+              title="No signals detected"
+              description="Enable signal collectors in Settings to start monitoring FDA approvals, clinical trials, and market events."
+            />
+          )}
           {visibleCount < filtered.length && (
             <div className="text-center">
               <Button variant="outline" className="border-border" onClick={() => setVisibleCount((v) => v + 10)}>Load More</Button>

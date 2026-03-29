@@ -11,7 +11,8 @@ import {
   flexRender, getCoreRowModel, getSortedRowModel,
   useReactTable, type ColumnDef, type SortingState,
 } from "@tanstack/react-table";
-import { ArrowUpDown, Send, MessageSquare, BarChart3, CalendarCheck } from "lucide-react";
+import { ArrowUpDown, Send, MessageSquare, BarChart3, CalendarCheck, Megaphone } from "lucide-react";
+import { EmptyState } from "../components/EmptyState";
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { toast } from "sonner";
 import type { PartnerMetric, AdChange } from "../types/dashboard";
@@ -95,6 +96,16 @@ function PartnerMetricsTab() {
   });
 
   if (isLoading) return <div className="space-y-4">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-32" />)}</div>;
+
+  if (!metrics || metrics.length === 0) {
+    return (
+      <EmptyState
+        icon={Megaphone}
+        title="No outreach data"
+        description="Connect your outreach partners in Settings to start tracking sequences, replies, and meetings booked."
+      />
+    );
+  }
 
   return (
     <div className="space-y-6">
