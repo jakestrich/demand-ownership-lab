@@ -30,7 +30,8 @@ import {
   type ColumnDef,
   type SortingState,
 } from "@tanstack/react-table";
-import { ArrowUpDown, Search } from "lucide-react";
+import { ArrowUpDown, Search, BarChart3 } from "lucide-react";
+import { EmptyState } from "../components/EmptyState";
 import type { Campaign } from "../types/dashboard";
 
 // Google Ads SVG icon inline
