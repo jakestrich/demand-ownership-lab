@@ -99,7 +99,7 @@ function PartnerMetricsTab() {
   return (
     <div className="space-y-6">
       {/* Summary cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
         {[
           { label: "Sequences Sent", value: summaries.sent, icon: Send },
           { label: "Total Replies", value: summaries.replies, icon: MessageSquare },
@@ -266,8 +266,8 @@ export default function Outreach() {
         <TabsTrigger value="partner">Partner Metrics</TabsTrigger>
         <TabsTrigger value="adchanges">Ad Changes</TabsTrigger>
       </TabsList>
-      <TabsContent value="partner" className="mt-4"><PartnerMetricsTab /></TabsContent>
-      <TabsContent value="adchanges" className="mt-4"><AdChangesTab /></TabsContent>
+      <TabsContent value="partner" className="mt-6"><PartnerMetricsTab /></TabsContent>
+      <TabsContent value="adchanges" className="mt-6"><AdChangesTab /></TabsContent>
     </Tabs>
   );
 }

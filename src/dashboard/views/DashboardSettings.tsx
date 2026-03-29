@@ -240,7 +240,7 @@ function UsersTab() {
 
 export default function DashboardSettings() {
   return (
-    <Tabs defaultValue="general" className="space-y-4">
+    <Tabs defaultValue="general" className="space-y-6">
       <TabsList className="bg-muted">
         <TabsTrigger value="general">General</TabsTrigger>
         <TabsTrigger value="notifications">Notifications</TabsTrigger>

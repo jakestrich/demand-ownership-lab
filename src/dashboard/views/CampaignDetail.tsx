@@ -205,7 +205,7 @@ export default function CampaignDetail() {
                   <stop offset="95%" stopColor="#FFC425" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="hsl(24 15% 22%)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
               <XAxis dataKey="date" stroke="hsl(0 0% 60%)" tick={{ fontSize: 11 }} tickFormatter={(d: string) => d.slice(5)} />
               <YAxis stroke="hsl(0 0% 60%)" tick={{ fontSize: 11 }} tickFormatter={(v: number) => formatMetric(v, metric)} />
               <Tooltip

@@ -75,7 +75,7 @@ export default function Competitive() {
   return (
     <div className="space-y-6">
       {/* Competitor overview cards */}
-      <div className="flex gap-3 overflow-x-auto pb-2">
+      <div className="flex gap-4 overflow-x-auto pb-2">
         {data.competitors.map((c) => <CompetitorCard key={c.name} competitor={c} />)}
       </div>
 
