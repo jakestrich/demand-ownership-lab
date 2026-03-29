@@ -204,14 +204,14 @@ export default function Pipeline() {
   }));
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <Tabs defaultValue="deals">
         <TabsList className="bg-muted">
           <TabsTrigger value="deals">Deal Board</TabsTrigger>
           <TabsTrigger value="contacts">Contacts</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="deals" className="mt-4">
+        <TabsContent value="deals" className="mt-6">
           <ScrollArea className="w-full">
             <div className="flex gap-3 min-w-max pb-4">
               {dealsByStage.map(({ stage, deals: stageDeals }) => (
@@ -242,7 +242,7 @@ export default function Pipeline() {
           <DealDetailPanel deal={selectedDeal} onClose={() => setSelectedDeal(null)} />
         </TabsContent>
 
-        <TabsContent value="contacts" className="mt-4 space-y-4">
+        <TabsContent value="contacts" className="mt-6 space-y-6">
           <div className="flex flex-wrap items-center gap-3">
             <Select value={lifecycleFilter} onValueChange={setLifecycleFilter}>
               <SelectTrigger className="w-[160px] bg-card border-border"><SelectValue placeholder="Stage" /></SelectTrigger>

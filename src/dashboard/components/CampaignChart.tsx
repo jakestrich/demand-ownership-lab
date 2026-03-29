@@ -72,7 +72,7 @@ export function CampaignChart({ data }: CampaignChartProps) {
               contentStyle={{
                 backgroundColor: "hsl(24, 20%, 14%)",
                 border: "1px solid hsl(24, 15%, 22%)",
-                borderRadius: "6px",
+                borderRadius: "12px",
                 color: "hsl(0, 0%, 93%)",
                 fontSize: "12px",
               }}

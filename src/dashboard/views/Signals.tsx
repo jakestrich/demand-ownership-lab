@@ -145,7 +145,7 @@ export default function Signals() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-3">
         <Select value={sourceFilter} onValueChange={setSourceFilter}>
