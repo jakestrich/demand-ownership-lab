@@ -113,3 +113,67 @@ export interface DateRange {
   start_date: string;
   end_date: string;
 }
+
+export interface DiscoveredAccount {
+  id: string;
+  company_name: string;
+  domain: string;
+  source: string;
+  icp_score: number;
+  status: "new" | "enriched" | "qualified" | "pushed_to_crm" | "disqualified";
+}
+
+export interface PartnerMetric {
+  date: string;
+  partner_name: string;
+  channel: "linkedin" | "email";
+  sequences_sent: number;
+  replies: number;
+  positive_replies: number;
+  meetings_booked: number;
+  response_rate: number;
+}
+
+export interface Competitor {
+  name: string;
+  domain: string;
+  signal_count: number;
+  latest_event: string;
+  latest_event_date: string;
+}
+
+export interface AuctionInsightPoint {
+  date: string;
+  client: number;
+  labvantage: number;
+  labware: number;
+  benchling: number;
+  sapio: number;
+}
+
+export interface DealActivity {
+  date: string;
+  type: "call" | "email" | "meeting" | "note";
+  description: string;
+}
+
+export interface DealDetail extends Deal {
+  risk_flags: string[];
+  recommended_next_steps: string;
+  activities: DealActivity[];
+}
+
+export interface CollectorConfig {
+  name: string;
+  description: string;
+  frequency: "hourly" | "daily" | "weekly";
+  enabled: boolean;
+}
+
+export interface UserRecord {
+  id: string;
+  name: string;
+  email: string;
+  role: "admin" | "editor" | "viewer";
+  last_login: string;
+}
