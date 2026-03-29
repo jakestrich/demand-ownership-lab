@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/sidebar";
 import { ClientSelector } from "../components/ClientSelector";
 import { Button } from "@/components/ui/button";
+import growthbioWhiteLogo from "@/assets/logos/growthbio-white.png";
 
 const navItems = [
   { title: "Overview", path: "/app/overview", icon: LayoutDashboard },
@@ -43,10 +44,18 @@ export function DashboardSidebar() {
   return (
     <Sidebar collapsible="icon" className="border-r border-sidebar-border">
       <SidebarHeader className="p-4">
-        <Link to="/app/overview" className="flex items-center gap-2 mb-4">
-          <span className="text-lg font-bold text-primary-foreground tracking-tight">
-            {collapsed ? "g" : "growthbio"}
-          </span>
+        <Link to="/app/overview" className="flex items-center mb-4">
+          <img
+            src={growthbioWhiteLogo}
+            alt="growthbio"
+            style={{
+              width: collapsed ? 32 : 120,
+              height: "auto",
+              objectFit: "contain",
+              objectPosition: collapsed ? "right center" : "left center",
+            }}
+            className="transition-all duration-200"
+          />
         </Link>
         {!collapsed && <ClientSelector />}
       </SidebarHeader>
