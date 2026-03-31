@@ -84,6 +84,7 @@ export default function Competitive() {
 
   return (
     <div className="space-y-6">
+      <MockDataBanner visible={result.isMock} />
       {/* Competitor overview cards */}
       <div className="flex gap-4 overflow-x-auto pb-2">
         {data.competitors.map((c) => <CompetitorCard key={c.name} competitor={c} />)}

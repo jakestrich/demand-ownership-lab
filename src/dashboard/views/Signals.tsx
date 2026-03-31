@@ -156,6 +156,7 @@ export default function Signals() {
 
   return (
     <div className="space-y-6">
+      <MockDataBanner visible={isMock} />
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-3">
         <Select value={sourceFilter} onValueChange={setSourceFilter}>

@@ -218,6 +218,7 @@ export default function Pipeline() {
 
   return (
     <div className="space-y-6">
+      <MockDataBanner visible={isMock} />
       <Tabs defaultValue="deals">
         <TabsList className="bg-muted">
           <TabsTrigger value="deals">Deal Board</TabsTrigger>
