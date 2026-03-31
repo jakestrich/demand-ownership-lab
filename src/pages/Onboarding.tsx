@@ -290,7 +290,7 @@ function StepReady({ onBack }: { onBack: () => void }) {
 
   const finish = () => {
     localStorage.setItem("onboarding_complete", "true");
-    navigate("/app/overview");
+    navigate("/overview");
   };
 
   const stats = [
