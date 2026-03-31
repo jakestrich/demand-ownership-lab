@@ -2,6 +2,7 @@ import { DollarSign, Target, TrendingUp, Radio } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useClient } from "@/contexts/ClientContext";
 import { useOverviewData } from "../hooks/useOverviewData";
+import { MockDataBanner } from "../components/MockDataBanner";
 import { KPICard } from "../components/KPICard";
 import { CampaignChart } from "../components/CampaignChart";
 import { TopCampaignsTable } from "../components/TopCampaignsTable";
@@ -16,9 +17,9 @@ function formatCurrency(value: number) {
 
 export default function Overview() {
   const { selectedClient, dateRange } = useClient();
-  const { data, isLoading } = useOverviewData(selectedClient.slug, dateRange);
+  const { data: result, isLoading } = useOverviewData(selectedClient.slug, dateRange);
 
-  if (isLoading || !data) {
+  if (isLoading || !result) {
     return (
       <div className="space-y-6">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
@@ -34,10 +35,11 @@ export default function Overview() {
     );
   }
 
-  const { kpis } = data;
+  const { kpis } = result.data;
 
   return (
     <div className="space-y-6">
+      <MockDataBanner visible={result.isMock} />
       {/* KPI Cards — 2x2 on mobile, 4 across on desktop */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <KPICard
@@ -69,12 +71,12 @@ export default function Overview() {
       {/* Main content: chart + table left, signals + recommendations right */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div className="lg:col-span-3 space-y-6">
-          <CampaignChart data={data.performance_chart} />
-          <TopCampaignsTable campaigns={data.top_campaigns} />
+          <CampaignChart data={result.data.performance_chart} />
+          <TopCampaignsTable campaigns={result.data.top_campaigns} />
         </div>
         <div className="lg:col-span-2 space-y-6">
-          <SignalsFeed signals={data.recent_signals} />
-          <RecommendationsList recommendations={data.recommendations} />
+          <SignalsFeed signals={result.data.recent_signals} />
+          <RecommendationsList recommendations={result.data.recommendations} />
         </div>
       </div>
     </div>
