@@ -46,7 +46,7 @@ export function DashboardSidebar() {
   return (
     <Sidebar collapsible="icon" className="border-r border-sidebar-border lg:block">
       <SidebarHeader className="p-4">
-        <Link to="/app/overview" className="flex items-center mb-4">
+        <Link to="/overview" className="flex items-center mb-4">
           <img
             src={growthbioWhiteLogo}
             alt="growthbio"
