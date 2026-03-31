@@ -141,6 +141,7 @@ export default function CampaignDetail() {
 
   return (
     <div className="space-y-6">
+      <MockDataBanner visible={data.isMock} />
       {/* Breadcrumb */}
       <Breadcrumb>
         <BreadcrumbList>
