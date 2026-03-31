@@ -1,7 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { mockCollectors, mockSyncStatuses } from "@/dashboard/mocks/adminMocks";
+import { Skeleton } from "@/components/ui/skeleton";
+import { MockDataBanner } from "@/dashboard/components/MockDataBanner";
+import { useAdminSystem } from "@/dashboard/hooks/useAdminData";
 import { formatDistanceToNow } from "date-fns";
 
 const collectorStatusStyles: Record<string, string> = {
@@ -17,8 +19,17 @@ const syncStatusStyles: Record<string, string> = {
 };
 
 export default function AdminSystem() {
+  const { data: result, isLoading } = useAdminSystem();
+
+  if (isLoading || !result) {
+    return <div className="space-y-6">{Array.from({ length: 2 }).map((_, i) => <Skeleton key={i} className="h-60 w-full" />)}</div>;
+  }
+
+  const { collectors, syncs } = result.data;
+
   return (
     <div className="space-y-6">
+      <MockDataBanner visible={result.isMock} />
       <Card className="bg-card border-border">
         <CardHeader>
           <CardTitle className="text-foreground">Collector Status</CardTitle>
@@ -37,7 +48,7 @@ export default function AdminSystem() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {mockCollectors.map((col) => (
+                {collectors.map((col) => (
                   <TableRow key={col.id} className="border-border">
                     <TableCell className="font-medium text-foreground">{col.name}</TableCell>
                     <TableCell className="text-muted-foreground">{formatDistanceToNow(new Date(col.last_run), { addSuffix: true })}</TableCell>
@@ -76,7 +87,7 @@ export default function AdminSystem() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {mockSyncStatuses.map((sync) => (
+                {syncs.map((sync) => (
                   <TableRow key={sync.id} className="border-border">
                     <TableCell className="font-medium text-foreground">{sync.client_name}</TableCell>
                     <TableCell className="text-muted-foreground">{sync.sync_type}</TableCell>

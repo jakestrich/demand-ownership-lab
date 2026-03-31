@@ -5,10 +5,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { mockAdminUsers, mockAdminClients } from "@/dashboard/mocks/adminMocks";
+import { MockDataBanner } from "@/dashboard/components/MockDataBanner";
+import { useAdminUsers, useAdminClients } from "@/dashboard/hooks/useAdminData";
 import { formatDistanceToNow } from "date-fns";
 import { toast } from "sonner";
 
@@ -25,10 +27,15 @@ const roleColors: Record<string, string> = {
 };
 
 export default function AdminUsers() {
+  const { data: usersResult, isLoading: usersLoading } = useAdminUsers();
+  const { data: clientsResult } = useAdminClients();
   const [inviteOpen, setInviteOpen] = useState(false);
   const [inviteEmail, setInviteEmail] = useState("");
   const [selectedClients, setSelectedClients] = useState<string[]>([]);
   const [clientRoles, setClientRoles] = useState<Record<string, string>>({});
+
+  const users = usersResult?.data || [];
+  const clients = clientsResult?.data || [];
 
   const handleInvite = () => {
     console.log("Invite user:", { email: inviteEmail, clients: selectedClients, roles: clientRoles });
@@ -45,8 +52,13 @@ export default function AdminUsers() {
     );
   };
 
+  if (usersLoading) {
+    return <div className="space-y-6">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-40 w-full" />)}</div>;
+  }
+
   return (
     <div className="space-y-6">
+      <MockDataBanner visible={usersResult?.isMock} />
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold text-foreground">All Users</h3>
         <Dialog open={inviteOpen} onOpenChange={setInviteOpen}>
@@ -65,7 +77,7 @@ export default function AdminUsers() {
               <div>
                 <Label>Assign to Clients</Label>
                 <div className="space-y-2 mt-2">
-                  {mockAdminClients.map((c) => (
+                  {clients.map((c) => (
                     <div key={c.id} className="flex items-center gap-3">
                       <Checkbox checked={selectedClients.includes(c.name)} onCheckedChange={() => toggleClient(c.name)} />
                       <span className="text-sm flex-1">{c.name}</span>
@@ -108,7 +120,7 @@ export default function AdminUsers() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {mockAdminUsers.map((user) => (
+                {users.map((user) => (
                   <TableRow key={user.id} className="border-border">
                     <TableCell className="font-medium text-foreground">
                       {user.name}
