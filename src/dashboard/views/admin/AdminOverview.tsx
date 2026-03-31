@@ -56,7 +56,7 @@ export default function AdminOverview() {
                   <TableRow
                     key={client.id}
                     className="border-border cursor-pointer hover:bg-muted/50 transition-colors"
-                    onClick={() => navigate("/app/overview")}
+                    onClick={() => navigate("/overview")}
                   >
                     <TableCell className="font-medium text-foreground">{client.name}</TableCell>
                     <TableCell className="text-muted-foreground">{client.slug}</TableCell>

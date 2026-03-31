@@ -290,7 +290,7 @@ function StepReady({ onBack }: { onBack: () => void }) {
 
   const finish = () => {
     localStorage.setItem("onboarding_complete", "true");
-    navigate("/app/overview");
+    navigate("/overview");
   };
 
   const stats = [
@@ -342,7 +342,7 @@ export default function Onboarding() {
 
   useEffect(() => {
     if (localStorage.getItem("onboarding_complete") === "true") {
-      navigate("/app/overview", { replace: true });
+      navigate("/overview", { replace: true });
     }
   }, [navigate]);
 

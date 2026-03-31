@@ -28,14 +28,14 @@ import { Button } from "@/components/ui/button";
 import growthbioWhiteLogo from "@/assets/logos/growthbio-white.png";
 
 const navItems = [
-  { title: "Overview", path: "/app/overview", icon: LayoutDashboard },
-  { title: "Campaigns", path: "/app/campaigns", icon: BarChart3 },
-  { title: "Pipeline", path: "/app/pipeline", icon: GitPullRequest },
-  { title: "Signals", path: "/app/signals", icon: Radio },
-  { title: "Competitive", path: "/app/competitive", icon: Swords },
-  { title: "Outreach", path: "/app/outreach", icon: Send },
-  { title: "Admin", path: "/app/admin", icon: Shield },
-  { title: "Settings", path: "/app/settings", icon: Settings },
+  { title: "Overview", path: "/overview", icon: LayoutDashboard },
+  { title: "Campaigns", path: "/campaigns", icon: BarChart3 },
+  { title: "Pipeline", path: "/pipeline", icon: GitPullRequest },
+  { title: "Signals", path: "/signals", icon: Radio },
+  { title: "Competitive", path: "/competitive", icon: Swords },
+  { title: "Outreach", path: "/outreach", icon: Send },
+  { title: "Admin", path: "/admin", icon: Shield },
+  { title: "Settings", path: "/settings", icon: Settings },
 ];
 
 export function DashboardSidebar() {
@@ -46,7 +46,7 @@ export function DashboardSidebar() {
   return (
     <Sidebar collapsible="icon" className="border-r border-sidebar-border lg:block">
       <SidebarHeader className="p-4">
-        <Link to="/app/overview" className="flex items-center mb-4">
+        <Link to="/overview" className="flex items-center mb-4">
           <img
             src={growthbioWhiteLogo}
             alt="growthbio"
@@ -67,7 +67,7 @@ export function DashboardSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => {
-                const isActive = location.pathname === item.path || (item.path === "/app/admin" && location.pathname.startsWith("/app/admin"));
+                const isActive = location.pathname === item.path || (item.path === "/admin" && location.pathname.startsWith("/admin"));
                 return (
                   <SidebarMenuItem key={item.path}>
                     <SidebarMenuButton

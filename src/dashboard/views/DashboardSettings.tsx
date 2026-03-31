@@ -57,7 +57,7 @@ function GeneralTab() {
       </div>
       <div>
         <h3 className="text-sm font-semibold mb-3">Onboarding</h3>
-        <Button variant="outline" className="border-border" onClick={() => { localStorage.removeItem("onboarding_complete"); navigate("/app/onboarding"); }}>
+        <Button variant="outline" className="border-border" onClick={() => { localStorage.removeItem("onboarding_complete"); navigate("/onboarding"); }}>
           <RotateCcw className="h-4 w-4 mr-1" /> Re-run Onboarding
         </Button>
       </div>
