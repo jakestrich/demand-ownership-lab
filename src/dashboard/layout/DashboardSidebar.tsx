@@ -6,6 +6,7 @@ import {
   Radio,
   Swords,
   Send,
+  Shield,
   Settings,
   PanelLeftClose,
   PanelLeft,
@@ -33,6 +34,7 @@ const navItems = [
   { title: "Signals", path: "/app/signals", icon: Radio },
   { title: "Competitive", path: "/app/competitive", icon: Swords },
   { title: "Outreach", path: "/app/outreach", icon: Send },
+  { title: "Admin", path: "/app/admin", icon: Shield },
   { title: "Settings", path: "/app/settings", icon: Settings },
 ];
 
@@ -65,7 +67,7 @@ export function DashboardSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => {
-                const isActive = location.pathname === item.path;
+                const isActive = location.pathname === item.path || (item.path === "/app/admin" && location.pathname.startsWith("/app/admin"));
                 return (
                   <SidebarMenuItem key={item.path}>
                     <SidebarMenuButton

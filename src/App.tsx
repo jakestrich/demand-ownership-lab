@@ -17,6 +17,7 @@ import Signals from "./dashboard/views/Signals";
 import Competitive from "./dashboard/views/Competitive";
 import Outreach from "./dashboard/views/Outreach";
 import DashboardSettings from "./dashboard/views/DashboardSettings";
+import AdminPanel from "./dashboard/views/admin/AdminPanel";
 import Onboarding from "./pages/Onboarding";
 
 const queryClient = new QueryClient();
@@ -42,6 +43,7 @@ const App = () => (
               <Route path="signals" element={<Signals />} />
               <Route path="competitive" element={<Competitive />} />
               <Route path="outreach" element={<Outreach />} />
+              <Route path="admin/*" element={<AdminPanel />} />
               <Route path="settings" element={<DashboardSettings />} />
             </Route>
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
