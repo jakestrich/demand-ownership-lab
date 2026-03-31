@@ -1,13 +1,14 @@
-import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ExternalLink, Swords } from "lucide-react";
 import { EmptyState } from "../components/EmptyState";
+import { MockDataBanner } from "../components/MockDataBanner";
 import { Area, AreaChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { formatDistanceToNow } from "date-fns";
 import type { Competitor as CompetitorType, SignalEvent, AuctionInsightPoint } from "../types/dashboard";
-import { mockCompetitors, mockCompetitiveSignals, mockAuctionInsights } from "../mocks/viewMocks";
+import { useCompetitive } from "../hooks/useCompetitive";
+import { useClient } from "@/contexts/ClientContext";
 
 const SOURCE_COLORS: Record<string, string> = {
   Competitor: "bg-red-500/20 text-red-400",
