@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import growthbioFullColor from "@/assets/logos/growthbio-full-color.png";
+import growthbioWhite from "@/assets/logos/growthbio-white-full.png";
 
 export default function LoginPlaceholder() {
   const navigate = useNavigate();
