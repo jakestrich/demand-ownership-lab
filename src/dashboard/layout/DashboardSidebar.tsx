@@ -34,6 +34,7 @@ const navItems = [
   { title: "Signals", path: "/app/signals", icon: Radio },
   { title: "Competitive", path: "/app/competitive", icon: Swords },
   { title: "Outreach", path: "/app/outreach", icon: Send },
+  { title: "Admin", path: "/app/admin", icon: Shield },
   { title: "Settings", path: "/app/settings", icon: Settings },
 ];
 
