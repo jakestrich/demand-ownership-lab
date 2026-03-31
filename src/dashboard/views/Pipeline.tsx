@@ -1,5 +1,4 @@
 import { useState, useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -15,8 +14,11 @@ import {
 } from "@tanstack/react-table";
 import { ArrowUpDown, Search, Phone, Mail, Calendar, StickyNote, GitPullRequest } from "lucide-react";
 import { EmptyState } from "../components/EmptyState";
+import { MockDataBanner } from "../components/MockDataBanner";
 import type { Deal, DealDetail, Contact } from "../types/dashboard";
-import { mockDeals, mockDealDetails, mockContacts } from "../mocks/viewMocks";
+import { mockDealDetails } from "../mocks/viewMocks";
+import { usePipelineDeals, usePipelineContacts } from "../hooks/usePipelineData";
+import { useClient } from "@/contexts/ClientContext";
 
 const STAGES = ["Qualification", "Discovery", "Proposal", "Negotiation", "Closed Won", "Closed Lost"];
 
@@ -161,14 +163,12 @@ const contactColumns: ColumnDef<Contact>[] = [
 ];
 
 export default function Pipeline() {
-  const { data: deals, isLoading } = useQuery({
-    queryKey: ["pipeline-deals"],
-    queryFn: () => new Promise<Deal[]>((r) => setTimeout(() => r(mockDeals), 400)),
-  });
-  const { data: contacts } = useQuery({
-    queryKey: ["pipeline-contacts"],
-    queryFn: () => new Promise<Contact[]>((r) => setTimeout(() => r(mockContacts), 400)),
-  });
+  const { selectedClient } = useClient();
+  const { data: dealsResult, isLoading } = usePipelineDeals(selectedClient.slug);
+  const { data: contactsResult } = usePipelineContacts(selectedClient.slug);
+  const deals = dealsResult?.data;
+  const contacts = contactsResult?.data;
+  const isMock = dealsResult?.isMock || contactsResult?.isMock;
 
   const [selectedDeal, setSelectedDeal] = useState<DealDetail | null>(null);
   const [stageFilter] = useState("all");
@@ -184,6 +184,8 @@ export default function Pipeline() {
       return true;
     });
   }, [contacts, lifecycleFilter, contactSearch]);
+
+
 
   const contactTable = useReactTable({
     data: filteredContacts,
@@ -216,6 +218,7 @@ export default function Pipeline() {
 
   return (
     <div className="space-y-6">
+      <MockDataBanner visible={isMock} />
       <Tabs defaultValue="deals">
         <TabsList className="bg-muted">
           <TabsTrigger value="deals">Deal Board</TabsTrigger>

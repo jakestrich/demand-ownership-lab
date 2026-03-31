@@ -1,13 +1,14 @@
-import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ExternalLink, Swords } from "lucide-react";
 import { EmptyState } from "../components/EmptyState";
+import { MockDataBanner } from "../components/MockDataBanner";
 import { Area, AreaChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { formatDistanceToNow } from "date-fns";
 import type { Competitor as CompetitorType, SignalEvent, AuctionInsightPoint } from "../types/dashboard";
-import { mockCompetitors, mockCompetitiveSignals, mockAuctionInsights } from "../mocks/viewMocks";
+import { useCompetitive } from "../hooks/useCompetitive";
+import { useClient } from "@/contexts/ClientContext";
 
 const SOURCE_COLORS: Record<string, string> = {
   Competitor: "bg-red-500/20 text-red-400",
@@ -56,16 +57,14 @@ function SignalCard({ signal }: { signal: SignalEvent }) {
 const LINE_COLORS = { client: "#FFC425", labvantage: "#94a3b8", labware: "#60a5fa", benchling: "#4ade80", sapio: "#c084fc" };
 
 export default function Competitive() {
-  const { data, isLoading } = useQuery({
-    queryKey: ["competitive"],
-    queryFn: () => new Promise<{ competitors: CompetitorType[]; signals: SignalEvent[]; auction: AuctionInsightPoint[] }>((r) =>
-      setTimeout(() => r({ competitors: mockCompetitors, signals: mockCompetitiveSignals, auction: mockAuctionInsights }), 500)
-    ),
-  });
+  const { selectedClient } = useClient();
+  const { data: result, isLoading } = useCompetitive(selectedClient.slug);
 
-  if (isLoading || !data) {
+  if (isLoading || !result) {
     return <div className="space-y-4">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-40 w-full" />)}</div>;
   }
+
+  const data = result.data;
 
   // Group signals by competitor
   const grouped = data.competitors.map((c) => ({
@@ -85,6 +84,7 @@ export default function Competitive() {
 
   return (
     <div className="space-y-6">
+      <MockDataBanner visible={result.isMock} />
       {/* Competitor overview cards */}
       <div className="flex gap-4 overflow-x-auto pb-2">
         {data.competitors.map((c) => <CompetitorCard key={c.name} competitor={c} />)}

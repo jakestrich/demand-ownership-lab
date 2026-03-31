@@ -3,21 +3,32 @@ import { Users, DollarSign, GitPullRequest, Radio } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { adminKPIs, mockAdminClients } from "@/dashboard/mocks/adminMocks";
+import { Skeleton } from "@/components/ui/skeleton";
+import { MockDataBanner } from "@/dashboard/components/MockDataBanner";
+import { useAdminClients } from "@/dashboard/hooks/useAdminData";
 import { formatDistanceToNow } from "date-fns";
-
-const kpis = [
-  { label: "Total Clients", value: adminKPIs.total_clients, icon: Users, format: (v: number) => v.toString() },
-  { label: "Total Spend All Clients", value: adminKPIs.total_spend, icon: DollarSign, format: (v: number) => `$${v.toLocaleString()}` },
-  { label: "Total Pipeline Value", value: adminKPIs.total_pipeline, icon: GitPullRequest, format: (v: number) => `$${v.toLocaleString()}` },
-  { label: "Signals This Week", value: adminKPIs.signals_this_week, icon: Radio, format: (v: number) => v.toString() },
-];
 
 export default function AdminOverview() {
   const navigate = useNavigate();
+  const { data: result, isLoading } = useAdminClients();
+
+  if (isLoading || !result) {
+    return <div className="space-y-6">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-40 w-full" />)}</div>;
+  }
+
+  const clients = result.data;
+  const kpiData = result.kpis;
+
+  const kpis = [
+    { label: "Total Clients", value: kpiData.total_clients, icon: Users, format: (v: number) => v.toString() },
+    { label: "Total Spend All Clients", value: kpiData.total_spend, icon: DollarSign, format: (v: number) => `$${v.toLocaleString()}` },
+    { label: "Total Pipeline Value", value: kpiData.total_pipeline, icon: GitPullRequest, format: (v: number) => `$${v.toLocaleString()}` },
+    { label: "Signals This Week", value: kpiData.signals_this_week, icon: Radio, format: (v: number) => v.toString() },
+  ];
 
   return (
     <div className="space-y-6">
+      <MockDataBanner visible={result.isMock} />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {kpis.map((kpi) => (
           <Card key={kpi.label} className="bg-card border-border">
@@ -52,7 +63,7 @@ export default function AdminOverview() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {mockAdminClients.map((client) => (
+                {clients.map((client) => (
                   <TableRow
                     key={client.id}
                     className="border-border cursor-pointer hover:bg-muted/50 transition-colors"

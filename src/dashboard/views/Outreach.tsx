@@ -1,5 +1,4 @@
 import { useState, useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,10 +12,12 @@ import {
 } from "@tanstack/react-table";
 import { ArrowUpDown, Send, MessageSquare, BarChart3, CalendarCheck, Megaphone } from "lucide-react";
 import { EmptyState } from "../components/EmptyState";
+import { MockDataBanner } from "../components/MockDataBanner";
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { toast } from "sonner";
 import type { PartnerMetric, AdChange } from "../types/dashboard";
-import { mockPartnerMetrics, mockAdChanges } from "../mocks/viewMocks";
+import { usePartnerMetrics, useAdChanges } from "../hooks/useOutreach";
+import { useClient } from "@/contexts/ClientContext";
 import { format } from "date-fns";
 
 // ── Helpers ──
@@ -29,10 +30,9 @@ const LinkedInIcon = () => (
 
 // ── Partner Metrics ──
 function PartnerMetricsTab() {
-  const { data: metrics, isLoading } = useQuery({
-    queryKey: ["partner-metrics"],
-    queryFn: () => new Promise<PartnerMetric[]>((r) => setTimeout(() => r(mockPartnerMetrics), 400)),
-  });
+  const { selectedClient } = useClient();
+  const { data: result, isLoading } = usePartnerMetrics(selectedClient.slug);
+  const metrics = result?.data;
 
   const [sorting, setSorting] = useState<SortingState>([{ id: "date", desc: true }]);
 
@@ -49,7 +49,6 @@ function PartnerMetricsTab() {
     return { sent, replies, rate: sent > 0 ? ((replies / sent) * 100).toFixed(1) : "0", meetings };
   }, [metrics]);
 
-  // Weekly aggregation for bar chart
   const weeklyData = useMemo(() => {
     if (!metrics) return [];
     const weeks: Record<string, { week: string; sequences_sent: number; replies: number }> = {};
@@ -65,7 +64,6 @@ function PartnerMetricsTab() {
     return Object.values(weeks).sort((a, b) => a.week.localeCompare(b.week)).slice(-8);
   }, [metrics]);
 
-  // Daily meetings for line chart
   const dailyMeetings = useMemo(() => {
     if (!metrics) return [];
     const days: Record<string, number> = {};
@@ -109,6 +107,7 @@ function PartnerMetricsTab() {
 
   return (
     <div className="space-y-6">
+      <MockDataBanner visible={result?.isMock} />
       {/* Summary cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
         {[
@@ -187,7 +186,16 @@ function PartnerMetricsTab() {
 
 // ── Ad Changes ──
 function AdChangesTab() {
-  const [adChanges, setAdChanges] = useState(mockAdChanges);
+  const { selectedClient } = useClient();
+  const { data: result } = useAdChanges(selectedClient.slug);
+  const [adChanges, setAdChanges] = useState<AdChange[]>([]);
+  const [initialized, setInitialized] = useState(false);
+
+  if (result && !initialized) {
+    setAdChanges(result.data);
+    setInitialized(true);
+  }
+
   const [statusFilter, setStatusFilter] = useState("all");
   const [sorting, setSorting] = useState<SortingState>([{ id: "requested_at", desc: true }]);
 
@@ -234,6 +242,7 @@ function AdChangesTab() {
 
   return (
     <div className="space-y-4">
+      <MockDataBanner visible={result?.isMock} />
       <Select value={statusFilter} onValueChange={setStatusFilter}>
         <SelectTrigger className="w-[160px] bg-card border-border"><SelectValue placeholder="Status" /></SelectTrigger>
         <SelectContent>

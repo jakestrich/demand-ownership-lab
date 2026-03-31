@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useClient } from "@/contexts/ClientContext";
 import { useCampaignDetail } from "../hooks/useCampaignDetail";
+import { MockDataBanner } from "../components/MockDataBanner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -90,7 +91,7 @@ export default function CampaignDetail() {
     );
   }
 
-  if (!data) {
+  if (!data?.data) {
     return (
       <div className="text-center py-16 text-muted-foreground">
         Campaign not found.
@@ -99,7 +100,7 @@ export default function CampaignDetail() {
     );
   }
 
-  const { campaign, dailyData, keywords, searchTerms, adChanges } = data;
+  const { campaign, dailyData, keywords, searchTerms, adChanges } = data.data;
 
   const handleBudgetSubmit = () => {
     if (!newBudget || !budgetReason) return;
@@ -140,6 +141,7 @@ export default function CampaignDetail() {
 
   return (
     <div className="space-y-6">
+      <MockDataBanner visible={data.isMock} />
       {/* Breadcrumb */}
       <Breadcrumb>
         <BreadcrumbList>

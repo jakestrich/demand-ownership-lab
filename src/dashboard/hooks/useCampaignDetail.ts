@@ -11,37 +11,39 @@ import {
   type SearchTermData,
 } from "../mocks/campaignDetailMocks";
 import type { AdChange } from "../types/dashboard";
+import { apiFetch } from "../api/client";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+type CampaignDetailData = {
+  campaign: Campaign;
+  dailyData: CampaignDailyData[];
+  keywords: KeywordData[];
+  searchTerms: SearchTermData[];
+  adChanges: AdChange[];
+};
 
 export function useCampaignDetail(slug: string, campaignId: string) {
-  return useQuery<{
-    campaign: Campaign;
-    dailyData: CampaignDailyData[];
-    keywords: KeywordData[];
-    searchTerms: SearchTermData[];
-    adChanges: AdChange[];
-  } | null>({
+  return useQuery<{ data: CampaignDetailData | null; isMock: boolean }>({
     queryKey: ["campaign-detail", slug, campaignId],
     queryFn: async () => {
-      if (API_BASE_URL) {
-        const token = localStorage.getItem("auth_token");
-        const res = await fetch(
-          `${API_BASE_URL}/api/clients/${slug}/campaigns/${campaignId}`,
-          { headers: { Authorization: `Bearer ${token}` } }
+      try {
+        const data = await apiFetch<CampaignDetailData>(
+          `/api/clients/${slug}/campaigns/${campaignId}`
         );
-        if (res.ok) return res.json();
+        return { data, isMock: false };
+      } catch {
+        const campaign = getMockCampaignById(campaignId);
+        if (!campaign) return { data: null, isMock: true };
+        return {
+          data: {
+            campaign,
+            dailyData: getMockCampaignDailyData(campaignId),
+            keywords: getMockKeywords(campaignId),
+            searchTerms: getMockSearchTerms(campaignId),
+            adChanges: getMockAdChanges(campaignId),
+          },
+          isMock: true,
+        };
       }
-      await new Promise((r) => setTimeout(r, 500));
-      const campaign = getMockCampaignById(campaignId);
-      if (!campaign) return null;
-      return {
-        campaign,
-        dailyData: getMockCampaignDailyData(campaignId),
-        keywords: getMockKeywords(campaignId),
-        searchTerms: getMockSearchTerms(campaignId),
-        adChanges: getMockAdChanges(campaignId),
-      };
     },
   });
 }
