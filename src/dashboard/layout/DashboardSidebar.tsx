@@ -6,6 +6,7 @@ import {
   Radio,
   Swords,
   Send,
+  Shield,
   Settings,
   PanelLeftClose,
   PanelLeft,
