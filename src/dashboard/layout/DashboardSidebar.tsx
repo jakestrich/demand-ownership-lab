@@ -67,7 +67,7 @@ export function DashboardSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => {
-                const isActive = location.pathname === item.path;
+                const isActive = location.pathname === item.path || (item.path === "/app/admin" && location.pathname.startsWith("/app/admin"));
                 return (
                   <SidebarMenuItem key={item.path}>
                     <SidebarMenuButton

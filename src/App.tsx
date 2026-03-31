@@ -43,6 +43,7 @@ const App = () => (
               <Route path="signals" element={<Signals />} />
               <Route path="competitive" element={<Competitive />} />
               <Route path="outreach" element={<Outreach />} />
+              <Route path="admin/*" element={<AdminPanel />} />
               <Route path="settings" element={<DashboardSettings />} />
             </Route>
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
