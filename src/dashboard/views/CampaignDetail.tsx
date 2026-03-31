@@ -90,7 +90,7 @@ export default function CampaignDetail() {
     );
   }
 
-  if (!data) {
+  if (!data?.data) {
     return (
       <div className="text-center py-16 text-muted-foreground">
         Campaign not found.
@@ -99,7 +99,7 @@ export default function CampaignDetail() {
     );
   }
 
-  const { campaign, dailyData, keywords, searchTerms, adChanges } = data;
+  const { campaign, dailyData, keywords, searchTerms, adChanges } = data.data;
 
   const handleBudgetSubmit = () => {
     if (!newBudget || !budgetReason) return;

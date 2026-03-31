@@ -160,7 +160,9 @@ const columns: ColumnDef<Campaign>[] = [
 export default function Campaigns() {
   const navigate = useNavigate();
   const { selectedClient, dateRange } = useClient();
-  const { data: campaigns, isLoading } = useCampaigns(selectedClient.slug, dateRange);
+  const { data: result, isLoading } = useCampaigns(selectedClient.slug, dateRange);
+  const campaigns = result?.data;
+  const isMock = result?.isMock;
 
   const [sorting, setSorting] = useState<SortingState>([{ id: "spend", desc: true }]);
   const [platformFilter, setPlatformFilter] = useState("all");
