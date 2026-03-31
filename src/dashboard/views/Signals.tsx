@@ -1,5 +1,4 @@
 import { useState, useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -9,9 +8,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ExternalLink, ChevronDown, Radio } from "lucide-react";
 import { EmptyState } from "../components/EmptyState";
+import { MockDataBanner } from "../components/MockDataBanner";
 import { toast } from "sonner";
 import type { SignalEvent, DiscoveredAccount } from "../types/dashboard";
-import { mockSignalsExtended, mockDiscoveredAccounts } from "../mocks/viewMocks";
+import { useSignals } from "../hooks/useSignals";
+import { useClient } from "@/contexts/ClientContext";
 import { formatDistanceToNow } from "date-fns";
 
 const SOURCE_COLORS: Record<string, string> = {
