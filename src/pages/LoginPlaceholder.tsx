@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import growthbioFullColor from "@/assets/logos/growthbio-full-color.png";
+import growthbioWhite from "@/assets/logos/growthbio-white-full.png";
 
 export default function LoginPlaceholder() {
   const navigate = useNavigate();
@@ -22,7 +22,7 @@ export default function LoginPlaceholder() {
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <img
-            src={growthbioFullColor}
+            src={growthbioWhite}
             alt="growthbio"
             style={{ width: 180, height: "auto", objectFit: "contain" }}
             className="mx-auto"
