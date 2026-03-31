@@ -185,14 +185,7 @@ export default function Pipeline() {
     });
   }, [contacts, lifecycleFilter, contactSearch]);
 
-  const filteredContacts = useMemo(() => {
-    if (!contacts) return [];
-    return contacts.filter((c) => {
-      if (lifecycleFilter !== "all" && c.lifecycle_stage !== lifecycleFilter) return false;
-      if (contactSearch && !c.name.toLowerCase().includes(contactSearch.toLowerCase()) && !c.company.toLowerCase().includes(contactSearch.toLowerCase())) return false;
-      return true;
-    });
-  }, [contacts, lifecycleFilter, contactSearch]);
+
 
   const contactTable = useReactTable({
     data: filteredContacts,
