@@ -4,8 +4,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import Index from "./pages/Index";
-import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
 import LoginPlaceholder from "./pages/LoginPlaceholder";
 import { DashboardLayout } from "./dashboard/layout/DashboardLayout";
@@ -30,11 +28,9 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="/app/login" element={<LoginPlaceholder />} />
-            <Route path="/app/onboarding" element={<Onboarding />} />
-            <Route path="/app" element={<DashboardLayout />}>
+            <Route path="/login" element={<LoginPlaceholder />} />
+            <Route path="/onboarding" element={<Onboarding />} />
+            <Route path="/" element={<DashboardLayout />}>
               <Route index element={<Navigate to="overview" replace />} />
               <Route path="overview" element={<Overview />} />
               <Route path="campaigns" element={<Campaigns />} />
@@ -46,7 +42,6 @@ const App = () => (
               <Route path="admin/*" element={<AdminPanel />} />
               <Route path="settings" element={<DashboardSettings />} />
             </Route>
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

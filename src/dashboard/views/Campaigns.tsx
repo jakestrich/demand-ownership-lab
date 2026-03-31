@@ -258,7 +258,7 @@ export default function Campaigns() {
                   <TableRow
                     key={row.id}
                     className="border-border cursor-pointer hover:bg-muted/50"
-                    onClick={() => navigate(`/app/campaigns/${row.original.id}`)}
+                    onClick={() => navigate(`/campaigns/${row.original.id}`)}
                   >
                     {row.getVisibleCells().map((cell) => (
                       <TableCell key={cell.id}>

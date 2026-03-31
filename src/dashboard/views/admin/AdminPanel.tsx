@@ -16,7 +16,7 @@ export default function AdminPanel() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const currentTab = tabs.find((t) => t.path === location.pathname)?.path || "/app/admin";
+  const currentTab = tabs.find((t) => t.path === location.pathname)?.path || "/admin";
 
   return (
     <div className="space-y-6">

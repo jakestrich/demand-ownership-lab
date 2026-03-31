@@ -145,7 +145,7 @@ export default function CampaignDetail() {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link to="/app/campaigns" className="flex items-center gap-1">
+              <Link to="/campaigns" className="flex items-center gap-1">
                 <ArrowLeft className="h-3 w-3" />
                 Campaigns
               </Link>

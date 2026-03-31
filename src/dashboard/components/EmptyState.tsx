@@ -10,7 +10,7 @@ interface EmptyStateProps {
   actionPath?: string;
 }
 
-export function EmptyState({ icon: Icon, title, description, actionLabel = "Go to Settings", actionPath = "/app/settings" }: EmptyStateProps) {
+export function EmptyState({ icon: Icon, title, description, actionLabel = "Go to Settings", actionPath = "/settings" }: EmptyStateProps) {
   const navigate = useNavigate();
 
   return (

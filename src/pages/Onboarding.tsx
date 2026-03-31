@@ -342,7 +342,7 @@ export default function Onboarding() {
 
   useEffect(() => {
     if (localStorage.getItem("onboarding_complete") === "true") {
-      navigate("/app/overview", { replace: true });
+      navigate("/overview", { replace: true });
     }
   }, [navigate]);
 

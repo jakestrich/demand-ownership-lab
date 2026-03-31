@@ -8,13 +8,13 @@ import { DateRangePicker } from "../components/DateRangePicker";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
 const pageTitles: Record<string, string> = {
-  "/app/overview": "Overview",
-  "/app/campaigns": "Campaigns",
-  "/app/pipeline": "Pipeline",
-  "/app/signals": "Signals",
-  "/app/competitive": "Competitive",
-  "/app/outreach": "Outreach",
-  "/app/settings": "Settings",
+  "/overview": "Overview",
+  "/campaigns": "Campaigns",
+  "/pipeline": "Pipeline",
+  "/signals": "Signals",
+  "/competitive": "Competitive",
+  "/outreach": "Outreach",
+  "/settings": "Settings",
 };
 
 interface Notification {
