@@ -6,10 +6,10 @@ import AdminSystem from "./AdminSystem";
 import AdminOnboard from "./AdminOnboard";
 
 const tabs = [
-  { label: "Overview", path: "/app/admin" },
-  { label: "Users", path: "/app/admin/users" },
-  { label: "System", path: "/app/admin/system" },
-  { label: "Onboard Client", path: "/app/admin/onboard" },
+  { label: "Overview", path: "/admin" },
+  { label: "Users", path: "/admin/users" },
+  { label: "System", path: "/admin/system" },
+  { label: "Onboard Client", path: "/admin/onboard" },
 ];
 
 export default function AdminPanel() {
