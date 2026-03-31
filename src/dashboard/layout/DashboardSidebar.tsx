@@ -28,14 +28,14 @@ import { Button } from "@/components/ui/button";
 import growthbioWhiteLogo from "@/assets/logos/growthbio-white.png";
 
 const navItems = [
-  { title: "Overview", path: "/app/overview", icon: LayoutDashboard },
-  { title: "Campaigns", path: "/app/campaigns", icon: BarChart3 },
-  { title: "Pipeline", path: "/app/pipeline", icon: GitPullRequest },
-  { title: "Signals", path: "/app/signals", icon: Radio },
-  { title: "Competitive", path: "/app/competitive", icon: Swords },
-  { title: "Outreach", path: "/app/outreach", icon: Send },
-  { title: "Admin", path: "/app/admin", icon: Shield },
-  { title: "Settings", path: "/app/settings", icon: Settings },
+  { title: "Overview", path: "/overview", icon: LayoutDashboard },
+  { title: "Campaigns", path: "/campaigns", icon: BarChart3 },
+  { title: "Pipeline", path: "/pipeline", icon: GitPullRequest },
+  { title: "Signals", path: "/signals", icon: Radio },
+  { title: "Competitive", path: "/competitive", icon: Swords },
+  { title: "Outreach", path: "/outreach", icon: Send },
+  { title: "Admin", path: "/admin", icon: Shield },
+  { title: "Settings", path: "/settings", icon: Settings },
 ];
 
 export function DashboardSidebar() {
