@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useClient } from "@/contexts/ClientContext";
 import { useCampaigns } from "../hooks/useCampaigns";
+import { MockDataBanner } from "../components/MockDataBanner";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -192,6 +193,7 @@ export default function Campaigns() {
   if (isLoading) {
     return (
       <div className="space-y-6">
+      <MockDataBanner visible={isMock} />
         <div className="flex gap-3">
           <Skeleton className="h-10 w-40" />
           <Skeleton className="h-10 w-40" />
@@ -204,6 +206,7 @@ export default function Campaigns() {
 
   return (
     <div className="space-y-6">
+      <MockDataBanner visible={isMock} />
       {/* Filter Bar */}
       <div className="flex flex-wrap items-center gap-3">
         <Select value={platformFilter} onValueChange={setPlatformFilter}>
