@@ -1,5 +1,4 @@
 import { useState, useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -15,8 +14,11 @@ import {
 } from "@tanstack/react-table";
 import { ArrowUpDown, Search, Phone, Mail, Calendar, StickyNote, GitPullRequest } from "lucide-react";
 import { EmptyState } from "../components/EmptyState";
+import { MockDataBanner } from "../components/MockDataBanner";
 import type { Deal, DealDetail, Contact } from "../types/dashboard";
-import { mockDeals, mockDealDetails, mockContacts } from "../mocks/viewMocks";
+import { mockDealDetails } from "../mocks/viewMocks";
+import { usePipelineDeals, usePipelineContacts } from "../hooks/usePipelineData";
+import { useClient } from "@/contexts/ClientContext";
 
 const STAGES = ["Qualification", "Discovery", "Proposal", "Negotiation", "Closed Won", "Closed Lost"];
 
