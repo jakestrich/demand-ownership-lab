@@ -98,12 +98,20 @@ function AccountCard({ account, onAction }: { account: DiscoveredAccount; onActi
 }
 
 export default function Signals() {
-  const { data: signals, isLoading } = useQuery({
-    queryKey: ["signals"],
-    queryFn: () => new Promise<SignalEvent[]>((r) => setTimeout(() => r(mockSignalsExtended), 500)),
-  });
+  const { selectedClient } = useClient();
+  const { data: result, isLoading } = useSignals(selectedClient.slug);
+  const signals = result?.data.signals;
+  const isMock = result?.isMock;
 
-  const [accounts, setAccounts] = useState<DiscoveredAccount[]>(mockDiscoveredAccounts);
+  const [accounts, setAccounts] = useState<DiscoveredAccount[]>([]);
+  const [accountsInitialized, setAccountsInitialized] = useState(false);
+
+  // Initialize accounts from API/mock data once loaded
+  if (result && !accountsInitialized) {
+    setAccounts(result.data.accounts);
+    setAccountsInitialized(true);
+  }
+
   const [sourceFilter, setSourceFilter] = useState("all");
   const [eventFilter, setEventFilter] = useState("all");
   const [relevanceRange, setRelevanceRange] = useState([0, 100]);
