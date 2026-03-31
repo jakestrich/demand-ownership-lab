@@ -94,7 +94,7 @@ export default function CampaignDetail() {
     return (
       <div className="text-center py-16 text-muted-foreground">
         Campaign not found.
-        <Link to="/app/campaigns" className="text-primary underline ml-2">Back to Campaigns</Link>
+        <Link to="/campaigns" className="text-primary underline ml-2">Back to Campaigns</Link>
       </div>
     );
   }
