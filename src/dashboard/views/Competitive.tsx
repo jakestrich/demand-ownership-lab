@@ -57,16 +57,14 @@ function SignalCard({ signal }: { signal: SignalEvent }) {
 const LINE_COLORS = { client: "#FFC425", labvantage: "#94a3b8", labware: "#60a5fa", benchling: "#4ade80", sapio: "#c084fc" };
 
 export default function Competitive() {
-  const { data, isLoading } = useQuery({
-    queryKey: ["competitive"],
-    queryFn: () => new Promise<{ competitors: CompetitorType[]; signals: SignalEvent[]; auction: AuctionInsightPoint[] }>((r) =>
-      setTimeout(() => r({ competitors: mockCompetitors, signals: mockCompetitiveSignals, auction: mockAuctionInsights }), 500)
-    ),
-  });
+  const { selectedClient } = useClient();
+  const { data: result, isLoading } = useCompetitive(selectedClient.slug);
 
-  if (isLoading || !data) {
+  if (isLoading || !result) {
     return <div className="space-y-4">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-40 w-full" />)}</div>;
   }
+
+  const data = result.data;
 
   // Group signals by competitor
   const grouped = data.competitors.map((c) => ({
