@@ -163,20 +163,27 @@ const contactColumns: ColumnDef<Contact>[] = [
 ];
 
 export default function Pipeline() {
-  const { data: deals, isLoading } = useQuery({
-    queryKey: ["pipeline-deals"],
-    queryFn: () => new Promise<Deal[]>((r) => setTimeout(() => r(mockDeals), 400)),
-  });
-  const { data: contacts } = useQuery({
-    queryKey: ["pipeline-contacts"],
-    queryFn: () => new Promise<Contact[]>((r) => setTimeout(() => r(mockContacts), 400)),
-  });
+  const { selectedClient } = useClient();
+  const { data: dealsResult, isLoading } = usePipelineDeals(selectedClient.slug);
+  const { data: contactsResult } = usePipelineContacts(selectedClient.slug);
+  const deals = dealsResult?.data;
+  const contacts = contactsResult?.data;
+  const isMock = dealsResult?.isMock || contactsResult?.isMock;
 
   const [selectedDeal, setSelectedDeal] = useState<DealDetail | null>(null);
   const [stageFilter] = useState("all");
   const [contactSearch, setContactSearch] = useState("");
   const [lifecycleFilter, setLifecycleFilter] = useState("all");
   const [sorting, setSorting] = useState<SortingState>([]);
+
+  const filteredContacts = useMemo(() => {
+    if (!contacts) return [];
+    return contacts.filter((c) => {
+      if (lifecycleFilter !== "all" && c.lifecycle_stage !== lifecycleFilter) return false;
+      if (contactSearch && !c.name.toLowerCase().includes(contactSearch.toLowerCase()) && !c.company.toLowerCase().includes(contactSearch.toLowerCase())) return false;
+      return true;
+    });
+  }, [contacts, lifecycleFilter, contactSearch]);
 
   const filteredContacts = useMemo(() => {
     if (!contacts) return [];
