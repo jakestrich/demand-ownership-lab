@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
-import growthbioFullColor from "@/assets/logos/growthbio-full-color.png";
+import growthbioWhite from "@/assets/logos/growthbio-white-full.png";
 
 export default function Login() {
   const { session, signIn, signUp, signInWithGoogle, resetPassword } = useAuth();
