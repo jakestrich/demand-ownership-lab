@@ -17,6 +17,7 @@ import Signals from "./dashboard/views/Signals";
 import Competitive from "./dashboard/views/Competitive";
 import Outreach from "./dashboard/views/Outreach";
 import DashboardSettings from "./dashboard/views/DashboardSettings";
+import AdminPanel from "./dashboard/views/admin/AdminPanel";
 import Onboarding from "./pages/Onboarding";
 
 const queryClient = new QueryClient();
