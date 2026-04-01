@@ -19,9 +19,18 @@ const ClientContext = createContext<ClientContextType | null>(null);
 export function ClientProvider({ children }: { children: ReactNode }) {
   const { data: fetchedClients, isLoading } = useQuery({
     queryKey: ["clients"],
-    queryFn: () => apiFetch<Client[]>("/api/clients"),
+    queryFn: async () => {
+      try {
+        const result = await apiFetch<Client[]>("/api/clients");
+        if (Array.isArray(result) && result.length > 0) return result;
+        return mockClients;
+      } catch {
+        return mockClients;
+      }
+    },
     retry: 1,
     staleTime: 5 * 60 * 1000,
+    placeholderData: mockClients,
   });
 
   const clients = fetchedClients && fetchedClients.length > 0 ? fetchedClients : mockClients;
