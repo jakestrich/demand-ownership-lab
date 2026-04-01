@@ -193,7 +193,7 @@ function BriefingSections({ briefing }: { briefing: Briefing }) {
 }
 
 export default function Briefings() {
-  const { selectedClient } = useClientContext();
+  const { selectedClient } = useClient();
   const slug = selectedClient?.slug ?? "default";
   const { data: result, isLoading } = useBriefings(slug);
   const generate = useGenerateBriefing(slug);
