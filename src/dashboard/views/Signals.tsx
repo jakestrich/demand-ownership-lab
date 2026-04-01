@@ -4,14 +4,17 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Slider } from "@/components/ui/slider";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { ExternalLink, ChevronDown, Radio } from "lucide-react";
+import { ExternalLink, ChevronDown, Radio, Loader2, Users, Send } from "lucide-react";
 import { EmptyState } from "../components/EmptyState";
 import { MockDataBanner } from "../components/MockDataBanner";
+import { OutreachModal } from "../components/OutreachModal";
 import { toast } from "sonner";
-import type { SignalEvent, DiscoveredAccount } from "../types/dashboard";
+import type { SignalEvent, DiscoveredAccount, SignalContact } from "../types/dashboard";
 import { useSignals } from "../hooks/useSignals";
+import { useEnrichSignal, useSendOutreach } from "../hooks/useSignalActions";
 import { useClient } from "@/contexts/ClientContext";
 import { formatDistanceToNow } from "date-fns";
 
@@ -38,41 +41,185 @@ function RelevanceBadge({ score }: { score: number }) {
   return <span className={`inline-flex items-center justify-center w-8 h-8 rounded-full text-xs font-bold ${color}`}>{score}</span>;
 }
 
-function SignalCard({ signal }: { signal: SignalEvent }) {
+function IcpBadge({ score }: { score: number }) {
+  const color = score >= 85 ? "bg-green-500/20 text-green-400 border-green-500/30" : score >= 65 ? "bg-yellow-500/20 text-yellow-400 border-yellow-500/30" : "bg-muted text-muted-foreground";
+  return <Badge variant="outline" className={`${color} text-[10px]`}>{score}</Badge>;
+}
+
+function SignalCard({ signal, slug }: { signal: SignalEvent; slug: string }) {
   const [open, setOpen] = useState(false);
+  const [contacts, setContacts] = useState<SignalContact[]>([]);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [enriched, setEnriched] = useState(false);
+  const [outreachSentCount, setOutreachSentCount] = useState(0);
+  const [showOutreachModal, setShowOutreachModal] = useState(false);
+
+  const enrich = useEnrichSignal(slug);
+  const sendOutreach = useSendOutreach(slug);
+
+  const handleFindContacts = () => {
+    enrich.mutate(signal.id, {
+      onSuccess: (result) => {
+        setContacts(result.contacts);
+        setEnriched(true);
+        setOpen(true);
+      },
+      onError: () => toast.error("Failed to enrich signal"),
+    });
+  };
+
+  const toggleContact = (id: string) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const toggleAll = () => {
+    if (selectedIds.size === contacts.length) {
+      setSelectedIds(new Set());
+    } else {
+      setSelectedIds(new Set(contacts.map((c) => c.id)));
+    }
+  };
+
+  const handleSendOutreach = (method: "hubspot_sequence" | "linkedin_connection", message: string) => {
+    sendOutreach.mutate(
+      {
+        signalId: signal.id,
+        payload: { contact_ids: Array.from(selectedIds), method, message_template: message },
+      },
+      {
+        onSuccess: () => {
+          setOutreachSentCount(selectedIds.size);
+          setShowOutreachModal(false);
+          setSelectedIds(new Set());
+          toast.success(`Outreach sent to ${selectedIds.size} contact${selectedIds.size !== 1 ? "s" : ""}`);
+        },
+        onError: () => toast.error("Failed to send outreach"),
+      }
+    );
+  };
+
   return (
-    <Card className="bg-card border-border hover:border-primary/30 transition-colors">
-      <CardContent className="p-4 space-y-2">
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex items-center gap-2 flex-wrap">
-            <Badge variant="outline" className={`${SOURCE_COLORS[signal.source] || "bg-muted text-muted-foreground"} border-transparent text-[10px]`}>
-              {signal.source}
-            </Badge>
-            <span className="text-[10px] text-muted-foreground uppercase tracking-wider">{signal.event_type.replace(/_/g, " ")}</span>
+    <>
+      <Card className="bg-card border-border hover:border-primary/30 transition-colors">
+        <CardContent className="p-4 space-y-2">
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
+              <Badge variant="outline" className={`${SOURCE_COLORS[signal.source] || "bg-muted text-muted-foreground"} border-transparent text-[10px]`}>
+                {signal.source}
+              </Badge>
+              <span className="text-[10px] text-muted-foreground uppercase tracking-wider">{signal.event_type.replace(/_/g, " ")}</span>
+              {outreachSentCount > 0 && (
+                <Badge variant="outline" className="bg-green-500/20 text-green-400 border-green-500/30 text-[10px]">
+                  <Send className="h-2.5 w-2.5 mr-1" />
+                  Outreach sent to {outreachSentCount} contact{outreachSentCount !== 1 ? "s" : ""}
+                </Badge>
+              )}
+            </div>
+            <RelevanceBadge score={signal.relevance_score} />
           </div>
-          <RelevanceBadge score={signal.relevance_score} />
-        </div>
-        <div>
-          <p className="text-sm font-medium">{signal.company_name} {signal.domain && <span className="text-muted-foreground font-normal">· {signal.domain}</span>}</p>
-          <p className="text-sm text-muted-foreground mt-1">{signal.summary}</p>
-        </div>
-        <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span>{formatDistanceToNow(new Date(signal.date), { addSuffix: true })}</span>
-          <div className="flex items-center gap-2">
-            {signal.url && (
-              <a href={signal.url} target="_blank" rel="noopener noreferrer" className="hover:text-foreground"><ExternalLink className="h-3.5 w-3.5" /></a>
-            )}
-            {signal.raw_data && (
-              <Collapsible open={open} onOpenChange={setOpen}>
-                <CollapsibleTrigger asChild>
-                  <button className="hover:text-foreground flex items-center gap-0.5"><ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} /></button>
-                </CollapsibleTrigger>
-              </Collapsible>
-            )}
+          <div>
+            <p className="text-sm font-medium">{signal.company_name} {signal.domain && <span className="text-muted-foreground font-normal">· {signal.domain}</span>}</p>
+            <p className="text-sm text-muted-foreground mt-1">{signal.summary}</p>
           </div>
-        </div>
-      </CardContent>
-    </Card>
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
+            <span>{formatDistanceToNow(new Date(signal.date), { addSuffix: true })}</span>
+            <div className="flex items-center gap-2">
+              <Button
+                size="sm"
+                variant="gold"
+                className="h-7 text-xs"
+                onClick={handleFindContacts}
+                disabled={enrich.isPending}
+              >
+                {enrich.isPending ? (
+                  <Loader2 className="h-3 w-3 animate-spin mr-1" />
+                ) : (
+                  <Users className="h-3 w-3 mr-1" />
+                )}
+                Find Contacts
+              </Button>
+              {signal.url && (
+                <a href={signal.url} target="_blank" rel="noopener noreferrer" className="hover:text-foreground"><ExternalLink className="h-3.5 w-3.5" /></a>
+              )}
+              {signal.raw_data && (
+                <Collapsible open={open && !enriched} onOpenChange={(v) => !enriched && setOpen(v)}>
+                  <CollapsibleTrigger asChild>
+                    <button className="hover:text-foreground flex items-center gap-0.5"><ChevronDown className={`h-3.5 w-3.5 transition-transform ${open && !enriched ? "rotate-180" : ""}`} /></button>
+                  </CollapsibleTrigger>
+                </Collapsible>
+              )}
+            </div>
+          </div>
+
+          {/* Enriched Contacts Table */}
+          {enriched && contacts.length > 0 && (
+            <div className="mt-3 border border-border rounded-lg overflow-hidden">
+              <table className="w-full text-xs">
+                <thead className="bg-muted/50">
+                  <tr>
+                    <th className="p-2 text-left w-8">
+                      <Checkbox
+                        checked={selectedIds.size === contacts.length && contacts.length > 0}
+                        onCheckedChange={toggleAll}
+                      />
+                    </th>
+                    <th className="p-2 text-left font-medium text-muted-foreground">Name</th>
+                    <th className="p-2 text-left font-medium text-muted-foreground">Title</th>
+                    <th className="p-2 text-left font-medium text-muted-foreground">Email</th>
+                    <th className="p-2 text-left font-medium text-muted-foreground">LinkedIn</th>
+                    <th className="p-2 text-left font-medium text-muted-foreground">ICP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {contacts.map((c) => (
+                    <tr key={c.id} className="border-t border-border hover:bg-muted/30">
+                      <td className="p-2">
+                        <Checkbox
+                          checked={selectedIds.has(c.id)}
+                          onCheckedChange={() => toggleContact(c.id)}
+                        />
+                      </td>
+                      <td className="p-2 font-medium">{c.name}</td>
+                      <td className="p-2 text-muted-foreground">{c.title}</td>
+                      <td className="p-2 text-muted-foreground">{c.email}</td>
+                      <td className="p-2">
+                        <a href={c.linkedin_url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Profile</a>
+                      </td>
+                      <td className="p-2"><IcpBadge score={c.icp_score} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div className="p-2 flex justify-end border-t border-border bg-muted/30">
+                <Button
+                  size="sm"
+                  variant="gold"
+                  className="h-7 text-xs"
+                  disabled={selectedIds.size === 0}
+                  onClick={() => setShowOutreachModal(true)}
+                >
+                  <Send className="h-3 w-3 mr-1" />
+                  Start Outreach ({selectedIds.size})
+                </Button>
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <OutreachModal
+        open={showOutreachModal}
+        onClose={() => setShowOutreachModal(false)}
+        contactCount={selectedIds.size}
+        onSend={handleSendOutreach}
+        isPending={sendOutreach.isPending}
+      />
+    </>
   );
 }
 
@@ -176,7 +323,9 @@ export default function Signals() {
       <div className="grid grid-cols-1 lg:grid-cols-10 gap-6">
         {/* Signal Feed */}
         <div className="lg:col-span-7 space-y-3">
-          {filtered.slice(0, visibleCount).map((s) => <SignalCard key={s.id} signal={s} />)}
+          {filtered.slice(0, visibleCount).map((s) => (
+            <SignalCard key={s.id} signal={s} slug={selectedClient.slug} />
+          ))}
           {filtered.length === 0 && (
             <EmptyState
               icon={Radio}
