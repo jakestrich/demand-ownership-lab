@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/collapsible";
 import { MockDataBanner } from "../components/MockDataBanner";
 import { useBriefings, useGenerateBriefing } from "../hooks/useBriefings";
-import { useClientContext } from "@/contexts/ClientContext";
+import { useClient } from "@/contexts/ClientContext";
 import { useToast } from "@/hooks/use-toast";
 import type { Briefing } from "../types/dashboard";
 
