@@ -178,6 +178,21 @@ export interface UserRecord {
   last_login: string;
 }
 
+export interface SignalContact {
+  id: string;
+  name: string;
+  title: string;
+  email: string;
+  linkedin_url: string;
+  icp_score: number;
+}
+
+export interface OutreachRequest {
+  contact_ids: string[];
+  method: "hubspot_sequence" | "linkedin_connection";
+  message_template: string;
+}
+
 export interface BriefingSignal {
   title: string;
   source: string;
