@@ -45,6 +45,7 @@ const App = () => (
                 <Route path="signals" element={<Signals />} />
                 <Route path="competitive" element={<Competitive />} />
                 <Route path="outreach" element={<Outreach />} />
+                <Route path="briefings" element={<Briefings />} />
                 <Route path="admin/*" element={<AdminPanel />} />
                 <Route path="settings" element={<DashboardSettings />} />
               </Route>

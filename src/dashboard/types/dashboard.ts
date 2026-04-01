@@ -177,3 +177,50 @@ export interface UserRecord {
   role: "admin" | "editor" | "viewer";
   last_login: string;
 }
+
+export interface BriefingSignal {
+  title: string;
+  source: string;
+  relevance_score: number;
+  summary: string;
+}
+
+export interface BriefingCampaignPerf {
+  name: string;
+  spend: number;
+  conversions: number;
+  spend_change: number;
+  conversions_change: number;
+}
+
+export interface BriefingPipelineChanges {
+  new_deals: { name: string; amount: number; company: string }[];
+  stage_movements: { name: string; from: string; to: string }[];
+  closed_won: { name: string; amount: number }[];
+  closed_lost: { name: string; amount: number }[];
+}
+
+export interface BriefingCompetitiveMove {
+  competitor: string;
+  summary: string;
+}
+
+export interface BriefingAction {
+  id: string;
+  action: string;
+  priority: "high" | "medium" | "low";
+  status: "pending" | "completed";
+}
+
+export interface Briefing {
+  id: string;
+  week_start: string;
+  week_end: string;
+  generated_at: string;
+  slack_delivered: boolean;
+  top_signals: BriefingSignal[];
+  campaign_performance: BriefingCampaignPerf[];
+  pipeline_changes: BriefingPipelineChanges;
+  competitive_moves: BriefingCompetitiveMove[];
+  recommended_actions: BriefingAction[];
+}
