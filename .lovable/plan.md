@@ -1,80 +1,67 @@
-
-
-# Wire Dashboard to Real API with Mock Fallback
+# Add Briefings View
 
 ## Overview
-
-Create a shared API client, add `VITE_API_BASE_URL` defaulting to the Railway URL, and update all data-fetching locations to call real endpoints first, falling back to mock data with a yellow banner.
+Add a "Briefings" module — an AI-generated weekly briefing view accessible from the sidebar between Outreach and Admin, at `/briefings`.
 
 ## New Files
 
-### 1. `src/dashboard/api/client.ts` — Shared API client
-- Reads `import.meta.env.VITE_API_BASE_URL` (default: `https://web-production-08a83.up.railway.app`)
-- Exports an `apiFetch<T>(path, options?)` function that:
-  - Prepends the base URL
-  - Gets the current Supabase session token via `supabase.auth.getSession()` and sets `Authorization: Bearer <token>`
-  - On 401 response, redirects to `/login`
-  - Throws on non-OK responses so React Query treats it as an error
+### 1. `src/dashboard/mocks/briefingMocks.ts`
+Mock data for briefings. Each briefing has: `id`, `week_start`, `week_end`, `generated_at`, `slack_delivered` (boolean), and sections:
+- `top_signals`: array of `{ title, source, relevance_score, summary }`
+- `campaign_performance`: array of `{ name, spend, conversions, spend_change, conversions_change }` (positive = up, negative = down)
+- `pipeline_changes`: `{ new_deals: [], stage_movements: [], closed_won: [], closed_lost: [] }`
+- `competitive_moves`: array of `{ competitor, summary }`
+- `recommended_actions`: array of `{ id, action, priority, status }` (status: pending/completed)
 
-### 2. `src/dashboard/components/MockDataBanner.tsx` — Yellow fallback banner
-- Small component: yellow background bar with text "Showing sample data — connect integrations in Settings to see real data."
-- Accepts a `visible` boolean prop
+Include 3 mock briefings (current week + 2 previous weeks).
 
-### 3. New hooks (extracted from inline queries in view files)
-- `src/dashboard/hooks/usePipelineData.ts` — `GET /api/clients/{slug}/deals` + contacts
-- `src/dashboard/hooks/useSignals.ts` — `GET /api/clients/{slug}/signals`
-- `src/dashboard/hooks/useCompetitive.ts` — `GET /api/clients/{slug}/competitive`
-- `src/dashboard/hooks/useOutreach.ts` — `GET /api/clients/{slug}/outreach`
-- `src/dashboard/hooks/useAdminData.ts` — `GET /api/admin/clients`, `/api/admin/users`, `/api/admin/system/health`
+### 2. `src/dashboard/hooks/useBriefings.ts`
+- `useBriefings(slug)` — calls `GET /api/clients/{slug}/briefings`, falls back to mock data with `isMock` flag (same pattern as other hooks)
+- `useGenerateBriefing(slug)` — `useMutation` calling `POST /api/clients/{slug}/briefings/generate` via `apiFetch`, invalidates `["briefings", slug]` on success
+
+### 3. `src/dashboard/views/Briefings.tsx`
+Full view with:
+- **Header row**: "Weekly Briefings" title + gold "Generate Briefing" button (top right). Button calls generate mutation, shows spinner during loading.
+- **Empty state**: If no briefings, show empty state with Newspaper icon, "Your first weekly briefing will be generated on Monday", and "Generate Now" gold button.
+- **Latest briefing card** (top, prominent):
+  - Header: week range + generated timestamp + Slack delivery badge (green "Sent to Slack" or gray "Not sent")
+  - Five sections as Cards/collapsible areas:
+    - **Top Signals**: list items with relevance score badges (colored like Signals view)
+    - **Campaign Performance**: table/list with WoW arrows (green ArrowUp / red ArrowDown from lucide)
+    - **Pipeline Changes**: grouped lists for new deals, stage movements, closed
+    - **Competitive Moves**: list of competitor + summary
+    - **Recommended Actions**: list with priority badges + "Take Action" buttons (toast on click for now)
+- **Previous briefings timeline**: below the latest, rendered as collapsible cards sorted by week descending. Each card shows week range in trigger, full sections when expanded.
+- Uses `MockDataBanner` for mock fallback indicator.
 
 ## Modified Files
 
-### 4. Update existing hooks
-- **`useOverviewData.ts`** — Use `apiFetch`, catch errors and return mock data + `isMock: true` flag
-- **`useCampaigns.ts`** — Same pattern
-- **`useCampaignDetail.ts`** — Same pattern
+### 4. `src/dashboard/layout/DashboardSidebar.tsx`
+- Import `Newspaper` from lucide-react
+- Add `{ title: "Briefings", path: "/briefings", icon: Newspaper }` between Outreach and Admin in `navItems`
 
-### 5. Update view components to use extracted hooks + show banner
-- **`Pipeline.tsx`** — Replace inline `useQuery` with `usePipelineData` hook
-- **`Signals.tsx`** — Replace inline `useQuery` with `useSignals` hook
-- **`Competitive.tsx`** — Replace inline `useQuery` with `useCompetitive` hook
-- **`Outreach.tsx`** — Replace inline `useQuery` with `useOutreach` hook
+### 5. `src/App.tsx`
+- Import `Briefings` from `./dashboard/views/Briefings`
+- Add `<Route path="briefings" element={<Briefings />} />` inside the dashboard layout routes
 
-### 6. Update admin views
-- **`AdminOverview.tsx`** — Use `useAdminData` hook instead of direct mock imports
-- **`AdminUsers.tsx`** — Use `useAdminData` hook
-- **`AdminSystem.tsx`** — Use `useAdminData` hook
-
-### 7. Environment variable
-- Add `VITE_API_BASE_URL=https://web-production-08a83.up.railway.app` (note: the `.env` file is auto-managed, so this will be set via the app's env config or default in the API client code)
-
-## Hook Pattern (all hooks follow this)
-
+## Briefing Type
+Add to `src/dashboard/types/dashboard.ts`:
 ```typescript
-import { apiFetch } from "../api/client";
-import { mockData } from "../mocks/...";
-
-export function useXxx(slug: string) {
-  return useQuery({
-    queryKey: ["xxx", slug],
-    queryFn: async () => {
-      try {
-        const data = await apiFetch<T>(`/api/clients/${slug}/xxx`);
-        return { data, isMock: false };
-      } catch {
-        return { data: mockData, isMock: true };
-      }
-    },
-  });
+export interface Briefing {
+  id: string;
+  week_start: string;
+  week_end: string;
+  generated_at: string;
+  slack_delivered: boolean;
+  top_signals: BriefingSignal[];
+  campaign_performance: BriefingCampaignPerf[];
+  pipeline_changes: BriefingPipelineChanges;
+  competitive_moves: BriefingCompetitiveMove[];
+  recommended_actions: BriefingAction[];
 }
 ```
+Plus sub-interfaces for each section.
 
-Views then render `<MockDataBanner visible={result?.isMock} />` at the top.
-
-## Files Changed Summary
-- 1 new: `src/dashboard/api/client.ts`
-- 1 new: `src/dashboard/components/MockDataBanner.tsx`
-- 5 new hooks: `usePipelineData`, `useSignals`, `useCompetitive`, `useOutreach`, `useAdminData`
-- 3 updated hooks: `useOverviewData`, `useCampaigns`, `useCampaignDetail`
-- 7 updated views: `Pipeline`, `Signals`, `Competitive`, `Outreach`, `AdminOverview`, `AdminUsers`, `AdminSystem`
-
+## Files Summary
+- 3 new: `briefingMocks.ts`, `useBriefings.ts`, `Briefings.tsx`
+- 3 modified: `DashboardSidebar.tsx`, `App.tsx`, `dashboard/types/dashboard.ts`
