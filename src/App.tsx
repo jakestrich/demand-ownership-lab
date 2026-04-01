@@ -18,6 +18,7 @@ import Signals from "./dashboard/views/Signals";
 import Competitive from "./dashboard/views/Competitive";
 import Outreach from "./dashboard/views/Outreach";
 import DashboardSettings from "./dashboard/views/DashboardSettings";
+import Briefings from "./dashboard/views/Briefings";
 import AdminPanel from "./dashboard/views/admin/AdminPanel";
 import Onboarding from "./pages/Onboarding";
 
