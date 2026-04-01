@@ -8,9 +8,10 @@ import type {
 } from "../types/dashboard";
 
 export const mockClients: Client[] = [
-  { id: "1", name: "NovaBio Therapeutics", slug: "novabio", industry: "Biotech" },
-  { id: "2", name: "HelixPoint Diagnostics", slug: "helixpoint", industry: "Life Sciences" },
-  { id: "3", name: "ClearPath Genomics", slug: "clearpath", industry: "Genomics" },
+  { id: "1", name: "Labbit", slug: "labbit", industry: "Life Sciences" },
+  { id: "2", name: "Albert Invent", slug: "albert-invent", industry: "Materials Science" },
+  { id: "3", name: "Artos AI", slug: "artos-ai", industry: "AI / Biotech" },
+  { id: "4", name: "Service Insight", slug: "service-insight", industry: "SaaS" },
 ];
 
 const generateChartData = (): CampaignPerformancePoint[] => {

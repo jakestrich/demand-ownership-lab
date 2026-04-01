@@ -6,6 +6,7 @@ export interface Client {
   slug: string;
   industry: string;
   logo_url?: string;
+  config?: Record<string, unknown>;
 }
 
 export interface KPIData {

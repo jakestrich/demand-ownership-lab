@@ -11,6 +11,7 @@ export async function apiFetch<T>(path: string, options?: RequestInit): Promise<
     ...options,
     headers: {
       "Content-Type": "application/json",
+      "X-Admin-Key": "growthbio-sync-2026",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options?.headers,
     },
