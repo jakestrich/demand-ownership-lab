@@ -1,3 +1,4 @@
+
 # Add Briefings View
 
 ## Overview
@@ -25,7 +26,7 @@ Full view with:
 - **Empty state**: If no briefings, show empty state with Newspaper icon, "Your first weekly briefing will be generated on Monday", and "Generate Now" gold button.
 - **Latest briefing card** (top, prominent):
   - Header: week range + generated timestamp + Slack delivery badge (green "Sent to Slack" or gray "Not sent")
-  - Five sections as Cards/collapsible areas:
+  - Five sections as Cards:
     - **Top Signals**: list items with relevance score badges (colored like Signals view)
     - **Campaign Performance**: table/list with WoW arrows (green ArrowUp / red ArrowDown from lucide)
     - **Pipeline Changes**: grouped lists for new deals, stage movements, closed
@@ -44,9 +45,43 @@ Full view with:
 - Import `Briefings` from `./dashboard/views/Briefings`
 - Add `<Route path="briefings" element={<Briefings />} />` inside the dashboard layout routes
 
-## Briefing Type
-Add to `src/dashboard/types/dashboard.ts`:
+### 6. `src/dashboard/types/dashboard.ts`
+Add briefing-related interfaces:
 ```typescript
+export interface BriefingSignal {
+  title: string;
+  source: string;
+  relevance_score: number;
+  summary: string;
+}
+
+export interface BriefingCampaignPerf {
+  name: string;
+  spend: number;
+  conversions: number;
+  spend_change: number;
+  conversions_change: number;
+}
+
+export interface BriefingPipelineChanges {
+  new_deals: { name: string; amount: number; company: string }[];
+  stage_movements: { name: string; from: string; to: string }[];
+  closed_won: { name: string; amount: number }[];
+  closed_lost: { name: string; amount: number }[];
+}
+
+export interface BriefingCompetitiveMove {
+  competitor: string;
+  summary: string;
+}
+
+export interface BriefingAction {
+  id: string;
+  action: string;
+  priority: "high" | "medium" | "low";
+  status: "pending" | "completed";
+}
+
 export interface Briefing {
   id: string;
   week_start: string;
@@ -60,7 +95,6 @@ export interface Briefing {
   recommended_actions: BriefingAction[];
 }
 ```
-Plus sub-interfaces for each section.
 
 ## Files Summary
 - 3 new: `briefingMocks.ts`, `useBriefings.ts`, `Briefings.tsx`
