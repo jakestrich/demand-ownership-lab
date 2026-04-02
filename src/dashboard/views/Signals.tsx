@@ -255,7 +255,7 @@ export default function Signals() {
 
   // Initialize accounts from API/mock data once loaded
   if (result && !accountsInitialized) {
-    setAccounts(result.data.accounts);
+    setAccounts(result.data?.accounts ?? []);
     setAccountsInitialized(true);
   }
 
