@@ -247,7 +247,7 @@ function AccountCard({ account, onAction }: { account: DiscoveredAccount; onActi
 export default function Signals() {
   const { selectedClient } = useClient();
   const { data: result, isLoading } = useSignals(selectedClient.slug);
-  const signals = result?.data.signals;
+  const signals = result?.data?.signals ?? [];
   const isMock = result?.isMock;
 
   const [accounts, setAccounts] = useState<DiscoveredAccount[]>([]);
