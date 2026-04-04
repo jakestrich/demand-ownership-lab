@@ -10,8 +10,8 @@ import { Loader2 } from "lucide-react";
 import growthbioWhite from "@/assets/logos/growthbio-white-full.png";
 
 export default function Login() {
-  const { session, signIn, signUp, signInWithGoogle, resetPassword } = useAuth();
-  const [mode, setMode] = useState<"login" | "signup" | "forgot">("login");
+  const { session, signIn, signInWithGoogle, resetPassword } = useAuth();
+  const [mode, setMode] = useState<"login" | "forgot">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
