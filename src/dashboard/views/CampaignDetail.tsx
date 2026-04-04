@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useClient } from "@/contexts/ClientContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { useCampaignDetail } from "../hooks/useCampaignDetail";
 import { MockDataBanner } from "../components/MockDataBanner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
