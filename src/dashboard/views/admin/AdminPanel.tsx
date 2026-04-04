@@ -1,5 +1,6 @@
-import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
+import { Routes, Route, useNavigate, useLocation, Navigate } from "react-router-dom";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useAuth } from "@/contexts/AuthContext";
 import AdminOverview from "./AdminOverview";
 import AdminUsers from "./AdminUsers";
 import AdminSystem from "./AdminSystem";
@@ -15,6 +16,13 @@ const tabs = [
 export default function AdminPanel() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { role, roleLoading } = useAuth();
+
+  if (roleLoading) return null;
+
+  if (role !== "super_admin") {
+    return <Navigate to="/overview" replace />;
+  }
 
   const currentTab = tabs.find((t) => t.path === location.pathname)?.path || "/admin";
 

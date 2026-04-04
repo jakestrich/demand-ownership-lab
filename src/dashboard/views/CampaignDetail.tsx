@@ -178,13 +178,15 @@ export default function CampaignDetail() {
             <span className="text-sm text-muted-foreground">${campaign.budget}/day</span>
           </div>
         </div>
-        <div className="flex gap-2">
-          <Button variant="gold-outline" size="sm" onClick={() => setBudgetModalOpen(true)}>Adjust Budget</Button>
-          <Button variant="gold-outline" size="sm" onClick={() => setPauseModalOpen(true)}>
-            {campaign.status === "active" ? "Pause Campaign" : "Resume Campaign"}
-          </Button>
-          <Button variant="gold-outline" size="sm" onClick={() => setNegativeModalOpen(true)}>Add Negative Keyword</Button>
-        </div>
+        {canEdit && (
+          <div className="flex gap-2">
+            <Button variant="gold-outline" size="sm" onClick={() => setBudgetModalOpen(true)}>Adjust Budget</Button>
+            <Button variant="gold-outline" size="sm" onClick={() => setPauseModalOpen(true)}>
+              {campaign.status === "active" ? "Pause Campaign" : "Resume Campaign"}
+            </Button>
+            <Button variant="gold-outline" size="sm" onClick={() => setNegativeModalOpen(true)}>Add Negative Keyword</Button>
+          </div>
+        )}
       </div>
 
       {/* Performance Chart */}
