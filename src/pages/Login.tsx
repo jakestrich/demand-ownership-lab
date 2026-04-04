@@ -10,11 +10,11 @@ import { Loader2 } from "lucide-react";
 import growthbioWhite from "@/assets/logos/growthbio-white-full.png";
 
 export default function Login() {
-  const { session, signIn, signUp, signInWithGoogle, resetPassword } = useAuth();
-  const [mode, setMode] = useState<"login" | "signup" | "forgot">("login");
+  const { session, signIn, signInWithGoogle, resetPassword } = useAuth();
+  const [mode, setMode] = useState<"login" | "forgot">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [fullName, setFullName] = useState("");
+  
   const [submitting, setSubmitting] = useState(false);
 
   if (session) return <Navigate to="/overview" replace />;
@@ -35,17 +35,10 @@ export default function Login() {
       return;
     }
 
-    const { error } =
-      mode === "login"
-        ? await signIn(email, password)
-        : await signUp(email, password, fullName);
-
+    const { error } = await signIn(email, password);
     setSubmitting(false);
-
     if (error) {
       toast.error(error.message);
-    } else if (mode === "signup") {
-      toast.success("Account created! Check your email to verify.");
     }
   };
 
@@ -70,24 +63,11 @@ export default function Login() {
         <Card className="bg-card border-border">
           <CardHeader className="pb-4">
             <h2 className="text-lg font-semibold text-foreground text-center">
-              {mode === "login" ? "Sign In" : mode === "signup" ? "Create Account" : "Reset Password"}
+              {mode === "login" ? "Sign In" : "Reset Password"}
             </h2>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
-              {mode === "signup" && (
-                <div className="space-y-2">
-                  <Label htmlFor="fullName" className="text-foreground">Full Name</Label>
-                  <Input
-                    id="fullName"
-                    type="text"
-                    placeholder="Jane Doe"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    className="bg-secondary border-border text-foreground placeholder:text-muted-foreground"
-                  />
-                </div>
-              )}
 
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-foreground">Email</Label>
@@ -124,7 +104,7 @@ export default function Login() {
                 className="w-full bg-primary text-primary-foreground hover:bg-primary/80 font-semibold"
               >
                 {submitting && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-                {mode === "login" ? "Sign In" : mode === "signup" ? "Create Account" : "Send Reset Link"}
+                {mode === "login" ? "Sign In" : "Send Reset Link"}
               </Button>
             </form>
 
@@ -158,25 +138,9 @@ export default function Login() {
 
             <div className="mt-4 text-center text-xs text-muted-foreground space-y-1">
               {mode === "login" && (
-                <>
-                  <p>
-                    <button onClick={() => setMode("forgot")} className="hover:text-foreground transition-colors">
-                      Forgot password?
-                    </button>
-                  </p>
-                  <p>
-                    Don't have an account?{" "}
-                    <button onClick={() => setMode("signup")} className="text-primary hover:text-primary/80 transition-colors font-medium">
-                      Sign up
-                    </button>
-                  </p>
-                </>
-              )}
-              {mode === "signup" && (
                 <p>
-                  Already have an account?{" "}
-                  <button onClick={() => setMode("login")} className="text-primary hover:text-primary/80 transition-colors font-medium">
-                    Sign in
+                  <button onClick={() => setMode("forgot")} className="hover:text-foreground transition-colors">
+                    Forgot password?
                   </button>
                 </p>
               )}
@@ -188,6 +152,14 @@ export default function Login() {
                 </p>
               )}
             </div>
+
+            <p className="mt-4 text-center text-xs text-muted-foreground">
+              Access is by invitation only. Contact{" "}
+              <a href="mailto:hello@growth.bio" className="text-primary hover:text-primary/80 transition-colors font-medium">
+                hello@growth.bio
+              </a>{" "}
+              to request access.
+            </p>
           </CardContent>
         </Card>
       </div>
