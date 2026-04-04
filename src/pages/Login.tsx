@@ -63,7 +63,7 @@ export default function Login() {
         <Card className="bg-card border-border">
           <CardHeader className="pb-4">
             <h2 className="text-lg font-semibold text-foreground text-center">
-              {mode === "login" ? "Sign In" : mode === "signup" ? "Create Account" : "Reset Password"}
+              {mode === "login" ? "Sign In" : "Reset Password"}
             </h2>
           </CardHeader>
           <CardContent>
