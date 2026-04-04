@@ -57,7 +57,7 @@ export function DashboardTopBar() {
   const navigate = useNavigate();
   const title = pageTitles[location.pathname] || "Dashboard";
   const [notifications, setNotifications] = useState<Notification[]>(initialNotifications);
-  const { user, signOut } = useAuth();
+  const { user, signOut, role } = useAuth();
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
@@ -140,7 +140,19 @@ export function DashboardTopBar() {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-48 bg-card border-border">
             <div className="px-3 py-2">
-              <p className="text-sm font-medium text-foreground truncate">{displayName}</p>
+              <div className="flex items-center gap-2">
+                <p className="text-sm font-medium text-foreground truncate">{displayName}</p>
+                {role && (
+                  <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full shrink-0 ${
+                    role === "super_admin" ? "bg-primary/20 text-primary" :
+                    role === "admin" ? "bg-primary/20 text-primary" :
+                    role === "editor" ? "bg-blue-500/20 text-blue-400" :
+                    "bg-muted text-muted-foreground"
+                  }`}>
+                    {role === "super_admin" ? "Admin" : role === "admin" ? "Admin" : role === "editor" ? "Editor" : "Viewer"}
+                  </span>
+                )}
+              </div>
               <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
             </div>
             <DropdownMenuSeparator />

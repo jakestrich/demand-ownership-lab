@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useClient } from "@/contexts/ClientContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { useCampaignDetail } from "../hooks/useCampaignDetail";
 import { MockDataBanner } from "../components/MockDataBanner";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -68,7 +69,9 @@ const formatMetric = (value: number, metric: Metric) => {
 export default function CampaignDetail() {
   const { id } = useParams<{ id: string }>();
   const { selectedClient } = useClient();
+  const { role } = useAuth();
   const { data, isLoading } = useCampaignDetail(selectedClient.slug, id || "");
+  const canEdit = role !== "viewer";
   const { toast } = useToast();
 
   const [metric, setMetric] = useState<Metric>("spend");
@@ -175,13 +178,15 @@ export default function CampaignDetail() {
             <span className="text-sm text-muted-foreground">${campaign.budget}/day</span>
           </div>
         </div>
-        <div className="flex gap-2">
-          <Button variant="gold-outline" size="sm" onClick={() => setBudgetModalOpen(true)}>Adjust Budget</Button>
-          <Button variant="gold-outline" size="sm" onClick={() => setPauseModalOpen(true)}>
-            {campaign.status === "active" ? "Pause Campaign" : "Resume Campaign"}
-          </Button>
-          <Button variant="gold-outline" size="sm" onClick={() => setNegativeModalOpen(true)}>Add Negative Keyword</Button>
-        </div>
+        {canEdit && (
+          <div className="flex gap-2">
+            <Button variant="gold-outline" size="sm" onClick={() => setBudgetModalOpen(true)}>Adjust Budget</Button>
+            <Button variant="gold-outline" size="sm" onClick={() => setPauseModalOpen(true)}>
+              {campaign.status === "active" ? "Pause Campaign" : "Resume Campaign"}
+            </Button>
+            <Button variant="gold-outline" size="sm" onClick={() => setNegativeModalOpen(true)}>Add Negative Keyword</Button>
+          </div>
+        )}
       </div>
 
       {/* Performance Chart */}

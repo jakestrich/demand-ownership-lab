@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/sidebar";
 import { ClientSelector } from "../components/ClientSelector";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
 import growthbioWhiteLogo from "@/assets/logos/growthbio-white.png";
 
 const navItems = [
@@ -36,14 +37,19 @@ const navItems = [
   { title: "Competitive", path: "/competitive", icon: Swords },
   { title: "Outreach", path: "/outreach", icon: Send },
   { title: "Briefings", path: "/briefings", icon: Newspaper },
-  { title: "Admin", path: "/admin", icon: Shield },
+  { title: "Admin", path: "/admin", icon: Shield, requireRole: "super_admin" as const },
   { title: "Settings", path: "/settings", icon: Settings },
 ];
 
 export function DashboardSidebar() {
   const location = useLocation();
   const { state, toggleSidebar } = useSidebar();
+  const { role } = useAuth();
   const collapsed = state === "collapsed";
+
+  const visibleItems = navItems.filter(
+    (item) => !item.requireRole || role === item.requireRole
+  );
 
   return (
     <Sidebar collapsible="icon" className="border-r border-sidebar-border lg:block">
@@ -68,7 +74,7 @@ export function DashboardSidebar() {
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
-              {navItems.map((item) => {
+              {visibleItems.map((item) => {
                 const isActive = location.pathname === item.path || (item.path === "/admin" && location.pathname.startsWith("/admin"));
                 return (
                   <SidebarMenuItem key={item.path}>
