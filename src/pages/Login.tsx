@@ -104,7 +104,7 @@ export default function Login() {
                 className="w-full bg-primary text-primary-foreground hover:bg-primary/80 font-semibold"
               >
                 {submitting && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-                {mode === "login" ? "Sign In" : mode === "signup" ? "Create Account" : "Send Reset Link"}
+                {mode === "login" ? "Sign In" : "Send Reset Link"}
               </Button>
             </form>
 
