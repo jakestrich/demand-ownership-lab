@@ -138,25 +138,9 @@ export default function Login() {
 
             <div className="mt-4 text-center text-xs text-muted-foreground space-y-1">
               {mode === "login" && (
-                <>
-                  <p>
-                    <button onClick={() => setMode("forgot")} className="hover:text-foreground transition-colors">
-                      Forgot password?
-                    </button>
-                  </p>
-                  <p>
-                    Don't have an account?{" "}
-                    <button onClick={() => setMode("signup")} className="text-primary hover:text-primary/80 transition-colors font-medium">
-                      Sign up
-                    </button>
-                  </p>
-                </>
-              )}
-              {mode === "signup" && (
                 <p>
-                  Already have an account?{" "}
-                  <button onClick={() => setMode("login")} className="text-primary hover:text-primary/80 transition-colors font-medium">
-                    Sign in
+                  <button onClick={() => setMode("forgot")} className="hover:text-foreground transition-colors">
+                    Forgot password?
                   </button>
                 </p>
               )}
@@ -168,6 +152,14 @@ export default function Login() {
                 </p>
               )}
             </div>
+
+            <p className="mt-4 text-center text-xs text-muted-foreground">
+              Access is by invitation only. Contact{" "}
+              <a href="mailto:hello@growth.bio" className="text-primary hover:text-primary/80 transition-colors font-medium">
+                hello@growth.bio
+              </a>{" "}
+              to request access.
+            </p>
           </CardContent>
         </Card>
       </div>
