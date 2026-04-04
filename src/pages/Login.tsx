@@ -35,17 +35,10 @@ export default function Login() {
       return;
     }
 
-    const { error } =
-      mode === "login"
-        ? await signIn(email, password)
-        : await signUp(email, password, fullName);
-
+    const { error } = await signIn(email, password);
     setSubmitting(false);
-
     if (error) {
       toast.error(error.message);
-    } else if (mode === "signup") {
-      toast.success("Account created! Check your email to verify.");
     }
   };
 
