@@ -68,19 +68,6 @@ export default function Login() {
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
-              {mode === "signup" && (
-                <div className="space-y-2">
-                  <Label htmlFor="fullName" className="text-foreground">Full Name</Label>
-                  <Input
-                    id="fullName"
-                    type="text"
-                    placeholder="Jane Doe"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    className="bg-secondary border-border text-foreground placeholder:text-muted-foreground"
-                  />
-                </div>
-              )}
 
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-foreground">Email</Label>
