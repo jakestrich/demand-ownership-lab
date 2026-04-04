@@ -69,7 +69,9 @@ const formatMetric = (value: number, metric: Metric) => {
 export default function CampaignDetail() {
   const { id } = useParams<{ id: string }>();
   const { selectedClient } = useClient();
+  const { role } = useAuth();
   const { data, isLoading } = useCampaignDetail(selectedClient.slug, id || "");
+  const canEdit = role !== "viewer";
   const { toast } = useToast();
 
   const [metric, setMetric] = useState<Metric>("spend");
