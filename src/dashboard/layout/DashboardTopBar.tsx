@@ -57,7 +57,7 @@ export function DashboardTopBar() {
   const navigate = useNavigate();
   const title = pageTitles[location.pathname] || "Dashboard";
   const [notifications, setNotifications] = useState<Notification[]>(initialNotifications);
-  const { user, signOut } = useAuth();
+  const { user, signOut, role } = useAuth();
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
