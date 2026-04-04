@@ -14,7 +14,7 @@ export default function Login() {
   const [mode, setMode] = useState<"login" | "forgot">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [fullName, setFullName] = useState("");
+  
   const [submitting, setSubmitting] = useState(false);
 
   if (session) return <Navigate to="/overview" replace />;
