@@ -13,10 +13,17 @@ export function useOAuth(clientSlug: string) {
       const res = await apiFetch<{ authorize_url: string }>(
         `/api/clients/${clientSlug}/oauth/${platform}/authorize`
       );
+      if (!res?.authorize_url) {
+        throw new Error("No authorize_url in response");
+      }
       window.location.href = res.authorize_url;
-    } catch (err) {
+    } catch (err: any) {
       setIsRedirecting(false);
-      toast.error(`Failed to start ${platform} connection. Please try again.`);
+      toast.error(
+        err?.message === "Unauthorized"
+          ? "Please sign in again to connect integrations."
+          : `Could not start connection. Please try again.`
+      );
     }
   };
 
