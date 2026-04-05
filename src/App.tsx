@@ -38,6 +38,7 @@ const App = () => (
               <Route path="/login" element={<Login />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/onboarding" element={<ProtectedRoute><Onboarding /></ProtectedRoute>} />
+              <Route path="/oauth/:platform/callback" element={<OAuthCallback />} />
               <Route path="/" element={<ProtectedRoute><ClientProvider><DashboardLayout /></ClientProvider></ProtectedRoute>}>
                 <Route index element={<Navigate to="overview" replace />} />
                 <Route path="overview" element={<Overview />} />
