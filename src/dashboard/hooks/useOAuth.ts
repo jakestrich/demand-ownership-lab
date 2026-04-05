@@ -10,14 +10,22 @@ export function useOAuth(clientSlug: string) {
   const startOAuth = async (platform: string) => {
     try {
       setIsRedirecting(true);
+      console.log("[useOAuth] Starting OAuth for", platform, "client:", clientSlug);
       const res = await apiFetch<{ authorize_url: string }>(
         `/api/clients/${clientSlug}/oauth/${platform}/authorize`
       );
-      if (!res?.authorize_url) {
+      console.log("[useOAuth] Response:", res);
+      
+      // Handle both {authorize_url} and nested shapes
+      const authorizeUrl = (res as any)?.authorize_url;
+      if (!authorizeUrl) {
+        console.error("[useOAuth] No authorize_url found in response:", res);
         throw new Error("No authorize_url in response");
       }
-      window.location.href = res.authorize_url;
+      console.log("[useOAuth] Redirecting to:", authorizeUrl);
+      window.location.href = authorizeUrl;
     } catch (err: any) {
+      console.error("[useOAuth] Error:", err);
       setIsRedirecting(false);
       toast.error(
         err?.message === "Unauthorized"
