@@ -22,6 +22,7 @@ import DashboardSettings from "./dashboard/views/DashboardSettings";
 import Briefings from "./dashboard/views/Briefings";
 import AdminPanel from "./dashboard/views/admin/AdminPanel";
 import Onboarding from "./pages/Onboarding";
+import OAuthCallback from "./pages/OAuthCallback";
 
 const queryClient = new QueryClient();
 
