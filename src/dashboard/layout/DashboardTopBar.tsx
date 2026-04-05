@@ -41,16 +41,7 @@ const DOT_COLORS: Record<Notification["type"], string> = {
   collector: "bg-muted-foreground",
 };
 
-const initialNotifications: Notification[] = [
-  { id: "n1", type: "signal", summary: "FDA approved Novartis' new LIMS-integrated diagnostic platform", timestamp: "12m ago", read: false },
-  { id: "n2", type: "signal", summary: "High-relevance clinical trial update: Phase 3 results for biobanking reagent", timestamp: "1h ago", read: false },
-  { id: "n3", type: "ppc", summary: "CPC inflation detected: 'LIMS software' keyword CPC up 23% WoW", timestamp: "2h ago", read: false },
-  { id: "n4", type: "ppc", summary: "Budget pacing alert: LIMS Demo Requests campaign at 94% spend with 8 days remaining", timestamp: "3h ago", read: false },
-  { id: "n5", type: "deal", summary: "Acme Diagnostics moved from Discovery to Proposal stage", timestamp: "4h ago", read: false },
-  { id: "n6", type: "deal", summary: "NovaBio Labs deal stale: no activity in 14 days", timestamp: "6h ago", read: false },
-  { id: "n7", type: "competitive", summary: "Benchling posted 3 new Sales Engineering roles in Boston", timestamp: "8h ago", read: false },
-  { id: "n8", type: "collector", summary: "ClinicalTrials.gov collector completed: 12 new signals ingested", timestamp: "12h ago", read: false },
-];
+const initialNotifications: Notification[] = [];
 
 export function DashboardTopBar() {
   const location = useLocation();
