@@ -18,7 +18,15 @@ export function useIntegrationStatus(clientSlug: string) {
   return useQuery<IntegrationStatusMap>({
     queryKey: ["integrations", clientSlug],
     queryFn: async () => {
-      return apiFetch<IntegrationStatusMap>(`/api/clients/${clientSlug}/integrations/status`);
+      console.log("[useIntegrationStatus] Fetching status for:", clientSlug);
+      try {
+        const result = await apiFetch<IntegrationStatusMap>(`/api/clients/${clientSlug}/integrations/status`);
+        console.log("[useIntegrationStatus] Result:", result);
+        return result;
+      } catch (err) {
+        console.error("[useIntegrationStatus] Error:", err);
+        throw err;
+      }
     },
     enabled: !!clientSlug,
     retry: 1,
