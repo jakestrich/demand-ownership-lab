@@ -41,16 +41,7 @@ const DOT_COLORS: Record<Notification["type"], string> = {
   collector: "bg-muted-foreground",
 };
 
-const initialNotifications: Notification[] = [
-  { id: "n1", type: "signal", summary: "FDA approved Novartis' new LIMS-integrated diagnostic platform", timestamp: "12m ago", read: false },
-  { id: "n2", type: "signal", summary: "High-relevance clinical trial update: Phase 3 results for biobanking reagent", timestamp: "1h ago", read: false },
-  { id: "n3", type: "ppc", summary: "CPC inflation detected: 'LIMS software' keyword CPC up 23% WoW", timestamp: "2h ago", read: false },
-  { id: "n4", type: "ppc", summary: "Budget pacing alert: LIMS Demo Requests campaign at 94% spend with 8 days remaining", timestamp: "3h ago", read: false },
-  { id: "n5", type: "deal", summary: "Acme Diagnostics moved from Discovery to Proposal stage", timestamp: "4h ago", read: false },
-  { id: "n6", type: "deal", summary: "NovaBio Labs deal stale: no activity in 14 days", timestamp: "6h ago", read: false },
-  { id: "n7", type: "competitive", summary: "Benchling posted 3 new Sales Engineering roles in Boston", timestamp: "8h ago", read: false },
-  { id: "n8", type: "collector", summary: "ClinicalTrials.gov collector completed: 12 new signals ingested", timestamp: "12h ago", read: false },
-];
+const initialNotifications: Notification[] = [];
 
 export function DashboardTopBar() {
   const location = useLocation();
@@ -88,42 +79,11 @@ export function DashboardTopBar() {
           <PopoverTrigger asChild>
             <Button variant="ghost" size="icon" className="relative text-muted-foreground hover:text-foreground">
               <Bell className="h-4 w-4" />
-              {unreadCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 h-4 w-4 rounded-full bg-primary text-[10px] font-bold flex items-center justify-center text-primary-foreground">
-                  {unreadCount}
-                </span>
-              )}
             </Button>
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-[min(360px,calc(100vw-2rem))] p-0 bg-card border-border">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-border">
-              <h3 className="text-sm font-semibold text-foreground">Notifications</h3>
-              {unreadCount > 0 && (
-                <button onClick={markAllRead} className="text-xs text-primary hover:text-primary/80 transition-colors">
-                  Mark all as read
-                </button>
-              )}
-            </div>
-            <ScrollArea className="max-h-[400px]">
-              {notifications.map((n) => (
-                <div
-                  key={n.id}
-                  className={`flex items-start gap-3 px-4 py-3 border-b border-border last:border-0 transition-colors hover:bg-muted/50 ${
-                    n.read ? "opacity-60" : ""
-                  }`}
-                >
-                  <span className={`mt-1.5 h-2 w-2 rounded-full shrink-0 ${DOT_COLORS[n.type]}`} />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm text-foreground leading-snug">{n.summary}</p>
-                    <p className="text-xs text-muted-foreground mt-1">{n.timestamp}</p>
-                  </div>
-                </div>
-              ))}
-            </ScrollArea>
-            <div className="px-4 py-2.5 border-t border-border text-center">
-              <button className="text-xs text-primary hover:text-primary/80 transition-colors">
-                View all notifications
-              </button>
+          <PopoverContent align="end" className="w-64 p-0 bg-card border-border">
+            <div className="px-4 py-8 text-center">
+              <p className="text-sm text-muted-foreground">Notifications coming soon</p>
             </div>
           </PopoverContent>
         </Popover>

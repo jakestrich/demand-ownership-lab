@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
-import { BarChart3, Users, Radio, Swords, Check, Loader2, X } from "lucide-react";
+import { BarChart3, Users, Radio, Swords, Check, Loader2, X, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -70,26 +70,32 @@ function StepWelcome({ onNext }: { onNext: () => void }) {
   );
 }
 
-/* ─── Connection Card ─── */
-function ConnectionCard({ icon: Icon, name, successMsg }: { icon: React.ElementType; name: string; successMsg: string }) {
-  const [status, setStatus] = useState<"idle" | "connecting" | "connected">("idle");
-
-  const connect = () => {
-    setStatus("connecting");
-    setTimeout(() => {
-      setStatus("connected");
-    }, 1500);
-  };
-
+/* ─── Connection Card (OAuth) ─── */
+function ConnectionCard({
+  icon: Icon,
+  name,
+  platform,
+  connected,
+  onConnect,
+  isRedirecting,
+}: {
+  icon: React.ElementType;
+  name: string;
+  platform: string;
+  connected: boolean;
+  onConnect: (platform: string) => void;
+  isRedirecting: boolean;
+}) {
   return (
     <motion.div layout className="bg-[hsl(var(--card))] border border-[hsl(var(--border))] rounded-xl p-5 flex flex-col items-center gap-3 text-center min-h-[180px] justify-center">
       <AnimatePresence mode="wait">
-        {status === "connected" ? (
+        {connected ? (
           <motion.div key="done" initial={{ rotateY: 90, opacity: 0 }} animate={{ rotateY: 0, opacity: 1 }} className="flex flex-col items-center gap-2">
             <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center">
-              <Check className="h-5 w-5 text-green-400" />
+              <CheckCircle2 className="h-5 w-5 text-green-400" />
             </div>
-            <p className="text-xs text-green-400 leading-relaxed">{successMsg}</p>
+            <p className="font-medium text-sm text-white">{name}</p>
+            <Badge className="bg-green-500/20 text-green-400 border-transparent text-xs">Connected</Badge>
           </motion.div>
         ) : (
           <motion.div key="idle" exit={{ rotateY: -90, opacity: 0 }} className="flex flex-col items-center gap-3">
@@ -98,11 +104,11 @@ function ConnectionCard({ icon: Icon, name, successMsg }: { icon: React.ElementT
             <Badge variant="secondary" className="text-xs bg-[hsl(var(--muted))] text-[hsl(var(--muted-foreground))]">Not connected</Badge>
             <Button
               size="sm"
-              disabled={status === "connecting"}
-              onClick={connect}
+              disabled={isRedirecting}
+              onClick={() => onConnect(platform)}
               className="bg-[hsl(var(--gold))] text-[hsl(var(--brown))] hover:bg-[hsl(var(--gold-hover))] text-xs"
             >
-              {status === "connecting" ? <Loader2 className="h-4 w-4 animate-spin" /> : "Connect"}
+              {isRedirecting ? <Loader2 className="h-4 w-4 animate-spin" /> : "Connect"}
             </Button>
           </motion.div>
         )}
@@ -113,18 +119,39 @@ function ConnectionCard({ icon: Icon, name, successMsg }: { icon: React.ElementT
 
 /* ─── Step 2: Connect Platforms ─── */
 function StepConnect({ onNext, onBack }: { onNext: () => void; onBack: () => void }) {
-  const [connections, setConnections] = useState(0);
+  const [integrations, setIntegrations] = useState<Record<string, boolean>>({});
+  const [isRedirecting, setIsRedirecting] = useState(false);
 
-  // Listen for connection events via DOM trick
   useEffect(() => {
-    const observer = new MutationObserver(() => {
-      const connected = document.querySelectorAll('[data-connected="true"]').length;
-      setConnections(connected);
+    const slug = localStorage.getItem("selected_client_slug") || "labbit";
+    import("@/dashboard/api/client").then(({ apiFetch }) => {
+      apiFetch<Record<string, { connected: boolean }>>(`/api/clients/${slug}/integrations/status`)
+        .then((res) => {
+          const map: Record<string, boolean> = {};
+          for (const [k, v] of Object.entries(res)) map[k] = v.connected;
+          setIntegrations(map);
+        })
+        .catch(() => {});
     });
-    const container = document.getElementById("connection-cards");
-    if (container) observer.observe(container, { subtree: true, attributes: true });
-    return () => observer.disconnect();
   }, []);
+
+  const handleConnect = async (platform: string) => {
+    const slug = localStorage.getItem("selected_client_slug") || "labbit";
+    setIsRedirecting(true);
+    try {
+      const { apiFetch } = await import("@/dashboard/api/client");
+      const res = await apiFetch<{ authorize_url: string }>(`/api/clients/${slug}/oauth/${platform}/authorize`);
+      window.location.href = res.authorize_url;
+    } catch {
+      setIsRedirecting(false);
+    }
+  };
+
+  const platforms = [
+    { icon: BarChart3, name: "Google Ads", platform: "google_ads" },
+    { icon: BarChart3, name: "LinkedIn Ads", platform: "linkedin" },
+    { icon: Users, name: "HubSpot", platform: "hubspot" },
+  ];
 
   return (
     <div className="space-y-6">
@@ -132,11 +159,20 @@ function StepConnect({ onNext, onBack }: { onNext: () => void; onBack: () => voi
         <h2 className="text-2xl font-bold text-white">Connect Your Ad Platforms & CRM</h2>
         <p className="text-[hsl(var(--muted-foreground))]">One click each. We'll pull your data automatically.</p>
       </div>
-      <div id="connection-cards" className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <ConnectionCard icon={BarChart3} name="Google Ads" successMsg="Connected! Found 12 campaigns across 2 accounts" />
-        <ConnectionCard icon={BarChart3} name="LinkedIn Ads" successMsg="Connected! Found 4 active campaigns" />
-        <ConnectionCard icon={Users} name="HubSpot" successMsg="Connected! 847 contacts, 23 open deals synced" />
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {platforms.map((p) => (
+          <ConnectionCard
+            key={p.platform}
+            icon={p.icon}
+            name={p.name}
+            platform={p.platform}
+            connected={!!integrations[p.platform]}
+            onConnect={handleConnect}
+            isRedirecting={isRedirecting}
+          />
+        ))}
       </div>
+      <p className="text-xs text-center text-[hsl(var(--muted-foreground))]">You can always connect these later from Settings</p>
       <div className="flex items-center justify-between pt-4">
         <button onClick={onBack} className="text-sm text-[hsl(var(--muted-foreground))] hover:text-white transition-colors">Back</button>
         <div className="flex items-center gap-4">

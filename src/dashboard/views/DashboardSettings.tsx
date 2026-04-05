@@ -9,22 +9,31 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Trash2, Plus, UserPlus, RotateCcw } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter, DialogDescription } from "@/components/ui/dialog";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Trash2, Plus, UserPlus, RotateCcw, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { useClient } from "@/contexts/ClientContext";
+import { useIntegrationStatus, type IntegrationInfo } from "@/dashboard/hooks/useIntegrationStatus";
+import { useOAuth } from "@/dashboard/hooks/useOAuth";
 import { mockCollectors, mockUsers, mockCompetitors } from "../mocks/viewMocks";
 import type { CollectorConfig, UserRecord } from "../types/dashboard";
+import { format, parseISO } from "date-fns";
+
+const PLATFORM_META: Record<string, { label: string; key: string }> = {
+  google_ads: { label: "Google Ads", key: "google_ads" },
+  linkedin: { label: "LinkedIn Ads", key: "linkedin" },
+  hubspot: { label: "HubSpot", key: "hubspot" },
+};
 
 // ── General Tab ──
 function GeneralTab() {
   const { selectedClient } = useClient();
   const navigate = useNavigate();
-  const integrations = [
-    { name: "Google Ads", connected: true },
-    { name: "LinkedIn Ads", connected: true },
-    { name: "HubSpot", connected: false },
-  ];
+  const { data: integrations, isLoading, error, refetch } = useIntegrationStatus(selectedClient.slug);
+  const { startOAuth, disconnect, isRedirecting } = useOAuth(selectedClient.slug);
+  const [confirmDisconnect, setConfirmDisconnect] = useState<string | null>(null);
+
   return (
     <div className="space-y-6 max-w-2xl">
       <div className="grid gap-4">
@@ -38,23 +47,93 @@ function GeneralTab() {
       <div>
         <h3 className="text-sm font-semibold mb-3">Connected Integrations</h3>
         <div className="grid gap-3 sm:grid-cols-3">
-          {integrations.map((i) => (
-            <Card key={i.name} className="bg-card border-border">
-              <CardContent className="p-4 flex flex-col items-center gap-2 text-center">
-                <p className="font-medium text-sm">{i.name}</p>
-                {i.connected ? (
-                  <Badge className="bg-green-500/20 text-green-400 border-transparent">Connected</Badge>
-                ) : (
-                  <>
-                    <Badge variant="secondary" className="text-xs">Not Connected</Badge>
-                    <Button size="sm" variant="outline" className="border-border text-xs" onClick={() => { console.log(`Connect ${i.name}`); toast.info(`${i.name} connection flow would open`); }}>Connect</Button>
-                  </>
-                )}
-              </CardContent>
-            </Card>
-          ))}
+          {isLoading ? (
+            Array.from({ length: 3 }).map((_, i) => (
+              <Card key={i} className="bg-card border-border">
+                <CardContent className="p-4 flex flex-col items-center gap-3">
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-5 w-20" />
+                  <Skeleton className="h-3 w-32" />
+                </CardContent>
+              </Card>
+            ))
+          ) : error ? (
+            <div className="sm:col-span-3 text-center py-6 space-y-3">
+              <p className="text-sm text-muted-foreground">Status unavailable</p>
+              <Button variant="outline" size="sm" className="border-border" onClick={() => refetch()}>
+                <RefreshCw className="h-3 w-3 mr-1" /> Retry
+              </Button>
+            </div>
+          ) : (
+            Object.entries(PLATFORM_META).map(([key, meta]) => {
+              const info: IntegrationInfo = integrations?.[key as keyof typeof integrations] || { connected: false };
+              return (
+                <Card key={key} className="bg-card border-border">
+                  <CardContent className="p-4 flex flex-col items-center gap-2 text-center">
+                    <p className="font-medium text-sm">{meta.label}</p>
+                    {info.connected ? (
+                      <>
+                        <Badge className="bg-green-500/20 text-green-400 border-transparent">Connected</Badge>
+                        {info.account_name && (
+                          <p className="text-xs text-muted-foreground">Account: {info.account_name}{info.account_id ? ` (${info.account_id})` : ""}</p>
+                        )}
+                        {info.connected_at && (
+                          <p className="text-xs text-muted-foreground">Connected {format(parseISO(info.connected_at), "MMM d, yyyy")}</p>
+                        )}
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="border-destructive/30 text-destructive text-xs hover:bg-destructive/10"
+                          onClick={() => setConfirmDisconnect(key)}
+                        >
+                          Disconnect
+                        </Button>
+                      </>
+                    ) : (
+                      <>
+                        <Badge variant="secondary" className="text-xs">Not Connected</Badge>
+                        <Button
+                          size="sm"
+                          disabled={isRedirecting}
+                          onClick={() => startOAuth(key)}
+                          className="bg-[hsl(var(--gold))] text-[hsl(var(--brown))] hover:bg-[hsl(var(--gold-hover))] text-xs font-semibold"
+                        >
+                          Connect
+                        </Button>
+                      </>
+                    )}
+                  </CardContent>
+                </Card>
+              );
+            })
+          )}
         </div>
       </div>
+
+      {/* Disconnect confirmation dialog */}
+      <Dialog open={!!confirmDisconnect} onOpenChange={(open) => !open && setConfirmDisconnect(null)}>
+        <DialogContent className="bg-card border-border">
+          <DialogHeader>
+            <DialogTitle>Disconnect {confirmDisconnect ? PLATFORM_META[confirmDisconnect]?.label : ""}?</DialogTitle>
+            <DialogDescription>This will stop data from flowing into the dashboard.</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" className="border-border" onClick={() => setConfirmDisconnect(null)}>Cancel</Button>
+            <Button
+              variant="destructive"
+              onClick={async () => {
+                if (confirmDisconnect) {
+                  await disconnect(confirmDisconnect);
+                  setConfirmDisconnect(null);
+                }
+              }}
+            >
+              Disconnect
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       <div>
         <h3 className="text-sm font-semibold mb-3">Onboarding</h3>
         <Button variant="outline" className="border-border" onClick={() => { localStorage.removeItem("onboarding_complete"); navigate("/onboarding"); }}>
@@ -64,7 +143,6 @@ function GeneralTab() {
     </div>
   );
 }
-
 // ── Notifications Tab ──
 function NotificationsTab() {
   const [slackChannel, setSlackChannel] = useState("#dashboard-labbit");

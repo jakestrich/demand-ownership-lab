@@ -22,6 +22,7 @@ import DashboardSettings from "./dashboard/views/DashboardSettings";
 import Briefings from "./dashboard/views/Briefings";
 import AdminPanel from "./dashboard/views/admin/AdminPanel";
 import Onboarding from "./pages/Onboarding";
+import OAuthCallback from "./pages/OAuthCallback";
 
 const queryClient = new QueryClient();
 
@@ -37,6 +38,7 @@ const App = () => (
               <Route path="/login" element={<Login />} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/onboarding" element={<ProtectedRoute><Onboarding /></ProtectedRoute>} />
+              <Route path="/oauth/:platform/callback" element={<OAuthCallback />} />
               <Route path="/" element={<ProtectedRoute><ClientProvider><DashboardLayout /></ClientProvider></ProtectedRoute>}>
                 <Route index element={<Navigate to="overview" replace />} />
                 <Route path="overview" element={<Overview />} />
