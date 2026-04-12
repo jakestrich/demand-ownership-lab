@@ -236,8 +236,8 @@ export default function Campaigns() {
   const [expandedLinkedin, setExpandedLinkedin] = useState<string | null>(null);
   const isMobile = useIsMobile();
 
-  const googleSort = useSortState<{ impressions: number }>("impressions" as any);
-  const linkedinSort = useSortState<{ impressions: number }>("impressions" as any);
+  const googleSort = useSortState("impressions");
+  const linkedinSort = useSortState("impressions");
 
   const filterStatus = <T extends { status: string }>(arr: T[]): T[] => {
     if (statusFilter === "all") return arr;
