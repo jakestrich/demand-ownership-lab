@@ -1,6 +1,8 @@
 import { useClient } from "@/contexts/ClientContext";
 import { useCampaigns } from "../hooks/useCampaigns";
 import { useSignals } from "../hooks/useSignals";
+import { useDateRange } from "../hooks/useDateRange";
+import { DateRangePicker } from "../components/DateRangePicker";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DollarSign, BarChart3, Radio, TrendingUp } from "lucide-react";
 
@@ -18,18 +20,11 @@ function KPICard({ title, value, icon }: { title: string; value: string; icon: R
 
 export default function Overview() {
   const { selectedClient } = useClient();
-  const { data: campaigns, isLoading: loadingCampaigns } = useCampaigns(selectedClient.slug);
+  const dateRange = useDateRange();
+  const { data: campaigns, isLoading: loadingCampaigns } = useCampaigns(selectedClient.slug, dateRange.startStr, dateRange.endStr);
   const { data: signals, isLoading: loadingSignals } = useSignals(selectedClient.slug);
 
   const isLoading = loadingCampaigns || loadingSignals;
-
-  if (isLoading) {
-    return (
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-[100px] bg-card" />)}
-      </div>
-    );
-  }
 
   const googleCampaigns = campaigns?.google?.campaigns ?? [];
   const linkedinCampaigns = campaigns?.linkedin?.campaigns ?? [];
@@ -42,20 +37,32 @@ export default function Overview() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <KPICard title="Total Spend" value={`$${totalSpend.toFixed(2)}`} icon={<DollarSign className="h-4 w-4" />} />
-        <KPICard title="Total Campaigns" value={totalCampaigns.toString()} icon={<BarChart3 className="h-4 w-4" />} />
-        <KPICard title="Total Clicks" value={totalClicks.toLocaleString()} icon={<TrendingUp className="h-4 w-4" />} />
-        <KPICard title="Active Signals" value={signalCount.toString()} icon={<Radio className="h-4 w-4" />} />
+      <div className="flex justify-end">
+        <DateRangePicker preset={dateRange.preset} startDate={dateRange.startDate} endDate={dateRange.endDate} label={dateRange.label} onPreset={dateRange.setPreset} onCustomRange={dateRange.setCustomRange} />
       </div>
 
-      <div className="bg-card rounded-xl border border-border p-6 shadow-[0_1px_3px_rgba(0,0,0,0.3)]">
-        <h3 className="text-sm font-medium text-muted-foreground mb-2">Quick Summary</h3>
-        <p className="text-sm text-secondary-foreground">
-          {selectedClient.name} has {totalCampaigns} campaigns across Google Ads and LinkedIn Ads
-          with a total spend of ${totalSpend.toFixed(2)} and {signalCount} market signals detected.
-        </p>
-      </div>
+      {isLoading ? (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-[100px] bg-card" />)}
+        </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <KPICard title="Total Spend" value={`$${totalSpend.toFixed(2)}`} icon={<DollarSign className="h-4 w-4" />} />
+            <KPICard title="Total Campaigns" value={totalCampaigns.toString()} icon={<BarChart3 className="h-4 w-4" />} />
+            <KPICard title="Total Clicks" value={totalClicks.toLocaleString()} icon={<TrendingUp className="h-4 w-4" />} />
+            <KPICard title="Active Signals" value={signalCount.toString()} icon={<Radio className="h-4 w-4" />} />
+          </div>
+
+          <div className="bg-card rounded-xl border border-border p-6 shadow-[0_1px_3px_rgba(0,0,0,0.3)]">
+            <h3 className="text-sm font-medium text-muted-foreground mb-2">Quick Summary</h3>
+            <p className="text-sm text-secondary-foreground">
+              {selectedClient.name} has {totalCampaigns} campaigns across Google Ads and LinkedIn Ads
+              with a total spend of ${totalSpend.toFixed(2)} and {signalCount} market signals detected.
+            </p>
+          </div>
+        </>
+      )}
     </div>
   );
 }
