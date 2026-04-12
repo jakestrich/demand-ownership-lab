@@ -1,117 +1,93 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import {
-  startOfWeek,
-  endOfWeek,
-  startOfMonth,
-  endOfMonth,
-  startOfYear,
-  subDays,
-  subWeeks,
-  subMonths,
-  format,
+  subDays, startOfWeek, endOfWeek, startOfMonth, endOfMonth,
+  subMonths, subWeeks, startOfYear, subYears, format,
 } from "date-fns";
 
-export interface DateRange {
-  startDate: string; // YYYY-MM-DD
-  endDate: string;   // YYYY-MM-DD
-}
+export type DatePreset =
+  | "last_7" | "this_week" | "last_week" | "this_month"
+  | "last_month" | "last_30" | "last_90" | "last_180"
+  | "ytd" | "last_year" | "custom";
 
-export type PresetKey =
-  | "last7"
-  | "thisWeek"
-  | "lastWeek"
-  | "last30"
-  | "thisMonth"
-  | "lastMonth"
-  | "last90"
-  | "last180"
-  | "ytd"
-  | "lastYear"
-  | "custom";
+export const PRESET_LABELS: Record<DatePreset, string> = {
+  last_7: "Last 7 days",
+  this_week: "This week",
+  last_week: "Last week",
+  this_month: "This month",
+  last_month: "Last month",
+  last_30: "Last 30 days",
+  last_90: "Last 90 days",
+  last_180: "Last 180 days",
+  ytd: "Year to date",
+  last_year: "Last year",
+  custom: "Custom",
+};
 
-export interface PresetOption {
-  key: PresetKey;
-  label: string;
-}
-
-export const PRESETS: PresetOption[] = [
-  { key: "last7", label: "Last 7 days" },
-  { key: "thisWeek", label: "This week" },
-  { key: "lastWeek", label: "Last week" },
-  { key: "last30", label: "Last 30 days" },
-  { key: "thisMonth", label: "This month" },
-  { key: "lastMonth", label: "Last month" },
-  { key: "last90", label: "Last 90 days" },
-  { key: "last180", label: "Last 180 days" },
-  { key: "ytd", label: "Year to date" },
-  { key: "lastYear", label: "Last year" },
-  { key: "custom", label: "Custom" },
-];
-
-function fmt(d: Date) {
-  return format(d, "yyyy-MM-dd");
-}
-
-export function computeRange(key: PresetKey, customStart?: string, customEnd?: string): DateRange {
+function computeRange(preset: DatePreset): { start: Date; end: Date } {
   const today = new Date();
-  switch (key) {
-    case "last7":
-      return { startDate: fmt(subDays(today, 6)), endDate: fmt(today) };
-    case "thisWeek": {
-      const s = startOfWeek(today, { weekStartsOn: 1 });
-      return { startDate: fmt(s), endDate: fmt(today) };
+  switch (preset) {
+    case "last_7":
+      return { start: subDays(today, 7), end: today };
+    case "this_week":
+      return { start: startOfWeek(today, { weekStartsOn: 1 }), end: endOfWeek(today, { weekStartsOn: 1 }) };
+    case "last_week": {
+      const lw = subWeeks(today, 1);
+      return { start: startOfWeek(lw, { weekStartsOn: 1 }), end: endOfWeek(lw, { weekStartsOn: 1 }) };
     }
-    case "lastWeek": {
-      const prev = subWeeks(today, 1);
-      return {
-        startDate: fmt(startOfWeek(prev, { weekStartsOn: 1 })),
-        endDate: fmt(endOfWeek(prev, { weekStartsOn: 1 })),
-      };
+    case "this_month":
+      return { start: startOfMonth(today), end: today };
+    case "last_month": {
+      const lm = subMonths(today, 1);
+      return { start: startOfMonth(lm), end: endOfMonth(lm) };
     }
-    case "last30":
-      return { startDate: fmt(subDays(today, 29)), endDate: fmt(today) };
-    case "thisMonth":
-      return { startDate: fmt(startOfMonth(today)), endDate: fmt(today) };
-    case "lastMonth": {
-      const prev = subMonths(today, 1);
-      return { startDate: fmt(startOfMonth(prev)), endDate: fmt(endOfMonth(prev)) };
-    }
-    case "last90":
-      return { startDate: fmt(subDays(today, 89)), endDate: fmt(today) };
-    case "last180":
-      return { startDate: fmt(subDays(today, 179)), endDate: fmt(today) };
+    case "last_30":
+      return { start: subDays(today, 30), end: today };
+    case "last_90":
+      return { start: subDays(today, 90), end: today };
+    case "last_180":
+      return { start: subDays(today, 180), end: today };
     case "ytd":
-      return { startDate: fmt(startOfYear(today)), endDate: fmt(today) };
-    case "lastYear": {
-      const ly = new Date(today.getFullYear() - 1, 0, 1);
-      return { startDate: fmt(ly), endDate: fmt(new Date(today.getFullYear() - 1, 11, 31)) };
+      return { start: startOfYear(today), end: today };
+    case "last_year": {
+      const ly = subYears(today, 1);
+      return { start: startOfYear(ly), end: endOfMonth(subMonths(startOfYear(today), 1)) };
     }
-    case "custom":
-      return { startDate: customStart ?? fmt(subDays(today, 29)), endDate: customEnd ?? fmt(today) };
     default:
-      return { startDate: fmt(subDays(today, 29)), endDate: fmt(today) };
+      return { start: subDays(today, 30), end: today };
   }
 }
 
-export function useDateRange(defaultPreset: PresetKey = "last30") {
-  const [preset, setPreset] = useState<PresetKey>(defaultPreset);
-  const [customStart, setCustomStart] = useState<string>("");
-  const [customEnd, setCustomEnd] = useState<string>("");
+export function useDateRange(defaultPreset: DatePreset = "last_30") {
+  const [preset, setPresetState] = useState<DatePreset>(defaultPreset);
+  const [customStart, setCustomStart] = useState<Date | undefined>();
+  const [customEnd, setCustomEnd] = useState<Date | undefined>();
 
-  const range = useMemo(
-    () => computeRange(preset, customStart, customEnd),
-    [preset, customStart, customEnd]
-  );
+  const { startDate, endDate } = useMemo(() => {
+    if (preset === "custom" && customStart && customEnd) {
+      return { startDate: customStart, endDate: customEnd };
+    }
+    const r = computeRange(preset);
+    return { startDate: r.start, endDate: r.end };
+  }, [preset, customStart, customEnd]);
 
-  const selectPreset = useCallback((key: PresetKey) => {
-    setPreset(key);
+  const setPreset = useCallback((p: DatePreset) => {
+    setPresetState(p);
   }, []);
 
-  const setCustomRange = useCallback((start: string, end: string) => {
+  const setCustomRange = useCallback((start: Date, end: Date) => {
     setCustomStart(start);
     setCustomEnd(end);
-    setPreset("custom");
+    setPresetState("custom");
   }, []);
 
-  return { preset, range, selectPreset, setCustomRange };
+  const startStr = format(startDate, "yyyy-MM-dd");
+  const endStr = format(endDate, "yyyy-MM-dd");
+
+  return {
+    preset, startDate, endDate, startStr, endStr,
+    setPreset, setCustomRange,
+    label: preset === "custom"
+      ? `${format(startDate, "MMM d")} – ${format(endDate, "MMM d, yyyy")}`
+      : PRESET_LABELS[preset],
+  };
 }

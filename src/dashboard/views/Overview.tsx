@@ -20,8 +20,8 @@ function KPICard({ title, value, icon }: { title: string; value: string; icon: R
 
 export default function Overview() {
   const { selectedClient } = useClient();
-  const { preset, range, selectPreset, setCustomRange } = useDateRange("last30");
-  const { data: campaigns, isLoading: loadingCampaigns } = useCampaigns(selectedClient.slug, range);
+  const dateRange = useDateRange();
+  const { data: campaigns, isLoading: loadingCampaigns } = useCampaigns(selectedClient.slug, dateRange.startStr, dateRange.endStr);
   const { data: signals, isLoading: loadingSignals } = useSignals(selectedClient.slug);
 
   const isLoading = loadingCampaigns || loadingSignals;
@@ -38,7 +38,7 @@ export default function Overview() {
   return (
     <div className="space-y-6">
       <div className="flex justify-end">
-        <DateRangePicker preset={preset} range={range} onPresetChange={selectPreset} onCustomRange={setCustomRange} />
+        <DateRangePicker preset={dateRange.preset} startDate={dateRange.startDate} endDate={dateRange.endDate} label={dateRange.label} onPreset={dateRange.setPreset} onCustomRange={dateRange.setCustomRange} />
       </div>
 
       {isLoading ? (

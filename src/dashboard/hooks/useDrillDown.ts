@@ -1,40 +1,23 @@
 import { useQuery } from "@tanstack/react-query";
 import { apiFetch } from "@/api/client";
-import type { DateRange } from "./useDateRange";
 
-function qs(range: DateRange) {
-  return `?startDate=${range.startDate}&endDate=${range.endDate}`;
+function dateParams(s?: string, e?: string) {
+  const p = new URLSearchParams();
+  if (s) p.set("startDate", s);
+  if (e) p.set("endDate", e);
+  const q = p.toString();
+  return q ? `?${q}` : "";
 }
 
-// Google Ad Groups
 export interface AdGroup {
   id: string;
   name: string;
   status: string;
   type?: string;
-  metrics: {
-    impressions: number;
-    clicks: number;
-    cost: number;
-    conversions: number;
-    ctr: number;
-    cpc: number;
-  };
+  metrics: { impressions: number; clicks: number; cost: number; conversions: number; ctr: number; cpc: number };
 }
 
-export function useAdGroups(slug: string, campaignId: string | null, range: DateRange) {
-  return useQuery({
-    queryKey: ["adgroups", slug, campaignId, range],
-    queryFn: () =>
-      apiFetch<{ campaignId: string; adGroups: AdGroup[] }>(
-        `/api/campaigns/${slug}/google/${campaignId}/adgroups${qs(range)}`
-      ),
-    enabled: !!campaignId,
-  });
-}
-
-// Google Ads (creatives)
-export interface GoogleAd {
+export interface Ad {
   id: string;
   name?: string;
   type: string;
@@ -42,71 +25,52 @@ export interface GoogleAd {
   headlines?: string[];
   descriptions?: string[];
   finalUrls?: string[];
-  metrics: {
-    impressions: number;
-    clicks: number;
-    cost: number;
-    conversions: number;
-    ctr: number;
-    cpc: number;
-  };
+  metrics: { impressions: number; clicks: number; cost: number; conversions: number; ctr: number; cpc: number };
 }
 
-export function useAds(slug: string, campaignId: string | null, adGroupId: string | null, range: DateRange) {
-  return useQuery({
-    queryKey: ["ads", slug, campaignId, adGroupId, range],
-    queryFn: () =>
-      apiFetch<{ adGroupId: string; ads: GoogleAd[] }>(
-        `/api/campaigns/${slug}/google/${campaignId}/adgroups/${adGroupId}/ads${qs(range)}`
-      ),
-    enabled: !!campaignId && !!adGroupId,
-  });
-}
-
-// Google Keywords
 export interface Keyword {
   id: string;
   text: string;
   matchType: string;
   status: string;
-  metrics: {
-    impressions: number;
-    clicks: number;
-    cost: number;
-    conversions: number;
-    ctr: number;
-    cpc: number;
-    qualityScore?: number;
-  };
+  metrics: { impressions: number; clicks: number; cost: number; conversions: number; ctr: number; cpc: number; qualityScore?: number };
 }
 
-export function useKeywords(slug: string, campaignId: string | null, adGroupId: string | null, range: DateRange) {
-  return useQuery({
-    queryKey: ["keywords", slug, campaignId, adGroupId, range],
-    queryFn: () =>
-      apiFetch<{ adGroupId: string; keywords: Keyword[] }>(
-        `/api/campaigns/${slug}/google/${campaignId}/adgroups/${adGroupId}/keywords${qs(range)}`
-      ),
-    enabled: !!campaignId && !!adGroupId,
-  });
-}
-
-// LinkedIn Creatives
 export interface LinkedInCreative {
   id: string;
   content?: string;
   status?: string;
-  type?: string;
-  [key: string]: unknown;
+  metrics?: Record<string, number>;
+}
+
+export function useAdGroups(slug: string, campaignId: string | null, startDate?: string, endDate?: string) {
+  return useQuery<{ campaignId: string; adGroups: AdGroup[] }>({
+    queryKey: ["adgroups", slug, campaignId, startDate, endDate],
+    queryFn: () => apiFetch(`/api/campaigns/${slug}/google/${campaignId}/adgroups${dateParams(startDate, endDate)}`),
+    enabled: !!campaignId,
+  });
+}
+
+export function useAds(slug: string, campaignId: string | null, adGroupId: string | null, startDate?: string, endDate?: string) {
+  return useQuery<{ adGroupId: string; ads: Ad[] }>({
+    queryKey: ["ads", slug, campaignId, adGroupId, startDate, endDate],
+    queryFn: () => apiFetch(`/api/campaigns/${slug}/google/${campaignId}/adgroups/${adGroupId}/ads${dateParams(startDate, endDate)}`),
+    enabled: !!campaignId && !!adGroupId,
+  });
+}
+
+export function useKeywords(slug: string, campaignId: string | null, adGroupId: string | null, startDate?: string, endDate?: string) {
+  return useQuery<{ adGroupId: string; keywords: Keyword[] }>({
+    queryKey: ["keywords", slug, campaignId, adGroupId, startDate, endDate],
+    queryFn: () => apiFetch(`/api/campaigns/${slug}/google/${campaignId}/adgroups/${adGroupId}/keywords${dateParams(startDate, endDate)}`),
+    enabled: !!campaignId && !!adGroupId,
+  });
 }
 
 export function useLinkedInCreatives(slug: string, campaignId: string | null) {
-  return useQuery({
-    queryKey: ["linkedin-creatives", slug, campaignId],
-    queryFn: () =>
-      apiFetch<{ campaignId: string; creatives: LinkedInCreative[] }>(
-        `/api/campaigns/${slug}/linkedin/${campaignId}/creatives`
-      ),
+  return useQuery<{ campaignId: string; creatives: LinkedInCreative[] }>({
+    queryKey: ["li-creatives", slug, campaignId],
+    queryFn: () => apiFetch(`/api/campaigns/${slug}/linkedin/${campaignId}/creatives`),
     enabled: !!campaignId,
   });
 }

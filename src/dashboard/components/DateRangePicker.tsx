@@ -1,121 +1,121 @@
-import { useState, useRef, useEffect } from "react";
-import { format, parse } from "date-fns";
+import { useState } from "react";
+import { format } from "date-fns";
 import { CalendarIcon, ChevronDown } from "lucide-react";
-import { PRESETS, type PresetKey, type DateRange } from "../hooks/useDateRange";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { type DatePreset, PRESET_LABELS } from "../hooks/useDateRange";
 
-interface DateRangePickerProps {
-  preset: PresetKey;
-  range: DateRange;
-  onPresetChange: (key: PresetKey) => void;
-  onCustomRange: (start: string, end: string) => void;
+const PRESETS: DatePreset[] = [
+  "last_7", "this_week", "last_week", "this_month", "last_month",
+  "last_30", "last_90", "last_180", "ytd", "last_year", "custom",
+];
+
+interface Props {
+  preset: DatePreset;
+  startDate: Date;
+  endDate: Date;
+  label: string;
+  onPreset: (p: DatePreset) => void;
+  onCustomRange: (s: Date, e: Date) => void;
 }
 
-export function DateRangePicker({ preset, range, onPresetChange, onCustomRange }: DateRangePickerProps) {
+export function DateRangePicker({ preset, startDate, endDate, label, onPreset, onCustomRange }: Props) {
   const [open, setOpen] = useState(false);
   const [showCustom, setShowCustom] = useState(preset === "custom");
-  const [tempStart, setTempStart] = useState(range.startDate);
-  const [tempEnd, setTempEnd] = useState(range.endDate);
-  const ref = useRef<HTMLDivElement>(null);
+  const [tempStart, setTempStart] = useState<Date | undefined>(startDate);
+  const [tempEnd, setTempEnd] = useState<Date | undefined>(endDate);
 
-  useEffect(() => {
-    function handleClick(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    }
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, []);
-
-  const activeLabel = PRESETS.find((p) => p.key === preset)?.label ?? "Last 30 days";
-
-  function formatDisplay() {
-    try {
-      const s = parse(range.startDate, "yyyy-MM-dd", new Date());
-      const e = parse(range.endDate, "yyyy-MM-dd", new Date());
-      return `${format(s, "MMM d")} – ${format(e, "MMM d, yyyy")}`;
-    } catch {
-      return `${range.startDate} – ${range.endDate}`;
-    }
-  }
-
-  function handleSelect(key: PresetKey) {
-    if (key === "custom") {
+  const handlePreset = (p: DatePreset) => {
+    if (p === "custom") {
       setShowCustom(true);
-      setTempStart(range.startDate);
-      setTempEnd(range.endDate);
-    } else {
-      setShowCustom(false);
-      onPresetChange(key);
-      setOpen(false);
+      return;
     }
-  }
+    setShowCustom(false);
+    onPreset(p);
+    setOpen(false);
+  };
 
-  function applyCustom() {
+  const applyCustom = () => {
     if (tempStart && tempEnd) {
       onCustomRange(tempStart, tempEnd);
       setOpen(false);
     }
-  }
+  };
 
   return (
-    <div className="relative" ref={ref}>
-      <button
-        onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border bg-card text-sm text-foreground hover:bg-secondary transition-colors"
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          className="h-9 gap-1.5 text-xs sm:text-sm border-border bg-card text-foreground hover:bg-secondary w-full sm:w-auto justify-between sm:justify-start"
+        >
+          <CalendarIcon className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
+          <span className="truncate">{label}</span>
+          <ChevronDown className="h-3 w-3 text-muted-foreground shrink-0" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        align="end"
+        className="w-auto p-0 bg-card border-border"
+        sideOffset={8}
       >
-        <CalendarIcon className="h-3.5 w-3.5 text-muted-foreground" />
-        <span className="hidden sm:inline text-muted-foreground">{activeLabel}:</span>
-        <span className="font-medium tabular-nums">{formatDisplay()}</span>
-        <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
-      </button>
-
-      {open && (
-        <div className="absolute right-0 top-full mt-1 z-50 w-64 rounded-lg border border-border bg-card shadow-lg overflow-hidden">
-          <div className="max-h-[320px] overflow-y-auto">
+        <div className="flex flex-col sm:flex-row">
+          {/* Presets list */}
+          <div className="border-b sm:border-b-0 sm:border-r border-border p-2 sm:w-44 max-h-60 overflow-y-auto">
             {PRESETS.map((p) => (
               <button
-                key={p.key}
-                onClick={() => handleSelect(p.key)}
-                className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${
-                  preset === p.key
-                    ? "bg-primary text-primary-foreground font-medium"
+                key={p}
+                onClick={() => handlePreset(p)}
+                className={cn(
+                  "w-full text-left text-xs px-3 py-1.5 rounded-md transition-colors",
+                  preset === p && p !== "custom"
+                    ? "bg-accent text-accent-foreground font-medium"
                     : "text-foreground hover:bg-secondary"
-                }`}
+                )}
               >
-                {p.label}
+                {PRESET_LABELS[p]}
               </button>
             ))}
           </div>
 
+          {/* Custom calendar */}
           {showCustom && (
-            <div className="border-t border-border p-3 space-y-3">
-              <div className="space-y-1.5">
-                <label className="text-xs text-muted-foreground font-medium">Start Date</label>
-                <input
-                  type="date"
-                  value={tempStart}
-                  onChange={(e) => setTempStart(e.target.value)}
-                  className="w-full px-3 py-1.5 rounded-md border border-border bg-secondary text-sm text-foreground"
-                />
+            <div className="p-3 space-y-3">
+              <div className="flex gap-2 text-xs text-muted-foreground">
+                <div className="flex-1">
+                  <p className="mb-1 font-medium">Start</p>
+                  <p className="text-foreground">{tempStart ? format(tempStart, "MMM d, yyyy") : "—"}</p>
+                </div>
+                <div className="flex-1">
+                  <p className="mb-1 font-medium">End</p>
+                  <p className="text-foreground">{tempEnd ? format(tempEnd, "MMM d, yyyy") : "—"}</p>
+                </div>
               </div>
-              <div className="space-y-1.5">
-                <label className="text-xs text-muted-foreground font-medium">End Date</label>
-                <input
-                  type="date"
-                  value={tempEnd}
-                  onChange={(e) => setTempEnd(e.target.value)}
-                  className="w-full px-3 py-1.5 rounded-md border border-border bg-secondary text-sm text-foreground"
-                />
-              </div>
-              <button
+              <Calendar
+                mode="range"
+                selected={tempStart && tempEnd ? { from: tempStart, to: tempEnd } : undefined}
+                onSelect={(range) => {
+                  setTempStart(range?.from);
+                  setTempEnd(range?.to);
+                }}
+                numberOfMonths={1}
+                disabled={(date) => date > new Date()}
+                className={cn("p-0 pointer-events-auto")}
+              />
+              <Button
+                size="sm"
+                className="w-full text-xs"
+                disabled={!tempStart || !tempEnd}
                 onClick={applyCustom}
-                className="w-full py-2 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity"
               >
                 Apply
-              </button>
+              </Button>
             </div>
           )}
         </div>
-      )}
-    </div>
+      </PopoverContent>
+    </Popover>
   );
 }
