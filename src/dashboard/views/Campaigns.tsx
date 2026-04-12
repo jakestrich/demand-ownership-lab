@@ -26,10 +26,10 @@ function currency(n?: number) { return `$${(n ?? 0).toFixed(2)}`; }
 function pct(n?: number) { return `${((n ?? 0) * 100).toFixed(2)}%`; }
 
 type SortDir = "asc" | "desc" | null;
-function useSortState<T>(defaultCol: keyof T) {
-  const [sortCol, setSortCol] = useState<keyof T>(defaultCol);
+function useSortState(defaultCol: string) {
+  const [sortCol, setSortCol] = useState<string>(defaultCol);
   const [sortDir, setSortDir] = useState<SortDir>("desc");
-  const toggle = (col: keyof T) => {
+  const toggle = (col: string) => {
     if (sortCol === col) {
       if (sortDir === "desc") setSortDir("asc");
       else if (sortDir === "asc") { setSortDir(null); setSortCol(defaultCol); setSortDir("desc"); }
