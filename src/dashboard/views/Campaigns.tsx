@@ -13,12 +13,13 @@ function StatusBadge({ status }: { status: string }) {
   return <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${color}`}>{s}</span>;
 }
 
-function fmt(n: number) {
-  return n >= 1000 ? `${(n / 1000).toFixed(1)}K` : n.toLocaleString();
+function fmt(n?: number) {
+  const v = n ?? 0;
+  return v >= 1000 ? `${(v / 1000).toFixed(1)}K` : v.toLocaleString();
 }
 
-function currency(n: number) {
-  return `$${n.toFixed(2)}`;
+function currency(n?: number) {
+  return `$${(n ?? 0).toFixed(2)}`;
 }
 
 export default function Campaigns() {
@@ -89,7 +90,7 @@ export default function Campaigns() {
                       <td className="p-3 text-right text-gray-600">{fmt(c.metrics.clicks)}</td>
                       <td className="p-3 text-right font-medium">{currency(c.metrics.cost)}</td>
                       <td className="p-3 text-right text-gray-600">{c.metrics.conversions}</td>
-                      <td className="p-3 text-right text-gray-600">{(c.metrics.ctr * 100).toFixed(2)}%</td>
+                      <td className="p-3 text-right text-gray-600">{((c.metrics.ctr ?? 0) * 100).toFixed(2)}%</td>
                       <td className="p-3 text-right text-gray-600">{currency(c.metrics.cpc)}</td>
                     </tr>
                   ))

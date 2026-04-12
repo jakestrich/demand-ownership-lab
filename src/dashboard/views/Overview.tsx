@@ -35,10 +35,10 @@ export default function Overview() {
   const googleCampaigns = campaigns?.google?.campaigns ?? [];
   const linkedinCampaigns = campaigns?.linkedin?.campaigns ?? [];
   const totalCampaigns = googleCampaigns.length + linkedinCampaigns.length;
-  const totalSpend = googleCampaigns.reduce((s, c) => s + c.metrics.cost, 0)
-    + linkedinCampaigns.reduce((s, c) => s + c.metrics.costInUsd, 0);
-  const totalClicks = googleCampaigns.reduce((s, c) => s + c.metrics.clicks, 0)
-    + linkedinCampaigns.reduce((s, c) => s + c.metrics.clicks, 0);
+  const totalSpend = googleCampaigns.reduce((s, c) => s + (c.metrics?.cost ?? 0), 0)
+    + linkedinCampaigns.reduce((s, c) => s + (c.metrics?.costInUsd ?? 0), 0);
+  const totalClicks = googleCampaigns.reduce((s, c) => s + (c.metrics?.clicks ?? 0), 0)
+    + linkedinCampaigns.reduce((s, c) => s + (c.metrics?.clicks ?? 0), 0);
   const signalCount = signals?.count ?? 0;
 
   return (
