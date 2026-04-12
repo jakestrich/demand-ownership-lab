@@ -1,83 +1,61 @@
-import { DollarSign, Target, TrendingUp, Radio } from "lucide-react";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useClient } from "@/contexts/ClientContext";
-import { useOverviewData } from "../hooks/useOverviewData";
-import { MockDataBanner } from "../components/MockDataBanner";
-import { KPICard } from "../components/KPICard";
-import { CampaignChart } from "../components/CampaignChart";
-import { TopCampaignsTable } from "../components/TopCampaignsTable";
-import { SignalsFeed } from "../components/SignalsFeed";
-import { RecommendationsList } from "../components/RecommendationsList";
+import { useCampaigns } from "../hooks/useCampaigns";
+import { useSignals } from "../hooks/useSignals";
+import { Skeleton } from "@/components/ui/skeleton";
+import { DollarSign, BarChart3, Radio, TrendingUp } from "lucide-react";
 
-function formatCurrency(value: number) {
-  if (value >= 1_000_000) return `$${(value / 1_000_000).toFixed(1)}M`;
-  if (value >= 1_000) return `$${(value / 1_000).toFixed(1)}K`;
-  return `$${value.toLocaleString()}`;
+function KPICard({ title, value, icon }: { title: string; value: string; icon: React.ReactNode }) {
+  return (
+    <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-5">
+      <div className="flex items-center justify-between mb-2">
+        <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">{title}</span>
+        <span className="text-gray-400">{icon}</span>
+      </div>
+      <p className="text-2xl font-bold text-[#2F241D]">{value}</p>
+    </div>
+  );
 }
 
 export default function Overview() {
-  const { selectedClient, dateRange } = useClient();
-  const { data: result, isLoading } = useOverviewData(selectedClient.slug, dateRange);
+  const { selectedClient } = useClient();
+  const { data: campaigns, isLoading: loadingCampaigns } = useCampaigns(selectedClient.slug);
+  const { data: signals, isLoading: loadingSignals } = useSignals(selectedClient.slug);
 
-  if (isLoading || !result) {
+  const isLoading = loadingCampaigns || loadingSignals;
+
+  if (isLoading) {
     return (
-      <div className="space-y-6">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton key={i} className="h-[120px] bg-card" />
-          ))}
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-          <Skeleton className="lg:col-span-3 h-[400px] bg-card" />
-          <Skeleton className="lg:col-span-2 h-[400px] bg-card" />
-        </div>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-[100px]" />)}
       </div>
     );
   }
 
-  const { kpis } = result.data;
+  // Compute summary from campaigns data
+  const googleCampaigns = campaigns?.google?.campaigns ?? [];
+  const linkedinCampaigns = campaigns?.linkedin?.campaigns ?? [];
+  const totalCampaigns = googleCampaigns.length + linkedinCampaigns.length;
+  const totalSpend = googleCampaigns.reduce((s, c) => s + c.metrics.cost, 0)
+    + linkedinCampaigns.reduce((s, c) => s + c.metrics.costInUsd, 0);
+  const totalClicks = googleCampaigns.reduce((s, c) => s + c.metrics.clicks, 0)
+    + linkedinCampaigns.reduce((s, c) => s + c.metrics.clicks, 0);
+  const signalCount = signals?.count ?? 0;
 
   return (
     <div className="space-y-6">
-      <MockDataBanner visible={result.isMock} />
-      {/* KPI Cards — 2x2 on mobile, 4 across on desktop */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <KPICard
-          title="Total Spend"
-          value={formatCurrency(kpis.total_spend)}
-          change={kpis.spend_change}
-          icon={<DollarSign className="h-4 w-4" />}
-        />
-        <KPICard
-          title="Conversions"
-          value={kpis.conversions.toString()}
-          change={kpis.conversions_change}
-          icon={<Target className="h-4 w-4" />}
-        />
-        <KPICard
-          title="Pipeline Value"
-          value={formatCurrency(kpis.pipeline_value)}
-          change={kpis.pipeline_change}
-          icon={<TrendingUp className="h-4 w-4" />}
-        />
-        <KPICard
-          title="Active Signals"
-          value={kpis.active_signals.toString()}
-          change={kpis.signals_change}
-          icon={<Radio className="h-4 w-4" />}
-        />
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <KPICard title="Total Spend" value={`$${totalSpend.toFixed(2)}`} icon={<DollarSign className="h-4 w-4" />} />
+        <KPICard title="Total Campaigns" value={totalCampaigns.toString()} icon={<BarChart3 className="h-4 w-4" />} />
+        <KPICard title="Total Clicks" value={totalClicks.toLocaleString()} icon={<TrendingUp className="h-4 w-4" />} />
+        <KPICard title="Active Signals" value={signalCount.toString()} icon={<Radio className="h-4 w-4" />} />
       </div>
 
-      {/* Main content: chart + table left, signals + recommendations right */}
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        <div className="lg:col-span-3 space-y-6">
-          <CampaignChart data={result.data.performance_chart} />
-          <TopCampaignsTable campaigns={result.data.top_campaigns} />
-        </div>
-        <div className="lg:col-span-2 space-y-6">
-          <SignalsFeed signals={result.data.recent_signals} />
-          <RecommendationsList recommendations={result.data.recommendations} />
-        </div>
+      <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-6">
+        <h3 className="text-sm font-semibold text-[#2F241D] mb-2">Quick Summary</h3>
+        <p className="text-sm text-gray-500">
+          {selectedClient.name} has {totalCampaigns} campaigns across Google Ads and LinkedIn Ads
+          with a total spend of ${totalSpend.toFixed(2)} and {signalCount} market signals detected.
+        </p>
       </div>
     </div>
   );

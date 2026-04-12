@@ -7,7 +7,6 @@ import {
   Swords,
   Send,
   Newspaper,
-  Shield,
   Settings,
   PanelLeftClose,
   PanelLeft,
@@ -24,35 +23,29 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { ClientSelector } from "../components/ClientSelector";
-import { Button } from "@/components/ui/button";
-import { useAuth } from "@/contexts/AuthContext";
+import { useClient } from "@/contexts/ClientContext";
+import { Building2 } from "lucide-react";
 import growthbioWhiteLogo from "@/assets/logos/growthbio-white.png";
 
 const navItems = [
   { title: "Overview", path: "/overview", icon: LayoutDashboard },
   { title: "Campaigns", path: "/campaigns", icon: BarChart3 },
-  { title: "Pipeline", path: "/pipeline", icon: GitPullRequest },
   { title: "Signals", path: "/signals", icon: Radio },
+  { title: "Pipeline", path: "/pipeline", icon: GitPullRequest },
   { title: "Competitive", path: "/competitive", icon: Swords },
   { title: "Outreach", path: "/outreach", icon: Send },
   { title: "Briefings", path: "/briefings", icon: Newspaper },
-  { title: "Admin", path: "/admin", icon: Shield, requireRole: "super_admin" as const },
   { title: "Settings", path: "/settings", icon: Settings },
 ];
 
 export function DashboardSidebar() {
   const location = useLocation();
   const { state, toggleSidebar } = useSidebar();
-  const { role } = useAuth();
+  const { clients, selectedClient, setSelectedClient, isAdmin } = useClient();
   const collapsed = state === "collapsed";
 
-  const visibleItems = navItems.filter(
-    (item) => !item.requireRole || role === item.requireRole
-  );
-
   return (
-    <Sidebar collapsible="icon" className="border-r border-sidebar-border lg:block">
+    <Sidebar collapsible="icon" className="border-r border-[#3d2f25] lg:block bg-[#2F241D]">
       <SidebarHeader className="p-4">
         <Link to="/overview" className="flex items-center mb-4">
           <img
@@ -67,23 +60,42 @@ export function DashboardSidebar() {
             className="transition-all duration-200"
           />
         </Link>
-        {!collapsed && <ClientSelector />}
+        {!collapsed && isAdmin && (
+          <div className="relative">
+            <Building2 className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-400" />
+            <select
+              value={selectedClient.slug}
+              onChange={(e) => {
+                const c = clients.find((cl) => cl.slug === e.target.value);
+                if (c) setSelectedClient(c);
+              }}
+              className="w-full pl-8 pr-3 py-2 text-sm bg-[#3d2f25] border border-[#4d3f35] rounded-md text-white appearance-none focus:outline-none focus:ring-1 focus:ring-[#FFC425]"
+            >
+              {clients.map((c) => (
+                <option key={c.slug} value={c.slug}>{c.name}</option>
+              ))}
+            </select>
+          </div>
+        )}
+        {!collapsed && !isAdmin && (
+          <p className="text-xs text-gray-400 px-1">{selectedClient.name}</p>
+        )}
       </SidebarHeader>
 
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
-              {visibleItems.map((item) => {
-                const isActive = location.pathname === item.path || (item.path === "/admin" && location.pathname.startsWith("/admin"));
+              {navItems.map((item) => {
+                const isActive = location.pathname === item.path;
                 return (
                   <SidebarMenuItem key={item.path}>
                     <SidebarMenuButton
                       asChild
                       className={
                         isActive
-                          ? "bg-sidebar-accent text-primary border-l-2 border-primary font-medium"
-                          : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                          ? "bg-[#3d2f25] text-[#FFC425] border-l-2 border-[#FFC425] font-medium"
+                          : "text-gray-300 hover:bg-[#3d2f25] hover:text-white"
                       }
                     >
                       <Link to={item.path} className="flex items-center gap-3">
@@ -100,14 +112,12 @@ export function DashboardSidebar() {
       </SidebarContent>
 
       <SidebarFooter className="p-2">
-        <Button
-          variant="ghost"
-          size="icon"
+        <button
           onClick={toggleSidebar}
-          className="w-full text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent"
+          className="w-full p-2 text-gray-400 hover:text-white hover:bg-[#3d2f25] rounded-md transition-colors flex items-center justify-center"
         >
           {collapsed ? <PanelLeft className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
-        </Button>
+        </button>
       </SidebarFooter>
     </Sidebar>
   );

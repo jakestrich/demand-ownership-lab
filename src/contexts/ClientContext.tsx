@@ -1,66 +1,49 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
-import { useQuery } from "@tanstack/react-query";
-import type { Client, DateRange } from "@/dashboard/types/dashboard";
-import { mockClients } from "@/dashboard/mocks/mockData";
-import { apiFetch } from "@/dashboard/api/client";
-import { format, subDays } from "date-fns";
+import { useAuth } from "./AuthContext";
+
+export interface Client {
+  id: string;
+  name: string;
+  slug: string;
+}
 
 interface ClientContextType {
   clients: Client[];
   selectedClient: Client;
-  setSelectedClient: (client: Client) => void;
-  dateRange: DateRange;
-  setDateRange: (range: DateRange) => void;
-  isLoading: boolean;
+  setSelectedClient: (c: Client) => void;
+  isAdmin: boolean;
 }
+
+const AVAILABLE_CLIENTS: Client[] = [
+  { id: "1", name: "Labbit", slug: "labbit" },
+  { id: "2", name: "Albert Invent", slug: "albert-invent" },
+  { id: "3", name: "Artos AI", slug: "artos-ai" },
+];
 
 const ClientContext = createContext<ClientContextType | null>(null);
 
 export function ClientProvider({ children }: { children: ReactNode }) {
-  const { data: fetchedClients, isLoading } = useQuery({
-    queryKey: ["clients"],
-    queryFn: async () => {
-      try {
-        const result = await apiFetch<Client[]>("/api/clients");
-        if (Array.isArray(result) && result.length > 0) return result;
-        return mockClients;
-      } catch {
-        return mockClients;
-      }
-    },
-    retry: 1,
-    staleTime: 5 * 60 * 1000,
-    placeholderData: mockClients,
-  });
+  const { user } = useAuth();
+  const isAdmin = user?.role === "admin" && !user?.client_slug;
 
-  const clients = fetchedClients && fetchedClients.length > 0 ? fetchedClients : mockClients;
+  // For non-admin users, scope to their slug
+  const userClient = user?.client_slug
+    ? AVAILABLE_CLIENTS.find((c) => c.slug === user.client_slug) || { id: "0", name: user.client_slug, slug: user.client_slug }
+    : AVAILABLE_CLIENTS[0];
 
-  const [selectedClient, setSelectedClient] = useState<Client>(mockClients[0]);
-  const [hasInitialized, setHasInitialized] = useState(false);
+  const [selectedClient, setSelectedClient] = useState<Client>(userClient);
 
   useEffect(() => {
-    if (!hasInitialized && fetchedClients && fetchedClients.length > 0) {
-      setSelectedClient(fetchedClients[0]);
-      setHasInitialized(true);
+    if (!isAdmin && user?.client_slug) {
+      const found = AVAILABLE_CLIENTS.find((c) => c.slug === user.client_slug);
+      if (found) setSelectedClient(found);
     }
-  }, [fetchedClients, hasInitialized]);
+  }, [user, isAdmin]);
 
-  const [dateRange, setDateRange] = useState<DateRange>({
-    start_date: format(subDays(new Date(), 30), "yyyy-MM-dd"),
-    end_date: format(new Date(), "yyyy-MM-dd"),
-  });
+  const clients = isAdmin ? AVAILABLE_CLIENTS : [userClient];
 
   return (
-    <ClientContext.Provider
-      value={{
-        clients,
-        selectedClient,
-        setSelectedClient,
-        dateRange,
-        setDateRange,
-        isLoading,
-      }}
-    >
+    <ClientContext.Provider value={{ clients, selectedClient, setSelectedClient, isAdmin }}>
       {children}
     </ClientContext.Provider>
   );

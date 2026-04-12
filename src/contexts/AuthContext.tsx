@@ -1,114 +1,80 @@
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { apiFetch } from "@/dashboard/api/client";
-import type { User, Session } from "@supabase/supabase-js";
+import { apiFetch } from "@/api/client";
 
-export type AppRole = "super_admin" | "admin" | "editor" | "viewer" | null;
+export interface AppUser {
+  id: string;
+  email: string;
+  role: string;
+  client_id: string | null;
+  client_slug: string | null;
+}
 
 interface AuthContextType {
-  user: User | null;
-  session: Session | null;
+  user: AppUser | null;
   loading: boolean;
-  role: AppRole;
-  roleLoading: boolean;
-  signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
-  signUp: (email: string, password: string, fullName?: string) => Promise<{ error: Error | null }>;
-  signInWithGoogle: () => Promise<{ error: Error | null }>;
-  signOut: () => Promise<void>;
-  resetPassword: (email: string) => Promise<{ error: Error | null }>;
+  signIn: (email: string, password: string) => Promise<{ error: string | null }>;
+  signOut: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [session, setSession] = useState<Session | null>(null);
+  const [user, setUser] = useState<AppUser | null>(null);
   const [loading, setLoading] = useState(true);
-  const [role, setRole] = useState<AppRole>(null);
-  const [roleLoading, setRoleLoading] = useState(false);
 
-  const fetchRole = useCallback(async () => {
-    setRoleLoading(true);
+  const checkToken = useCallback(async () => {
+    const token = localStorage.getItem("gb_token");
+    if (!token) {
+      setLoading(false);
+      return;
+    }
     try {
-      const me = await apiFetch<{ role?: string }>("/api/users/me");
-      setRole((me?.role as AppRole) || "viewer");
-    } catch (err) {
-      console.warn("Failed to fetch user role, defaulting to viewer:", err);
-      setRole("viewer");
+      const me = await apiFetch<AppUser>("/api/auth/me");
+      setUser(me);
+      localStorage.setItem("gb_user", JSON.stringify(me));
+    } catch {
+      localStorage.removeItem("gb_token");
+      localStorage.removeItem("gb_user");
+      setUser(null);
     } finally {
-      setRoleLoading(false);
+      setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session);
-      setUser(session?.user ?? null);
-      setLoading(false);
-      if (session?.user) {
-        fetchRole();
-      } else {
-        setRole(null);
-      }
-    });
-
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      setUser(session?.user ?? null);
-      setLoading(false);
-      if (session?.user) {
-        fetchRole();
-      }
-    });
-
-    return () => subscription.unsubscribe();
-  }, [fetchRole]);
+    checkToken();
+  }, [checkToken]);
 
   const signIn = useCallback(async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    return { error: error ? new Error(error.message) : null };
+    try {
+      const res = await apiFetch<{ token: string; user: AppUser }>("/api/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ email, password }),
+      });
+      localStorage.setItem("gb_token", res.token);
+      localStorage.setItem("gb_user", JSON.stringify(res.user));
+      setUser(res.user);
+      return { error: null };
+    } catch (err: any) {
+      return { error: err.message || "Login failed" };
+    }
   }, []);
 
-  const signUp = useCallback(async (email: string, password: string, fullName?: string) => {
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { full_name: fullName },
-        emailRedirectTo: window.location.origin,
-      },
-    });
-    return { error: error ? new Error(error.message) : null };
-  }, []);
-
-  const signInWithGoogle = useCallback(async () => {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: window.location.origin },
-    });
-    return { error: error ? new Error(error.message) : null };
-  }, []);
-
-  const signOut = useCallback(async () => {
-    await supabase.auth.signOut();
-  }, []);
-
-  const resetPassword = useCallback(async (email: string) => {
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
-    });
-    return { error: error ? new Error(error.message) : null };
+  const signOut = useCallback(() => {
+    localStorage.removeItem("gb_token");
+    localStorage.removeItem("gb_user");
+    setUser(null);
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, session, loading, role, roleLoading, signIn, signUp, signInWithGoogle, signOut, resetPassword }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signOut }}>
       {children}
     </AuthContext.Provider>
   );
 }
 
 export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) throw new Error("useAuth must be used within AuthProvider");
-  return context;
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error("useAuth must be used within AuthProvider");
+  return ctx;
 }

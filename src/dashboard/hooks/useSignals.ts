@@ -1,20 +1,37 @@
-import { useQuery } from "@tanstack/react-query";
-import type { SignalEvent, DiscoveredAccount } from "../types/dashboard";
-import { mockSignalsExtended, mockDiscoveredAccounts } from "../mocks/viewMocks";
-import { apiFetch } from "../api/client";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiFetch } from "@/api/client";
 
-export function useSignals(slug: string) {
-  return useQuery<{ data: { signals: SignalEvent[]; accounts: DiscoveredAccount[] }; isMock: boolean }>({
-    queryKey: ["signals", slug],
-    queryFn: async () => {
-      try {
-        const data = await apiFetch<{ signals: SignalEvent[]; accounts: DiscoveredAccount[] }>(
-          `/api/clients/${slug}/signals`
-        );
-        return { data, isMock: false };
-      } catch {
-        return { data: { signals: mockSignalsExtended, accounts: mockDiscoveredAccounts }, isMock: true };
-      }
-    },
+export interface Signal {
+  id: string;
+  source: string;
+  title: string;
+  summary: string;
+  url: string;
+  relevance_score: number;
+  published_at: string;
+  fetched_at: string;
+}
+
+export interface SignalsResponse {
+  slug: string;
+  count: number;
+  signals: Signal[];
+}
+
+export function useSignals(slug: string, source?: string) {
+  const params = new URLSearchParams({ limit: "50" });
+  if (source && source !== "all") params.set("source", source);
+
+  return useQuery<SignalsResponse>({
+    queryKey: ["signals", slug, source],
+    queryFn: () => apiFetch<SignalsResponse>(`/api/signals/${slug}?${params}`),
+  });
+}
+
+export function useRefreshSignals(slug: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => apiFetch<any>(`/api/signals/${slug}/fetch`, { method: "POST" }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["signals", slug] }),
   });
 }
