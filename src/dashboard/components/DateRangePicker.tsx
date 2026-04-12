@@ -3,7 +3,6 @@ import { format } from "date-fns";
 import { CalendarIcon, ChevronDown } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { type DatePreset, PRESET_LABELS } from "../hooks/useDateRange";
 
@@ -47,22 +46,19 @@ export function DateRangePicker({ preset, startDate, endDate, label, onPreset, o
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          className="h-9 gap-1.5 text-xs sm:text-sm border-border bg-card text-foreground hover:bg-secondary w-full sm:w-auto justify-between sm:justify-start"
+        <button
+          className={cn(
+            "flex items-center gap-1.5 h-9 px-3 text-[13px] font-medium rounded-lg border bg-muted text-foreground transition-colors w-full sm:w-auto justify-between sm:justify-start",
+            open ? "border-[hsl(var(--gold))]" : "border-border hover:border-muted-foreground"
+          )}
         >
           <CalendarIcon className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
           <span className="truncate">{label}</span>
           <ChevronDown className="h-3 w-3 text-muted-foreground shrink-0" />
-        </Button>
+        </button>
       </PopoverTrigger>
-      <PopoverContent
-        align="end"
-        className="w-auto p-0 bg-card border-border"
-        sideOffset={8}
-      >
+      <PopoverContent align="end" className="w-auto p-0 bg-card border-border" sideOffset={8}>
         <div className="flex flex-col sm:flex-row">
-          {/* Presets list */}
           <div className="border-b sm:border-b-0 sm:border-r border-border p-2 sm:w-44 max-h-60 overflow-y-auto">
             {PRESETS.map((p) => (
               <button
@@ -71,7 +67,7 @@ export function DateRangePicker({ preset, startDate, endDate, label, onPreset, o
                 className={cn(
                   "w-full text-left text-xs px-3 py-1.5 rounded-md transition-colors",
                   preset === p && p !== "custom"
-                    ? "bg-accent text-accent-foreground font-medium"
+                    ? "bg-[hsla(43,100%,57%,0.12)] text-[hsl(var(--gold))] font-medium"
                     : "text-foreground hover:bg-secondary"
                 )}
               >
@@ -80,7 +76,6 @@ export function DateRangePicker({ preset, startDate, endDate, label, onPreset, o
             ))}
           </div>
 
-          {/* Custom calendar */}
           {showCustom && (
             <div className="p-3 space-y-3">
               <div className="flex gap-2 text-xs text-muted-foreground">
@@ -96,22 +91,18 @@ export function DateRangePicker({ preset, startDate, endDate, label, onPreset, o
               <Calendar
                 mode="range"
                 selected={tempStart && tempEnd ? { from: tempStart, to: tempEnd } : undefined}
-                onSelect={(range) => {
-                  setTempStart(range?.from);
-                  setTempEnd(range?.to);
-                }}
+                onSelect={(range) => { setTempStart(range?.from); setTempEnd(range?.to); }}
                 numberOfMonths={1}
                 disabled={(date) => date > new Date()}
                 className={cn("p-0 pointer-events-auto")}
               />
-              <Button
-                size="sm"
-                className="w-full text-xs"
+              <button
                 disabled={!tempStart || !tempEnd}
                 onClick={applyCustom}
+                className="w-full h-8 text-xs font-semibold rounded-lg bg-[hsla(43,100%,57%,0.15)] border border-[hsl(var(--gold))] text-[hsl(var(--gold))] hover:bg-[hsla(43,100%,57%,0.28)] disabled:opacity-40 transition-colors"
               >
                 Apply
-              </Button>
+              </button>
             </div>
           )}
         </div>

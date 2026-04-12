@@ -1,124 +1,145 @@
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, Link, useNavigate } from "react-router-dom";
 import {
-  LayoutDashboard,
-  BarChart3,
-  GitPullRequest,
-  Radio,
-  Swords,
-  Send,
-  Newspaper,
-  Settings,
-  PanelLeftClose,
-  PanelLeft,
-  ChevronDown,
+  LayoutDashboard, BarChart3, GitPullRequest, Radio, Swords,
+  Send, Newspaper, Settings, ChevronDown, LogOut, Shield,
 } from "lucide-react";
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  useSidebar,
-} from "@/components/ui/sidebar";
 import { useClient } from "@/contexts/ClientContext";
+import { useAuth } from "@/contexts/AuthContext";
 import growthbioWhiteLogo from "@/assets/logos/growthbio-white.png";
+import { cn } from "@/lib/utils";
 
 const navItems = [
   { title: "Overview", path: "/overview", icon: LayoutDashboard },
   { title: "Campaigns", path: "/campaigns", icon: BarChart3 },
   { title: "Signals", path: "/signals", icon: Radio },
-  { title: "Pipeline", path: "/pipeline", icon: GitPullRequest },
-  { title: "Competitive", path: "/competitive", icon: Swords },
-  { title: "Outreach", path: "/outreach", icon: Send },
-  { title: "Briefings", path: "/briefings", icon: Newspaper },
-  { title: "Settings", path: "/settings", icon: Settings },
+  { title: "Pipeline", path: "/pipeline", icon: GitPullRequest, comingSoon: true },
+  { title: "Competitive", path: "/competitive", icon: Swords, comingSoon: true },
+  { title: "Outreach", path: "/outreach", icon: Send, comingSoon: true },
+  { title: "Briefings", path: "/briefings", icon: Newspaper, comingSoon: true },
+  { title: "Settings", path: "/settings", icon: Settings, comingSoon: true },
 ];
 
-export function DashboardSidebar() {
+interface DashboardSidebarProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export function DashboardSidebar({ open, onClose }: DashboardSidebarProps) {
   const location = useLocation();
-  const { state, toggleSidebar } = useSidebar();
+  const navigate = useNavigate();
   const { clients, selectedClient, setSelectedClient, isAdmin } = useClient();
-  const collapsed = state === "collapsed";
+  const { signOut } = useAuth();
+
+  const handleSignOut = () => {
+    signOut();
+    navigate("/login");
+  };
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-sidebar-border lg:block bg-sidebar">
-      <SidebarHeader className="p-4">
-        <Link to="/overview" className="flex items-center mb-4">
-          <img
-            src={growthbioWhiteLogo}
-            alt="growthbio"
-            style={{
-              width: collapsed ? 32 : 120,
-              height: "auto",
-              objectFit: "contain",
-              objectPosition: collapsed ? "right center" : "left center",
-            }}
-            className="transition-all duration-200"
-          />
-        </Link>
-        {!collapsed && isAdmin && (
-          <div className="relative">
-            <select
-              value={selectedClient.slug}
-              onChange={(e) => {
-                const c = clients.find((cl) => cl.slug === e.target.value);
-                if (c) setSelectedClient(c);
-              }}
-              className="w-full pl-3 pr-8 py-2 text-sm bg-sidebar-accent border border-sidebar-border rounded-md text-sidebar-accent-foreground appearance-none focus:outline-none focus:ring-1 focus:ring-sidebar-ring cursor-pointer"
-            >
-              {clients.map((c) => (
-                <option key={c.slug} value={c.slug}>{c.name}</option>
-              ))}
-            </select>
-            <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-sidebar-foreground pointer-events-none" />
+    <>
+      {/* Mobile overlay */}
+      {open && (
+        <div className="fixed inset-0 z-40 bg-black/50 lg:hidden" onClick={onClose} />
+      )}
+
+      <aside
+        className={cn(
+          "fixed top-0 left-0 z-50 h-full w-[220px] flex flex-col border-r border-secondary bg-[hsl(var(--sidebar-background))] transition-transform duration-200",
+          "lg:translate-x-0 lg:static lg:z-auto",
+          open ? "translate-x-0" : "-translate-x-full"
+        )}
+      >
+        {/* Logo */}
+        <div className="px-5 pt-6 pb-4">
+          <Link to="/overview" onClick={onClose}>
+            <img src={growthbioWhiteLogo} alt="growthbio" className="h-6 object-contain object-left" />
+          </Link>
+        </div>
+
+        {/* Client selector (admin only) */}
+        {isAdmin && (
+          <div className="px-4 pb-4">
+            <div className="relative">
+              <select
+                value={selectedClient.slug}
+                onChange={(e) => {
+                  const c = clients.find((cl) => cl.slug === e.target.value);
+                  if (c) setSelectedClient(c);
+                }}
+                className="w-full pl-3 pr-8 py-2 text-[13px] bg-transparent border border-[hsla(43,100%,57%,0.3)] rounded-xl text-foreground appearance-none focus:outline-none focus:ring-1 focus:ring-[hsl(var(--gold))] cursor-pointer"
+              >
+                {clients.map((c) => (
+                  <option key={c.slug} value={c.slug} className="bg-card">{c.name}</option>
+                ))}
+              </select>
+              <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
+            </div>
           </div>
         )}
-        {!collapsed && !isAdmin && (
-          <p className="text-xs text-sidebar-foreground px-1">{selectedClient.name}</p>
+        {!isAdmin && (
+          <div className="px-5 pb-4">
+            <p className="text-xs text-muted-foreground">{selectedClient.name}</p>
+          </div>
         )}
-      </SidebarHeader>
 
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {navItems.map((item) => {
-                const isActive = location.pathname === `/${item.path.replace(/^\//, "")}` || location.pathname === item.path;
-                return (
-                  <SidebarMenuItem key={item.path}>
-                    <SidebarMenuButton
-                      asChild
-                      className={
-                        isActive
-                          ? "text-sidebar-primary border-l-[3px] border-sidebar-primary bg-[hsla(43,100%,57%,0.05)] font-medium"
-                          : "text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent border-l-[3px] border-transparent"
-                      }
-                    >
-                      <Link to={item.path} className="flex items-center gap-3">
-                        <item.icon className="h-4 w-4 shrink-0" />
-                        {!collapsed && <span>{item.title}</span>}
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
+        {/* Nav */}
+        <nav className="flex-1 overflow-y-auto px-3 space-y-0.5">
+          {navItems.map((item) => {
+            const isActive = location.pathname === item.path;
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={onClose}
+                className={cn(
+                  "flex items-center gap-2.5 px-[11px] py-2 rounded-[10px] text-[13px] font-medium transition-colors",
+                  isActive
+                    ? "bg-[hsla(43,100%,57%,0.12)] text-[hsl(var(--gold))] shadow-[inset_2px_0_0_hsl(var(--gold))]"
+                    : "text-muted-foreground hover:bg-[hsla(0,0%,100%,0.04)] hover:text-foreground"
+                )}
+              >
+                <item.icon className="h-[15px] w-[15px] shrink-0" strokeWidth={1.8} />
+                <span className="flex-1">{item.title}</span>
+                {item.comingSoon && (
+                  <span className="text-[9px] font-semibold uppercase px-2 py-[3px] rounded-full bg-muted text-muted-foreground">Soon</span>
+                )}
+              </Link>
+            );
+          })}
 
-      <SidebarFooter className="p-2">
-        <button
-          onClick={toggleSidebar}
-          className="w-full p-2 text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent rounded-md transition-colors flex items-center justify-center"
-        >
-          {collapsed ? <PanelLeft className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
-        </button>
-      </SidebarFooter>
-    </Sidebar>
+          {/* Admin nav */}
+          {isAdmin && (
+            <Link
+              to="/admin"
+              onClick={onClose}
+              className={cn(
+                "flex items-center gap-2.5 px-[11px] py-2 rounded-[10px] text-[13px] font-medium transition-colors",
+                location.pathname === "/admin"
+                  ? "bg-[hsla(43,100%,57%,0.12)] text-[hsl(var(--gold))] shadow-[inset_2px_0_0_hsl(var(--gold))]"
+                  : "text-muted-foreground hover:bg-[hsla(0,0%,100%,0.04)] hover:text-foreground"
+              )}
+            >
+              <Shield className="h-[15px] w-[15px] shrink-0" strokeWidth={1.8} />
+              <span>Admin</span>
+            </Link>
+          )}
+        </nav>
+
+        {/* Footer */}
+        <div className="p-3 border-t border-secondary space-y-2">
+          <div className="flex items-center gap-2 px-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--success))] shadow-[0_0_4px_hsl(var(--success))]" />
+            <span className="text-[11px] text-muted-foreground">Online</span>
+          </div>
+          <button
+            onClick={handleSignOut}
+            className="w-full flex items-center justify-center gap-1.5 px-3 py-2 text-xs text-muted-foreground border border-secondary rounded-lg hover:text-foreground hover:border-muted-foreground transition-colors"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            Sign out
+          </button>
+        </div>
+      </aside>
+    </>
   );
 }

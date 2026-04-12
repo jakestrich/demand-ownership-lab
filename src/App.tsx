@@ -11,6 +11,7 @@ import { DashboardLayout } from "./dashboard/layout/DashboardLayout";
 import Overview from "./dashboard/views/Overview";
 import Campaigns from "./dashboard/views/Campaigns";
 import Signals from "./dashboard/views/Signals";
+import Admin from "./dashboard/views/Admin";
 import ComingSoon from "./dashboard/views/ComingSoon";
 
 const queryClient = new QueryClient();
@@ -34,6 +35,7 @@ const App = () => (
               <Route path="outreach" element={<ComingSoon title="Outreach" />} />
               <Route path="briefings" element={<ComingSoon title="Briefings" />} />
               <Route path="settings" element={<ComingSoon title="Settings" />} />
+              <Route path="admin" element={<Admin />} />
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>
