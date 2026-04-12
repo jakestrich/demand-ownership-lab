@@ -11,7 +11,7 @@ export function DashboardLayout() {
 
   return (
     <ClientProvider>
-      <div className="min-h-screen bg-[#F2F2F2] text-[#2F241D]">
+      <div className="min-h-screen bg-background text-foreground">
         <SidebarProvider defaultOpen={!isMobile}>
           <div className="min-h-screen flex w-full">
             <DashboardSidebar />
