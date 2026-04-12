@@ -4,77 +4,12 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Growth Bio Design System - Light Theme */
-
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
   :root {
-    /* White background, dark text */
-    --background: 0 0% 100%;
-    --foreground: 220 20% 12%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 220 20% 12%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 12%;
-
-    /* Primary - Dark text */
-    --primary: 220 20% 12%;
-    --primary-foreground: 0 0% 100%;
-
-    /* Secondary surface */
-    --secondary: 220 10% 96%;
-    --secondary-foreground: 220 20% 12%;
-
-    --muted: 220 10% 96%;
-    --muted-foreground: 220 10% 45%;
-
-    /* Padres Gold - Accent (used sparingly) */
-    --accent: 43 100% 50%;
-    --accent-foreground: 220 20% 12%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 220 10% 90%;
-    --input: 220 10% 90%;
-    --ring: 43 100% 50%;
-
-    --radius: 0.5rem;
-
-    /* Custom tokens for Growth Bio */
-    --gold: 43 100% 50%;
-    --gold-hover: 43 100% 45%;
-    --brown: 24 25% 20%;
-    --brown-light: 24 15% 40%;
-    --neutral: 220 10% 96%;
-    --neutral-dark: 220 15% 92%;
-    --surface: 0 0% 100%;
-    --surface-elevated: 220 10% 98%;
-    --surface-contrast: 220 10% 96%;
-
-    /* Hero dark theme tokens */
-    --hero-bg: 24 20% 8%;
-    --hero-bg-light: 24 15% 12%;
-    --hero-text: 0 0% 98%;
-    --hero-text-muted: 24 10% 70%;
-
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 220 20% 12%;
-    --sidebar-primary: 43 100% 50%;
-    --sidebar-primary-foreground: 220 20% 12%;
-    --sidebar-accent: 220 10% 96%;
-    --sidebar-accent-foreground: 220 20% 12%;
-    --sidebar-border: 220 10% 90%;
-    --sidebar-ring: 43 100% 50%;
-  }
-
-  /* Dashboard dark theme */
-  .dashboard {
     --background: 24 25% 11%;
     --foreground: 0 0% 93%;
 
@@ -103,6 +38,8 @@
     --input: 24 15% 22%;
     --ring: 43 100% 57%;
 
+    --radius: 0.75rem;
+
     --gold: 43 100% 57%;
     --gold-hover: 43 100% 50%;
 
@@ -114,8 +51,6 @@
     --sidebar-accent-foreground: 0 0% 93%;
     --sidebar-border: 24 15% 18%;
     --sidebar-ring: 43 100% 57%;
-
-    --radius: 0.75rem;
   }
 
   * {
@@ -126,12 +61,7 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
+  h1, h2, h3, h4, h5, h6 {
     @apply font-semibold tracking-tight text-foreground;
   }
 }
@@ -148,62 +78,12 @@
   .text-balance {
     text-wrap: balance;
   }
-
-  /* Dashboard polish: consistent table header style */
-  .dashboard th {
-    @apply text-sm font-semibold;
-  }
-
-  /* Dashboard polish: consistent table row hover */
-  .dashboard tbody tr:hover {
-    background-color: hsl(24 15% 20%) !important;
-  }
-
-  /* Dashboard polish: consistent skeleton bg */
-  .dashboard .skeleton-card {
-    @apply bg-card rounded-xl;
-  }
-
-  /* Dashboard polish: consistent badge sizing */
-  .dashboard .badge-sm {
-    @apply text-[10px] px-1.5 py-0.5 rounded-md font-semibold;
-  }
-
-  /* Scrollable table wrapper with right-edge shadow indicator */
-  .table-scroll-wrapper {
-    @apply overflow-x-auto;
-    -webkit-overflow-scrolling: touch;
-    mask-image: linear-gradient(to right, black calc(100% - 40px), transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, black calc(100% - 40px), transparent 100%);
-  }
-
-  .table-scroll-wrapper:not(.scrolled-end) {
-    mask-image: linear-gradient(to right, black calc(100% - 40px), transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, black calc(100% - 40px), transparent 100%);
-  }
-
-  /* Remove mask when scrolled to end */
-  .table-scroll-wrapper.scrolled-end {
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-
-  /* Mobile full-width modals */
-  @media (max-width: 639px) {
-    .dashboard [role="dialog"] > div {
-      @apply max-w-full mx-2;
-    }
-  }
 }
 
 /* Performance-optimized marquee animation */
 @keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .animate-marquee {

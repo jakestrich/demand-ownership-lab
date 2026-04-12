@@ -6,12 +6,12 @@ import { DollarSign, BarChart3, Radio, TrendingUp } from "lucide-react";
 
 function KPICard({ title, value, icon }: { title: string; value: string; icon: React.ReactNode }) {
   return (
-    <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-5">
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">{title}</span>
-        <span className="text-gray-400">{icon}</span>
+    <div className="bg-card rounded-xl border border-border p-6 shadow-[0_1px_3px_rgba(0,0,0,0.3)]">
+      <div className="flex items-center justify-between mb-3">
+        <span className="text-sm font-medium text-muted-foreground">{title}</span>
+        <span className="text-muted-foreground">{icon}</span>
       </div>
-      <p className="text-2xl font-bold text-[#2F241D]">{value}</p>
+      <p className="text-[28px] font-bold text-foreground tabular-nums">{value}</p>
     </div>
   );
 }
@@ -26,12 +26,11 @@ export default function Overview() {
   if (isLoading) {
     return (
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-[100px]" />)}
+        {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-[100px] bg-card" />)}
       </div>
     );
   }
 
-  // Compute summary from campaigns data
   const googleCampaigns = campaigns?.google?.campaigns ?? [];
   const linkedinCampaigns = campaigns?.linkedin?.campaigns ?? [];
   const totalCampaigns = googleCampaigns.length + linkedinCampaigns.length;
@@ -50,9 +49,9 @@ export default function Overview() {
         <KPICard title="Active Signals" value={signalCount.toString()} icon={<Radio className="h-4 w-4" />} />
       </div>
 
-      <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-6">
-        <h3 className="text-sm font-semibold text-[#2F241D] mb-2">Quick Summary</h3>
-        <p className="text-sm text-gray-500">
+      <div className="bg-card rounded-xl border border-border p-6 shadow-[0_1px_3px_rgba(0,0,0,0.3)]">
+        <h3 className="text-sm font-medium text-muted-foreground mb-2">Quick Summary</h3>
+        <p className="text-sm text-secondary-foreground">
           {selectedClient.name} has {totalCampaigns} campaigns across Google Ads and LinkedIn Ads
           with a total spend of ${totalSpend.toFixed(2)} and {signalCount} market signals detected.
         </p>
