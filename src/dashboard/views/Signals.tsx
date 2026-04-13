@@ -64,9 +64,13 @@ function SignalCard({ signal }: { signal: Signal }) {
   );
 }
 
+type SortOption = "newest" | "oldest" | "relevant";
+const SORT_LABELS: Record<SortOption, string> = { newest: "Newest First", oldest: "Oldest First", relevant: "Most Relevant" };
+
 export default function Signals() {
   const { selectedClient } = useClient();
   const [source, setSource] = useState("all");
+  const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [visibleCount, setVisibleCount] = useState(50);
   const { data, isLoading, error, refetch } = useSignals(selectedClient.slug, source);
   const refresh = useRefreshSignals(selectedClient.slug);
@@ -74,7 +78,6 @@ export default function Signals() {
   const signals = data?.signals ?? [];
   const totalCount = data?.count ?? 0;
 
-  // Group by source for summary
   const sourceCounts = useMemo(() => {
     const map: Record<string, number> = {};
     (data?.signals ?? []).forEach(s => { map[s.source] = (map[s.source] || 0) + 1; });
@@ -83,6 +86,25 @@ export default function Signals() {
 
   const allSources = useMemo(() => ["all", ...sourceCounts.map(([s]) => s)], [sourceCounts]);
 
+  const sortedSignals = useMemo(() => {
+    const arr = [...signals];
+    switch (sortBy) {
+      case "newest": return arr.sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime());
+      case "oldest": return arr.sort((a, b) => new Date(a.published_at).getTime() - new Date(b.published_at).getTime());
+      case "relevant": return arr.sort((a, b) => (b.relevance_score ?? 0) - (a.relevance_score ?? 0));
+      default: return arr;
+    }
+  }, [signals, sortBy]);
+
+  const lastRefreshed = useMemo(() => {
+    if (!signals.length) return null;
+    const latest = signals.reduce((max, s) => {
+      const t = new Date(s.fetched_at).getTime();
+      return t > max ? t : max;
+    }, 0);
+    return latest ? new Date(latest) : null;
+  }, [signals]);
+
   const handleRefresh = () => {
     refresh.mutate(undefined, {
       onSuccess: (res) => toast.success(`Fetched ${res.total_fetched} signals (${res.new_inserted} new)`),
@@ -90,7 +112,7 @@ export default function Signals() {
     });
   };
 
-  const visibleSignals = signals.slice(0, visibleCount);
+  const visibleSignals = sortedSignals.slice(0, visibleCount);
 
   return (
     <div className="space-y-6">
@@ -103,6 +125,9 @@ export default function Signals() {
               <SourceBadge key={src} source={src} count={cnt} />
             ))}
           </div>
+          {lastRefreshed && (
+            <p className="text-[11px] text-muted-foreground mt-2">Last refreshed: {formatDistanceToNow(lastRefreshed, { addSuffix: true })}</p>
+          )}
         </div>
       )}
 
@@ -124,6 +149,15 @@ export default function Signals() {
             </button>
           ))}
         </div>
+        <select
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value as SortOption)}
+          className="px-3 py-1.5 text-xs font-medium rounded-lg border border-border bg-muted text-foreground focus:border-[hsl(var(--gold))] focus:outline-none transition-colors min-h-[44px] sm:min-h-0"
+        >
+          {(Object.keys(SORT_LABELS) as SortOption[]).map((k) => (
+            <option key={k} value={k}>{SORT_LABELS[k]}</option>
+          ))}
+        </select>
         <button
           onClick={handleRefresh}
           disabled={refresh.isPending}
@@ -134,13 +168,9 @@ export default function Signals() {
         </button>
       </div>
 
-      {/* Loading */}
       {isLoading && <SkeletonSignalCards />}
-
-      {/* Error */}
       {error && <ErrorCard message="Failed to load signals." onRetry={() => refetch()} />}
 
-      {/* Feed */}
       {!isLoading && !error && (
         <div className="space-y-3">
           {visibleSignals.length === 0 ? (
@@ -151,12 +181,12 @@ export default function Signals() {
           ) : (
             <>
               {visibleSignals.map((s) => <SignalCard key={s.id} signal={s} />)}
-              {visibleCount < signals.length && (
+              {visibleCount < sortedSignals.length && (
                 <button
                   onClick={() => setVisibleCount(v => v + 50)}
                   className="w-full py-3 text-[13px] font-medium text-[hsl(var(--gold))] hover:bg-[hsla(43,100%,57%,0.05)] rounded-xl border border-border transition-colors"
                 >
-                  Load More ({signals.length - visibleCount} remaining)
+                  Load More ({sortedSignals.length - visibleCount} remaining)
                 </button>
               )}
             </>
