@@ -3,6 +3,7 @@ import { useOutlet } from "react-router-dom";
 import { ClientProvider } from "@/contexts/ClientContext";
 import { DashboardSidebar } from "./DashboardSidebar";
 import { DashboardTopBar } from "./DashboardTopBar";
+import { AskFloatingButton } from "../components/AskFloatingButton";
 
 export function DashboardLayout() {
   const outlet = useOutlet();
@@ -18,6 +19,7 @@ export function DashboardLayout() {
             {outlet}
           </main>
         </div>
+        <AskFloatingButton />
       </div>
     </ClientProvider>
   );

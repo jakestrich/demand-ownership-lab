@@ -8,6 +8,7 @@ import { DateRangePicker } from "../components/DateRangePicker";
 import { ErrorCard } from "../components/ErrorCard";
 import { SkeletonKPICards, SkeletonShimmer } from "../components/SkeletonShimmer";
 import { TrendingUp, TrendingDown, Minus, Radio, RefreshCw, Loader2, ExternalLink } from "lucide-react";
+import { AskPanel } from "../components/AskPanel";
 import { formatDistanceToNow, subDays, differenceInDays, format } from "date-fns";
 import { toast } from "sonner";
 
@@ -130,6 +131,9 @@ export default function Overview() {
       <div className="flex justify-end">
         <DateRangePicker preset={dateRange.preset} startDate={dateRange.startDate} endDate={dateRange.endDate} label={dateRange.label} onPreset={dateRange.setPreset} onCustomRange={dateRange.setCustomRange} />
       </div>
+
+      {/* Ask Panel */}
+      <AskPanel />
 
       {isLoading ? <SkeletonKPICards /> : errorCampaigns ? (
         <ErrorCard message="Failed to load campaign data." onRetry={() => refetchCampaigns()} />
