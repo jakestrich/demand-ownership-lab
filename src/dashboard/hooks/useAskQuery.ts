@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef } from "react";
-import { apiFetch } from "@/dashboard/api/client";
+import { apiFetch } from "@/api/client";
 
 interface QueryResponse {
   answer: string;
