@@ -1,22 +1,26 @@
 
 
-# Unwrap API Response Envelope
+## Signals Page: Sort Dropdown + Last Refreshed Timestamp
 
-## Overview
-The backend wraps all responses in `{"data": ..., "pagination": {...}}`. Update `apiFetch` to automatically unwrap the `data` field so all hooks receive the expected shape.
+### Changes to `src/dashboard/views/Signals.tsx`
 
-## Change
+**1. Add sort state and sorted signals logic**
+- New state: `sortBy` with type `"newest" | "oldest" | "relevant"`, default `"newest"`
+- Sort the `signals` array in a `useMemo` before slicing for `visibleSignals`:
+  - `newest`: sort by `published_at` descending
+  - `oldest`: sort by `published_at` ascending
+  - `relevant`: sort by `relevance_score` descending
 
-### `src/dashboard/api/client.ts` — line 29
-Replace `return res.json();` with:
+**2. Add sort dropdown in the toolbar row**
+- Place a `<select>` (or styled dropdown) between the source filter pills and the Refresh button
+- Options: "Newest First", "Oldest First", "Most Relevant"
+- Styled to match the dark theme: muted bg, border, foreground text, gold border on focus
 
-```typescript
-const json = await res.json();
-return json.data !== undefined ? json.data : json;
-```
+**3. Add "Last refreshed" line below the summary bar**
+- Derive the most recent `fetched_at` from the signals array
+- Display as: `"Last refreshed: 2 minutes ago"` using `formatDistanceToNow`
+- Style: 11px, muted-foreground, below the source badges row
+- If no signals or no `fetched_at`, show nothing
 
-This handles both envelope-wrapped responses (`{data: [...], pagination: {...}}`) and any simple responses that don't use the envelope pattern.
-
-## Files Summary
-- 1 modified: `src/dashboard/api/client.ts`
+### No other files changed
 
