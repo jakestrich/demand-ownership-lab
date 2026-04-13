@@ -7,20 +7,11 @@ interface QueryResponse {
   data?: unknown;
 }
 
-interface AskQueryState {
-  answer: string | null;
-  sources: string[];
-  isLoading: boolean;
-  error: string | null;
-}
-
 export function useAskQuery(clientSlug: string) {
-  const [state, setState] = useState<AskQueryState>({
-    answer: null,
-    sources: [],
-    isLoading: false,
-    error: null,
-  });
+  const [answer, setAnswer] = useState<string | null>(null);
+  const [sources, setSources] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
   const ask = useCallback(async (question: string) => {
@@ -28,9 +19,14 @@ export function useAskQuery(clientSlug: string) {
     const controller = new AbortController();
     abortRef.current = controller;
 
-    setState({ answer: null, sources: [], isLoading: true, error: null });
+    setIsLoading(true);
+    setAnswer(null);
+    setSources([]);
+    setError(null);
 
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    console.log("Sending query:", question);
+
+    const timeout = setTimeout(() => controller.abort(), 30000);
 
     try {
       const res = await apiFetch<QueryResponse>(`/api/query/${clientSlug}`, {
@@ -39,24 +35,32 @@ export function useAskQuery(clientSlug: string) {
         signal: controller.signal,
       });
       clearTimeout(timeout);
+      console.log("Got response:", res);
       if (controller.signal.aborted) return;
-      setState({ answer: res.answer, sources: res.sources ?? [], isLoading: false, error: null });
+      setAnswer(res.answer);
+      setSources(res.sources ?? []);
     } catch (err: any) {
       clearTimeout(timeout);
+      console.log("Error:", err);
       if (controller.signal.aborted && err?.name !== "AbortError") return;
       const msg = err?.name === "AbortError"
         ? "Request timed out. Please try again."
         : err?.message?.includes("500")
           ? "AI querying is not yet configured for this client."
           : err?.message || "Unable to connect to server. Check your connection.";
-      setState({ answer: null, sources: [], isLoading: false, error: msg });
+      setError(msg);
+    } finally {
+      setIsLoading(false);
     }
   }, [clientSlug]);
 
   const reset = useCallback(() => {
     abortRef.current?.abort();
-    setState({ answer: null, sources: [], isLoading: false, error: null });
+    setAnswer(null);
+    setSources([]);
+    setIsLoading(false);
+    setError(null);
   }, []);
 
-  return { ...state, ask, reset };
+  return { answer, sources, isLoading, error, ask, reset };
 }
